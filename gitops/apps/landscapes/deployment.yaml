@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: landscapes
+  labels:
+    app: landscapes
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: landscapes
+  template:
+    metadata:
+      labels:
+        app: landscapes
+    spec:
+      # Bound to the Vault kubernetes-auth role managed by 03_vault_config
+      serviceAccountName: landscapes
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: landscapes
+          # Tag is pinned by the images override in kustomization.yaml
+          image: ghcr.io/bsantanna/landscapes
+          ports:
+            - name: http
+              containerPort: 8000
+          # VAULT_K8S_ROLE selects agent_lab's KubernetesVaultConfigSource:
+          # the app logs in to Vault with its ServiceAccount token and loads
+          # all config from Vault KV (secret/app_secrets); no static tokens
+          # anywhere.
+          env:
+            - name: VAULT_URL
+              value: "http://vault.vault.svc.cluster.local:8200"
+            - name: VAULT_K8S_ROLE
+              value: "landscapes"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 512Mi

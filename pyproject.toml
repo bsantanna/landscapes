@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "landscapes"
+version = "0.1.0"
+description = "Visually stunning 3D landscapes."
+readme = "README.md"
+authors = [{ name = "Bruno Sant'Anna", email = "mail@bsantanna.me" }]
+requires-python = ">=3.12"
+dependencies = [
+    "btech-agent-lab>=1.18.0,<2.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["landscapes"]
+
+[dependency-groups]
+dev = [
+    "pre-commit~=4.6.0",
+    "ruff~=0.15.10",
+]
+test = [
+    "pytest~=9.0.3",
+]
+
+[tool.semantic_release]
+build_command = "uv lock && git add uv.lock"
+version_variables = [
+    "pyproject.toml:version",
+    "docker/app/Dockerfile:SERVICE_VERSION",
+    "gitops/apps/landscapes/kustomization.yaml:newTag",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E203", "E501"]
