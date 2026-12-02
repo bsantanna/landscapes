@@ -49,6 +49,10 @@ Adapters MUST read this file first and defer to it, using the adapter that match
 - After updating shared intent in this file, propagate the change to every adapter that depends on it.
 - Precedence on conflict: direct user instructions override this file; this file overrides adapter files. An adapter MAY add tool-specific mechanics but MUST NOT relax the cap of 4 or contradict the cross-tool rules.
 
+## Commits
+
+Coding agents MUST NOT commit to this repository. Maintainers run `git commit` manually, as a form of peer code review: they review every change before it enters history. Leave your changes in the working tree, and when you finish, say which files you changed.
+
 ## Project Overview
 
 Landscapes is a gallery of three.js scenes: visually stunning 3D landscapes. The scenes are produced outside this repository and are added here as content; this repository builds, serves, and deploys the gallery. It is a Python 3.12 FastAPI application built on the `btech-agent-lab` package, with GitOps-driven infrastructure.
