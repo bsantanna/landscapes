@@ -25,3 +25,8 @@ docker-volumes/
 *.tfstate.*
 *.tfvars
 
+
+.vscode/
+.idea/
+
+docs/superpowers/
