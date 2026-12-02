@@ -34,6 +34,24 @@ resource "azurerm_kubernetes_flux_configuration" "this" {
     path                       = "${var.gitops_path}/infrastructure/controllers"
     garbage_collection_enabled = true
     wait                       = true
+
+    # Injects the Azure Monitor OTLP endpoint + workload identity and the Elastic
+    # APM server endpoint into the OTel collector HelmRelease
+    # (gitops/infrastructure/controllers/otel-collector.yaml). The APM token is
+    # deliberately NOT substituted — 03_vault_config provisions it via Vault.
+    post_build {
+      substitute = {
+        otel_metrics_endpoint    = var.otel_metrics_endpoint
+        otel_collector_client_id = var.otel_collector_client_id
+        otel_tenant_id           = data.azurerm_client_config.current.tenant_id
+        otel_apm_endpoint        = var.otel_apm_endpoint
+        # The collector expands APM_TOKEN from its environment at startup. Flux
+        # postBuild substitution is envsubst-style: an undefined ${...} reference
+        # is expanded to an empty string, so the literal reference is smuggled
+        # through this defined variable instead of being written inline.
+        apm_token_env_ref = "$${env:APM_TOKEN}"
+      }
+    }
   }
 
   kustomizations {

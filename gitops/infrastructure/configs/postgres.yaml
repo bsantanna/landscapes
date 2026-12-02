@@ -27,6 +27,11 @@ spec:
   values:
     cluster:
       instances: 1
+      # These are single-instance dev clusters: CNPG's default PDB
+      # (minAvailable: 1) blocks node drain/upgrades (a single pod can never be
+      # evicted). Disable the PDB so the AKS node pool can be drained during
+      # upgrades, as CNPG documents for dev/test clusters.
+      enablePDB: false
       imageName: ${pg_image}
       storage:
         size: 5Gi
@@ -51,6 +56,11 @@ spec:
   values:
     cluster:
       instances: 1
+      # These are single-instance dev clusters: CNPG's default PDB
+      # (minAvailable: 1) blocks node drain/upgrades (a single pod can never be
+      # evicted). Disable the PDB so the AKS node pool can be drained during
+      # upgrades, as CNPG documents for dev/test clusters.
+      enablePDB: false
       imageName: ${pg_image}
       storage:
         size: 5Gi
@@ -75,6 +85,11 @@ spec:
   values:
     cluster:
       instances: 1
+      # These are single-instance dev clusters: CNPG's default PDB
+      # (minAvailable: 1) blocks node drain/upgrades (a single pod can never be
+      # evicted). Disable the PDB so the AKS node pool can be drained during
+      # upgrades, as CNPG documents for dev/test clusters.
+      enablePDB: false
       imageName: ${pg_image}
       storage:
         size: 5Gi

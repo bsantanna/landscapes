@@ -13,6 +13,7 @@ cp .env.example .env
 
 make lint
 make test_unit     # no-container smoke tests: app boots, examples registered
+make test_integration  # needs Docker: real Postgres, Redis, and Vault via testcontainers
 ```
 
 Run locally (needs Postgres, Redis, and Vault reachable per `config-dev.yml`):
@@ -29,6 +30,19 @@ curl http://localhost:18000/status/liveness
 ```
 
 
+## Static site
+
+The app serves the static build of `frontend/` at `/`, mounted after the API
+so API routes take precedence. Missing pages get a real 404, and API clients
+get a JSON 404.
+
+```bash
+cd frontend && npm ci && npm run build:site   # -> frontend/dist/frontend/browser
+```
+
+Override the build location with `SITE_DIRECTORY`. The Docker image builds the
+site in a Node stage and sets `SITE_DIRECTORY=/app/site`.
+
 ## Project layout
 
 - `landscapes/main.py` — the composition root: `create_app()` scans only this
@@ -41,6 +55,7 @@ curl http://localhost:18000/status/liveness
   single-node ReAct workflow agent whose checkpointed state stores a
   chain-of-thought per turn.
 - `landscapes/mcp/` — one example MCP tool and prompt, exposed at `/mcp`.
+- `landscapes/site.py` — serves the static site build next to the API.
 
 
 ## Prompt templates
@@ -71,10 +86,10 @@ After each release, `docker-image.yml` builds a multi-arch image, pushes it to
 
 `terraform/aks/` provisions an AKS cluster (with Azure Key Vault-backed Vault
 auto-unseal), installs Flux, and syncs the `gitops/` manifests: traefik,
-cert-manager, CloudNativePG, Redis, Vault, and this app — deployed from
-`ghcr.io/bsantanna/landscapes`, served over HTTPS at the
+cert-manager, CloudNativePG, Redis, Vault, an OpenTelemetry collector, and this
+app — deployed from `ghcr.io/bsantanna/landscapes`, served over HTTPS at the
 configured `app_hostname` (with a headless-Chrome CDP sidecar for browser
-agents), and configured entirely from Vault via its ServiceAccount. Vault
+agents), and configured entirely from Vault via its ServiceAccount. Plain HTTP
+redirects to HTTPS. Vault
 initialization is automated; the root token lands in the Azure Key Vault. See
 [docs/one-time-setup.md](docs/one-time-setup.md) for the bootstrap steps.
-

@@ -34,6 +34,19 @@ spec:
               value: "http://vault.vault.svc.cluster.local:8200"
             - name: VAULT_K8S_ROLE
               value: "landscapes"
+            # OpenTelemetry: the app image bundles the OTel SDK + FastAPI
+            # instrumentation (from btech-agent-lab); these env vars point the
+            # SDK's OTLP exporter at the in-cluster collector and identify the
+            # service. Delta temporality is required by Azure Monitor's OTLP
+            # metrics ingestion.
+            - name: OTEL_SERVICE_NAME
+              value: "landscapes"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.otel.svc.cluster.local:4318"
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: "http/protobuf"
+            - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+              value: "delta"
           resources:
             requests:
               cpu: 100m

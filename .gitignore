@@ -24,6 +24,7 @@ docker-volumes/
 *.tfstate
 *.tfstate.*
 *.tfvars
+terraform/**/outputs*.txt
 
 
 .vscode/

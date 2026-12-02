@@ -5,3 +5,4 @@ resources:
   - cert-manager.yaml
   - cnpg.yaml
   - redis-operator.yaml
+  - otel-collector.yaml

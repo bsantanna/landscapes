@@ -30,6 +30,11 @@ resource "azurerm_kubernetes_cluster" "this" {
     load_balancer_sku   = "standard"
   }
 
+  # Required for the OTel collector's workload identity federation: the
+  # federated identity credential binds the collector's user-assigned identity
+  # to this cluster's OIDC issuer (see monitoring.tf).
+  oidc_issuer_enabled = true
+
   lifecycle {
     # The cluster autoscaler changes node_count outside Terraform.
     ignore_changes = [default_node_pool[0].node_count]

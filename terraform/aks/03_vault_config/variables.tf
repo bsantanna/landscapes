@@ -48,3 +48,9 @@ variable "app_hostname" {
   description = "Public hostname of the app ingress (same value as 02_gitops); used for api_base_url"
   type        = string
 }
+
+variable "otel_apm_token" {
+  description = "Elastic APM server secret token for the OTel collector's elasticapm exporter. Stored in Vault (secret/otel_apm) and projected to the collector as the otel-apm-token K8s Secret. Supply via TF_VAR_otel_apm_token or a local tfvars file; never commit it."
+  type        = string
+  sensitive   = true
+}

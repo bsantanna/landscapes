@@ -1,0 +1,6 @@
+# Local frontend artifacts; the image builds the site from source.
+frontend/node_modules
+frontend/dist
+frontend/generated
+frontend/test-results
+frontend/playwright-report

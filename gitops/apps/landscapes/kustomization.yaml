@@ -6,6 +6,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - redirect-https.yaml
   - cdp-deployment.yaml
   - cdp-service.yaml
 # newTag is bumped automatically by python-semantic-release on release

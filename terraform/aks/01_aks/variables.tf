@@ -97,3 +97,39 @@ variable "unseal_key_name" {
   type        = string
   default     = "vault-unseal"
 }
+
+variable "monitor_workspace_name" {
+  description = "Name of the Azure Monitor Workspace (managed Prometheus) that the OTel collector exports metrics into"
+  type        = string
+  default     = "amw-landscapes"
+}
+
+variable "otlp_dce_name" {
+  description = "Name of the Data Collection Endpoint that accepts the collector's OTLP metrics"
+  type        = string
+  default     = "otel-dce"
+}
+
+variable "otlp_dcr_name" {
+  description = "Name of the Data Collection Rule that routes OTLP metrics to the Azure Monitor Workspace"
+  type        = string
+  default     = "otel-dcr"
+}
+
+variable "otel_collector_identity_name" {
+  description = "Name of the user-assigned identity the OTel collector authenticates to Azure Monitor with (workload identity)"
+  type        = string
+  default     = "mi-otel-collector"
+}
+
+variable "otel_collector_namespace" {
+  description = "Kubernetes namespace the OTel collector runs in; must match the gitops controller namespace"
+  type        = string
+  default     = "otel"
+}
+
+variable "otel_collector_service_account" {
+  description = "ServiceAccount name the OTel collector uses; must match the gitops controller serviceAccount.name (federated identity subject)"
+  type        = string
+  default     = "otel-collector"
+}

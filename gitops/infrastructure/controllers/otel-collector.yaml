@@ -1,0 +1,196 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: otel
+---
+# OpenTelemetry Collector: the in-cluster OTLP endpoint the apps send
+# telemetry to (no Ingress — reachable only inside the cluster at
+# otel-collector.otel.svc.cluster.local:4318). Metrics are exported to Azure
+# Monitor managed Prometheus — via the OTLP ingestion DCR/DCE provisioned by
+# terraform/aks/01_aks, authenticated with workload identity (the ServiceAccount
+# is federated against the cluster OIDC issuer) — and duplicated to the Elastic
+# APM server. Traces and logs are exported to the Elastic APM server.
+#
+# postBuild-substituted on sync by 02_gitops: ${otel_metrics_endpoint},
+# ${otel_collector_client_id}, ${otel_tenant_id}, ${otel_apm_endpoint} and
+# ${apm_token_env_ref} — an envsubst escape that expands to the literal
+# ${env:APM_TOKEN} which the collector expands from its environment at startup.
+# The token itself comes from the otel-apm-token Secret (provisioned by
+# 03_vault_config from Vault) and is never rendered into this manifest.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: otel-collector
+  namespace: otel
+spec:
+  interval: 1h
+  url: https://open-telemetry.github.io/opentelemetry-helm-charts
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: otel-collector
+  namespace: otel
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: opentelemetry-collector
+      version: "0.173.1"
+      sourceRef:
+        kind: HelmRepository
+        name: otel-collector
+  # Don't wait for the collector pod: it needs the otel-apm-token Secret, which
+  # 03_vault_config creates only after infra-configs (Vault, CNPG) converge, and
+  # infra-configs waits for this kustomization. Waiting here would deadlock a
+  # fresh bootstrap; the kubelet starts the pod once the Secret exists.
+  install:
+    disableWait: true
+    remediation:
+      retries: 3
+  upgrade:
+    disableWait: true
+  values:
+    # Pin resource names so the Service is exactly `otel-collector` (the DNS
+    # the apps are configured with: otel-collector.otel.svc.cluster.local:4318).
+    # Without it the chart derives otel-collector-opentelemetry-collector.
+    fullnameOverride: otel-collector
+
+    mode: deployment
+    replicaCount: 1
+
+    image:
+      repository: otel/opentelemetry-collector-contrib
+      tag: "0.160.0"
+
+    serviceAccount:
+      create: true
+      name: otel-collector
+
+    # APM token delivered out-of-band from Vault: 03_vault_config writes it to
+    # KV secret/otel_apm and projects it into this Secret; the exporter reads
+    # it from the env var instead of the rendered config.
+    extraEnvs:
+      - name: APM_TOKEN
+        valueFrom:
+          secretKeyRef:
+            name: otel-apm-token
+            key: apm-token
+
+    # ClusterIP only — the collector is not exposed outside the cluster.
+    service:
+      type: ClusterIP
+
+    ports:
+      # Only the OTLP HTTP receiver is used; drop the default gRPC port since
+      # no grpc receiver is configured.
+      otlp:
+        enabled: false
+      otlp-http:
+        enabled: true
+        containerPort: 4318
+        servicePort: 4318
+        protocol: TCP
+
+    # Projects a ServiceAccount token (audience api://AzureADTokenExchange,
+    # matching the federated identity credential) which the azure_auth
+    # extension exchanges for an AAD token to write metrics to Azure Monitor.
+    extraVolumes:
+      - name: azure-identity-token
+        projected:
+          sources:
+            - serviceAccountToken:
+                audience: api://AzureADTokenExchange
+                path: azure-identity-token
+    extraVolumeMounts:
+      - name: azure-identity-token
+        mountPath: /var/run/secrets/azure/tokens
+        readOnly: true
+
+    config:
+      receivers:
+        otlp:
+          protocols:
+            http:
+              endpoint: 0.0.0.0:4318
+      exporters:
+        otlphttp/azuremonitor:
+          metrics_endpoint: ${otel_metrics_endpoint}
+          auth:
+            authenticator: azure_auth
+        # Elastic APM server consumes the standard OTLP HTTP signal paths
+        # (/v1/traces, /v1/metrics, /v1/logs) on the APM port. The token comes
+        # from the APM_TOKEN env var (secretKeyRef otel-apm-token), expanded by
+        # the collector at startup. The indirection through ${apm_token_env_ref}
+        # is required because Flux postBuild substitution is envsubst-style and
+        # expands unknown ${...} references to an empty string — a literal
+        # ${env:APM_TOKEN} here would be eaten before the chart renders it.
+        otlphttp/elasticapm:
+          endpoint: ${otel_apm_endpoint}
+          headers:
+            Authorization: "Bearer ${apm_token_env_ref}"
+      extensions:
+        # Mandatory for the chart's readiness/liveness probes.
+        health_check:
+          endpoint: 0.0.0.0:13133
+        azure_auth:
+          workload_identity:
+            client_id: ${otel_collector_client_id}
+            tenant_id: ${otel_tenant_id}
+            federated_token_file: /var/run/secrets/azure/tokens/azure-identity-token
+          scopes:
+            - https://monitor.azure.com/.default
+      processors:
+        batch: {}
+        memory_limiter:
+          check_interval: 5s
+          limit_percentage: 80
+          spike_limit_percentage: 25
+      service:
+        extensions:
+          - health_check
+          - azure_auth
+        pipelines:
+          metrics:
+            receivers:
+              - otlp
+            processors:
+              - memory_limiter
+              - batch
+            exporters:
+              - otlphttp/azuremonitor
+              - otlphttp/elasticapm
+          traces:
+            receivers:
+              - otlp
+            processors:
+              - memory_limiter
+              - batch
+            exporters:
+              - otlphttp/elasticapm
+          logs:
+            receivers:
+              - otlp
+            processors:
+              - memory_limiter
+              - batch
+            exporters:
+              - otlphttp/elasticapm
+
+    # Validate the collector→Azure Monitor ingestion path end-to-end: export the
+    # collector's own runtime/component metrics via OTLP back to itself so they
+    # flow through the metrics pipeline above (otlp → otlphttp/azuremonitor) and
+    # land in the Azure Monitor Workspace. App-side metric emission is handled
+    # upstream in the agent-lab library (out of scope here).
+    internalTelemetryViaOTLP:
+      endpoint: http://otel-collector.otel.svc.cluster.local:4318
+      metrics:
+        enabled: true
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 250m
+        memory: 512Mi

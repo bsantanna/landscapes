@@ -41,7 +41,7 @@ resource "terraform_data" "vault_init" {
       echo "waiting for vault endpoint at $VAULT_ADDR ..."
       code=000
       for i in $(seq 1 60); do
-        code=$(curl -sk -o /dev/null -w '%%{http_code}' "$VAULT_ADDR/v1/sys/health" || echo 000)
+        code=$(curl -sk -o /dev/null -w '%%{http_code}' "$VAULT_ADDR/v1/sys/health" 2>/dev/null) || code=000
         [ "$code" != "000" ] && break
         echo "  ($i/60) no response yet..."
         sleep 5
@@ -53,8 +53,12 @@ resource "terraform_data" "vault_init" {
 
       initialized=$(curl -sk "$VAULT_ADDR/v1/sys/init" | jq -r '.initialized')
       if [ "$initialized" = "true" ]; then
-        echo "vault already initialized; leaving stored init payload untouched."
-        exit 0
+        if az keyvault secret show --vault-name "$KEY_VAULT" --name "$SECRET_NAME" --query id -o tsv >/dev/null 2>&1; then
+          echo "vault already initialized; stored init payload present."
+          exit 0
+        fi
+        echo "vault is initialized but secret '$SECRET_NAME' is missing from key vault '$KEY_VAULT'; the init payload cannot be recovered." >&2
+        exit 1
       fi
 
       echo "initializing vault (auto-unseal via azurekeyvault seal)..."
@@ -171,6 +175,11 @@ resource "vault_policy" "app_read" {
     path "secret/data/app_secrets" {
       capabilities = ["read"]
     }
+
+    # Integration credentials agent_lab creates and reads at runtime (integration_<uuid>).
+    path "secret/data/integration_*" {
+      capabilities = ["create", "update", "read"]
+    }
   EOT
 }
 
@@ -236,4 +245,37 @@ resource "vault_kv_secret_v2" "app_secrets" {
     db_vectors         = data.kubernetes_secret.pg_vectors.data["uri"]
     db_checkpoints     = data.kubernetes_secret.pg_checkpoints.data["uri"]
   })
+}
+
+# Elastic APM server token for the OTel collector. Vault is the source of
+# record; the K8s Secret the collector consumes is derived from the Vault
+# read-back so the two can never drift. The token never appears in the
+# collector HelmRelease.
+resource "vault_kv_secret_v2" "otel_apm" {
+  mount     = vault_mount.secret.path
+  name      = "otel_apm"
+  data_json = jsonencode({ apm_token = var.otel_apm_token })
+}
+
+data "vault_kv_secret_v2" "otel_apm" {
+  mount = vault_mount.secret.path
+  name  = vault_kv_secret_v2.otel_apm.name
+  # Deferred to apply: on a fresh bootstrap the mount and secret above are
+  # created by this same apply.
+  depends_on = [vault_kv_secret_v2.otel_apm]
+}
+
+resource "kubernetes_secret_v1" "otel_apm_token" {
+  metadata {
+    name      = "otel-apm-token"
+    namespace = "otel"
+  }
+
+  data = {
+    "apm-token" = data.vault_kv_secret_v2.otel_apm.data["apm_token"]
+  }
+
+  # The otel namespace comes from gitops infra-controllers; by the time the
+  # CNPG secrets this gate waits for exist, gitops has converged past it.
+  depends_on = [terraform_data.gitops_converged]
 }

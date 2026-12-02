@@ -6,7 +6,7 @@ This file is the vendor-neutral coordination contract for AI tooling in this rep
 
 This file is the canonical, vendor-neutral source of truth for shared behavior, domain knowledge, and coordination policy in this repository.
 
-Vendor- and scope-specific files are adapters derived from it, never the source of truth. No adapters exist yet; list each one here when it is added (planned: `.claude/CLAUDE.md` for Claude Code, `frontend/AGENTS.md` for `frontend/`), and state that it MUST defer to this file.
+Vendor- and scope-specific files are adapters derived from it, never the source of truth. Adapters: `.claude/CLAUDE.md` (Claude Code). Planned: `frontend/AGENTS.md` (scoped to `frontend/`). List each new adapter here when it is added, and state that it MUST defer to this file.
 
 Adapters MUST NOT redefine shared rules. Tool-local files such as `.claude/settings.local.json` are not part of the shared contract.
 
@@ -39,7 +39,7 @@ Rules:
 
 ## Reference Implementations
 
-Adapters MUST read this file first and defer to it, using the adapter that matches the current tool or scope for tool-specific mechanics only. None exist yet; when one is added, list it here with its read order (for example: read `AGENTS.md`, then `.claude/CLAUDE.md` for Claude Code mechanics).
+Adapters MUST read this file first and defer to it, using the adapter that matches the current tool or scope for tool-specific mechanics only. Claude Code: read `AGENTS.md`, then `.claude/CLAUDE.md` for Claude Code mechanics. When another adapter is added, list it here with its read order.
 
 ## Adapter Policy
 
@@ -61,15 +61,16 @@ The project is in its scaffolding phase. In place today:
 
 - `landscapes/main.py` builds the app through `agent_lab.create_app` with a project-specific `Container` (`landscapes/core/container.py`) and an explicit `scan_packages` list limited to `landscapes.agents` and `landscapes.mcp`; adding framework built-ins back is an explicit opt-in.
 - `landscapes/agents/` and `landscapes/mcp/` hold the scaffold's example agents, MCP tool, and prompt.
-- `terraform/aks/` and `gitops/` provision the AKS cluster and reconcile cluster state from git; the manual apply order and prerequisites are in `docs/one-time-setup.md`.
+- `landscapes/site.py`: serves the static build of `frontend/` from the app, mounted after the API so the API takes precedence. The build directory comes from `SITE_DIRECTORY` (default `frontend/dist/frontend/browser`).
+- `docker/app/Dockerfile` has a Node site stage that builds `frontend/` (`npm run build:site`) into the image.
+- `terraform/aks/` and `gitops/` provision the AKS cluster and reconcile cluster state from git, including an OpenTelemetry collector that exports to Azure Monitor and Elastic APM; the manual apply order and prerequisites are in `docs/one-time-setup.md`.
+- CI runs lint, unit tests, and testcontainers-based integration tests; python-semantic-release cuts releases from Conventional Commits, and a signed multi-arch image is published to `ghcr.io/bsantanna/landscapes`.
 - Runtime configuration is read from `config-*.yml`; secrets are Vault-loaded, never committed.
 
 Planned, not yet in the repository. The static site copies the setup of the sibling Agent-Lab Platform project as a pattern, but Landscapes is its own product: do not carry over that project's content, docs sync, search, terms copy, or branding.
 
 - The three.js scenes, as the gallery's content.
 - `frontend/`: an Angular SPA prerendered with `@angular/ssr`, internationalized with `@angular/localize` (`src/locale/messages.*.json`), with cookie consent.
-- `landscapes/site.py`: serves the static build of `frontend/` from the app, mounted after the API so the API takes precedence.
-- A Node site stage in `docker/app/Dockerfile` that builds `frontend/` into the image.
 
 Update this overview as each planned part lands.
 

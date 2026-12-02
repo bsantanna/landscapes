@@ -95,3 +95,18 @@ variable "github_pat" {
   type        = string
   sensitive   = true
 }
+
+variable "otel_metrics_endpoint" {
+  description = "OTLP HTTP metrics endpoint of the Azure Monitor OTLP ingestion, from 01_aks output otel_metrics_endpoint; substituted into the collector HelmRelease"
+  type        = string
+}
+
+variable "otel_collector_client_id" {
+  description = "Client id of the OTel collector workload identity, from 01_aks output otel_collector_client_id; substituted into the collector HelmRelease"
+  type        = string
+}
+
+variable "otel_apm_endpoint" {
+  description = "Base URL of the Elastic APM server OTLP HTTP endpoint (traces, metrics, logs); substituted into the collector HelmRelease. The APM token is not injected here: 03_vault_config stores it in Vault and projects it to the collector as a K8s Secret env var."
+  type        = string
+}
