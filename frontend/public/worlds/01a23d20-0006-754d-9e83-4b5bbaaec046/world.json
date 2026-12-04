@@ -1,0 +1,10 @@
+{
+  "title": "Stillwater Cabin",
+  "cameras": [
+    "hero",
+    "wide",
+    "eye",
+    "away",
+    "lake"
+  ]
+}

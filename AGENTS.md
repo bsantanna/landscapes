@@ -57,7 +57,7 @@ Coding agents MUST NOT commit to this repository. Maintainers run `git commit` m
 
 Landscapes is a gallery of three.js scenes: visually stunning 3D landscapes. The scenes are produced outside this repository and are added here as content; this repository builds, serves, and deploys the gallery. It is a Python 3.12 FastAPI application built on the `btech-agent-lab` package, with GitOps-driven infrastructure.
 
-The project is in its scaffolding phase. In place today:
+In place today:
 
 - `landscapes/main.py` builds the app through `agent_lab.create_app` with a project-specific `Container` (`landscapes/core/container.py`) and an explicit `scan_packages` list limited to `landscapes.agents` and `landscapes.mcp`; adding framework built-ins back is an explicit opt-in.
 - `landscapes/agents/` and `landscapes/mcp/` hold the scaffold's example agents, MCP tool, and prompt.
@@ -67,10 +67,15 @@ The project is in its scaffolding phase. In place today:
 - CI runs lint, unit tests, and testcontainers-based integration tests; python-semantic-release cuts releases from Conventional Commits, and a signed multi-arch image is published to `ghcr.io/bsantanna/landscapes`.
 - Runtime configuration is read from `config-*.yml`; secrets are Vault-loaded, never committed.
 
-Planned, not yet in the repository. The static site copies the setup of the sibling Agent-Lab Platform project as a pattern, but Landscapes is its own product: do not carry over that project's content, docs sync, search, terms copy, or branding.
+- `frontend/`: the gallery, an Angular SPA prerendered with `@angular/ssr` (`outputMode: "static"`), English only, strings marked with `@angular/localize`. Three page types: `/` (scenes), `/scenes/<scene>/` (banner and model gallery), `/scenes/<scene>/<model>/` (one world: video, figures, final report, adjustments). The live world opens in a new tab from `/worlds/<sessionId>/world/index.html`.
+- Content, as committed files (Langfuse is the source of truth; its data is extracted once and stored as static JSON):
+  - `frontend/content/scenes.json` and `models.json`: curated; a scene is identified by the fingerprint of its skill and prompt.
+  - `frontend/content/worlds/<sessionId>.json`: written by `npm run content:sync -- <sessionId…>` from Langfuse (project llm-gw-eu, key from `~/.omp/agent/.env`). Every published text passes through `scripts/lib/clean.ts` (home paths, local servers, internal hosts, PIDs, secrets, e-mails), and the sync fails if `findLeaks` still finds anything.
+  - `frontend/public/worlds/<sessionId>/`: the world, stills, poster and video, copied from a run directory by `npm run add-world`.
+  - `npm run content:build` joins them into `frontend/generated/catalog.json` (git-ignored); `build:site` runs it first.
+  The intake steps are in `frontend/README.md`.
 
-- The three.js scenes, as the gallery's content.
-- `frontend/`: an Angular SPA prerendered with `@angular/ssr`, internationalized with `@angular/localize` (`src/locale/messages.*.json`), with cookie consent.
+Planned, not yet in the repository: cookie consent and further locales. The static site copies the setup of the sibling Agent-Lab Platform project as a pattern, but Landscapes is its own product: do not carry over that project's content, docs sync, search, terms copy, or branding.
 
 Update this overview as each planned part lands.
 

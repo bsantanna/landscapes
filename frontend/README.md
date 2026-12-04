@@ -1,0 +1,36 @@
+# landscapes — frontend
+
+The gallery: local LLMs build three.js worlds from one shared prompt (same harness, same skill), and each result gets a page with its video, figures and final report.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm start` | Dev server (`ng serve`). Needs `generated/catalog.json`: run `npm run content:build` once first. |
+| `npm run build:site` | `content:build`, then the prerendered build in `dist/frontend/browser` (served by `landscapes/site.py`). |
+| `npm test -- --watch=false` | Angular unit tests. |
+| `npm run test:scripts` | Content-script tests (and build-output checks, after a build). |
+| `npm run content:sync -- <sessionId…>` | Reads sessions from Langfuse into `content/worlds/`. No IDs: re-syncs every world. |
+| `npm run add-world -- --dir <run> --session <id>` | Copies a run's world, stills, poster and video into `public/worlds/<id>/`. |
+| `npm run content:build` | Builds `generated/catalog.json`; fails on missing media or unknown models/scenes. |
+
+## Adding a run
+
+The maintainer shares each finished run as a raw project directory (one with `dist/index.html`, `stills/`, `README.md`).
+
+1. **Find its session.** Use the `omp-session-…_<sessionId>.html` export when present; otherwise match the run's commit or build time against Langfuse session times. Only the latest run per model per scene is listed; an earlier run of the same model and scene is dropped with a warning.
+2. **Sync it from Langfuse:**
+   ```sh
+   set -a; . ~/.omp/agent/.env; set +a
+   npm run content:sync -- <sessionId>
+   ```
+   An unknown scene fails with the prompt's first lines: add the scene to `content/scenes.json` (its `fingerprint` is in the error). An unknown model fails too: add it to `content/models.json`.
+   Read the new `content/worlds/<sessionId>.json`: `reportMarkdown` must be the model's final report.
+3. **Copy its files:**
+   ```sh
+   npm run add-world -- --dir ~/Downloads/test-N/<project> --session <sessionId>
+   ```
+   Options: `--title "<title>"` (default: the README's first heading), `--stills <dir>` (stills elsewhere; `s-*.png` are used when present), `--capture` (take the stills from the live world, one per camera, instead of `stills/`; use it when the run's images are references rather than captures), `--record` (record a fresh 32 s director-mode video even when the run has one), `--headed` (record in a visible browser if headless gets no WebGPU).
+   Without a video in the run, one is recorded in Chromium with WebGPU; recording fails if the first frame is black.
+4. **Build and check:** `npm run build:site && npm run test:scripts && npm test -- --watch=false`, then look at the pages (`uv run uvicorn landscapes.main:app` from the repo root, with `SITE_DIRECTORY=frontend/dist/frontend/browser DEVELOPING=1`).
+5. **Review and commit** `content/` and `public/worlds/<sessionId>/` (agents do not commit).

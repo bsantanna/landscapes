@@ -1,3 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@layer base {
+  body {
+    @apply bg-[#0f0f10] text-neutral-100 antialiased;
+  }
+  ::selection {
+    @apply bg-[#7cf0b0] text-[#0f0f10];
+  }
+}
+
+/* Markdown reports rendered at build time (escaped, so no raw HTML reaches here). */
+.report {
+  @apply text-[15px] leading-relaxed text-neutral-200;
+  overflow-wrap: anywhere;
+}
+.report > * + * { @apply mt-3; }
+.report h1, .report h2, .report h3, .report h4 { @apply mt-5 font-semibold text-neutral-50; }
+.report h1 { @apply text-xl; }
+.report h2 { @apply text-lg; }
+.report h3, .report h4 { @apply text-base; }
+.report ul { @apply list-disc space-y-1 pl-5; }
+.report ol { @apply list-decimal space-y-1 pl-5; }
+.report a { @apply text-[#7cf0b0] underline underline-offset-2; }
+.report strong { @apply font-semibold text-neutral-50; }
+.report code { @apply rounded bg-white/10 px-1 py-0.5 font-mono text-[0.85em] text-[#dfe]; }
+.report pre { @apply overflow-auto rounded-lg bg-black/50 p-3 text-xs; }
+.report pre code { @apply bg-transparent p-0; }
+.report blockquote { @apply border-l-2 border-white/20 pl-3 text-neutral-400; }
+.report table { @apply block w-full overflow-auto text-sm; border-collapse: collapse; }
+.report th, .report td { @apply border border-white/10 px-2 py-1 text-left align-top; }
+.report th { @apply bg-white/5 font-semibold; }
+.report hr { @apply border-white/10; }
+
+details > summary::-webkit-details-marker { display: none; }
+details > summary { list-style: none; }
+details > summary:not(.no-marker)::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: #7cf0b0;
+  transition: transform 150ms;
+}
+details[open] > summary::before { transform: rotate(90deg); }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+/* Reduced motion: no view-transition morphs between pages. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

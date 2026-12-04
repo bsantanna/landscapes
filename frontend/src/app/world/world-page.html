@@ -1,0 +1,142 @@
+@if (world(); as w) {
+  @let scene = sceneData()!;
+  <div class="mx-auto grid max-w-[1600px] gap-6 px-4 pt-4 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <article class="min-w-0">
+      <!-- Player -->
+      <div class="relative aspect-video overflow-hidden rounded-2xl bg-black" [style.view-transition-name]="'world-' + w.sessionId">
+        @if (tab() === 'video') {
+          <video [src]="w.media.video" [poster]="w.media.poster" controls playsinline preload="metadata" class="h-full w-full object-contain"></video>
+        } @else {
+          <img [src]="w.media.stills[tab()]" [alt]="w.title + ' — ' + tab()" class="h-full w-full object-contain" />
+        }
+      </div>
+      <div class="mt-2 flex gap-1.5 overflow-x-auto text-xs" role="tablist" aria-label="Video and camera stills" i18n-aria-label>
+        <button type="button" role="tab" [attr.aria-selected]="tab() === 'video'" class="shrink-0 rounded-full border px-2.5 py-1" [class]="tab() === 'video' ? 'border-[#7cf0b0] text-[#7cf0b0]' : 'border-white/15 text-neutral-300 hover:border-white/40'" (click)="tab.set('video')" i18n>▶ Video</button>
+        @for (c of cameras(w); track c) {
+          <button type="button" role="tab" [attr.aria-selected]="tab() === c" class="shrink-0 rounded-full border px-2.5 py-1" [class]="tab() === c ? 'border-[#7cf0b0] text-[#7cf0b0]' : 'border-white/15 text-neutral-300 hover:border-white/40'" (click)="tab.set(c)">{{ c }}</button>
+        }
+      </div>
+
+      @if (!webgpu()) {
+        <p class="mt-3 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-sm text-amber-200" data-testid="webgpu-notice" i18n>
+          Your browser can't run this world live (it needs WebGPU). The recording shows it instead.
+        </p>
+      }
+
+      <!-- Title row -->
+      <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h1 class="text-2xl font-bold tracking-tight">{{ w.title }}</h1>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
+            <app-model-avatar [model]="w.model" [size]="32" />
+            <span class="font-semibold">{{ w.model.name }}</span>
+            @if (w.thinking) {
+              <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs" i18n>thinking · {{ w.thinking }}</span>
+            }
+            <span class="text-neutral-500">·</span>
+            <a [routerLink]="['/scenes', scene.slug]" class="text-neutral-300 hover:text-white">{{ scene.title }}</a>
+            <span class="text-neutral-500">· {{ f.date(w.startedAt) }}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          @if (near().prev; as p) {
+            <a [routerLink]="link(p)" class="rounded-full bg-[#272727] px-3 py-2 text-sm hover:bg-[#3a3a3a]" [attr.title]="p.model.name + ' (←)'" i18n>◀ prev</a>
+          }
+          @if (near().next; as n) {
+            <a [routerLink]="link(n)" class="rounded-full bg-[#272727] px-3 py-2 text-sm hover:bg-[#3a3a3a]" [attr.title]="n.model.name + ' (→)'" i18n>next ▶</a>
+          }
+          <a [href]="w.media.world" target="_blank" rel="noopener" data-testid="enter-world" class="rounded-full bg-[#7cf0b0] px-4 py-2 text-sm font-bold text-[#0f0f10] hover:bg-[#9af5c5]" i18n>Enter world ↗</a>
+        </div>
+      </div>
+
+      <!-- Figures -->
+      <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ f.duration(w.figures.wallMs) }}</dd><dt class="text-xs text-neutral-400" i18n>wall time</dt></div>
+        <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ f.tokens(f.total(w.figures)) }}</dd><dt class="text-xs text-neutral-400" i18n>tokens · {{ f.pct(w.figures) }} cached</dt></div>
+        <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ f.tps(w.figures) }}</dd><dt class="text-xs text-neutral-400" i18n>output tok/s</dt></div>
+        <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ w.figures.turns }}</dd><dt class="text-xs text-neutral-400" i18n>turns</dt></div>
+        <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ w.adjustments.length ? '✎ ' + w.adjustments.length : '0' }}</dd><dt class="text-xs text-neutral-400" i18n>human adjustments</dt></div>
+      </dl>
+
+      <!-- Sections -->
+      <div class="mt-6 space-y-3">
+        <details open class="rounded-2xl bg-[#181818]">
+          <summary class="cursor-pointer px-4 py-3 font-semibold" i18n>The prompt</summary>
+          <div class="mx-4 mb-2 flex flex-wrap gap-1.5 text-[11px]">
+            <span class="rounded-md bg-white/10 px-2 py-0.5">skill · {{ w.skill }}</span>
+            <span class="rounded-md bg-white/10 px-2 py-0.5">harness · {{ harness }}</span>
+          </div>
+          <pre class="mx-4 mb-4 overflow-auto rounded-lg bg-black/50 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[#dfe]">{{ w.prompt }}</pre>
+        </details>
+
+        <details open class="rounded-2xl bg-[#181818]">
+          <summary class="cursor-pointer px-4 py-3 font-semibold" i18n>Final report <span class="ml-1 text-xs font-normal text-neutral-500">the model's own summary when it finished</span></summary>
+          <div class="report px-4 pb-4" data-testid="report" [innerHTML]="w.reportHtml"></div>
+        </details>
+
+        <details class="rounded-2xl bg-[#181818]">
+          <summary class="cursor-pointer px-4 py-3 font-semibold" i18n>How it was built</summary>
+          <div class="px-4 pb-4 text-sm">
+            <p class="text-neutral-400" i18n>{{ w.figures.turns }} model turns. Tool calls:</p>
+            <ul class="mt-2 flex flex-wrap gap-1.5">
+              @for (t of f.tools(w.figures); track t[0]) {
+                <li class="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs">{{ t[0] }} <b class="text-[#7cf0b0]">{{ t[1] }}</b></li>
+              }
+            </ul>
+          </div>
+        </details>
+
+        <details class="rounded-2xl bg-[#181818]">
+          <summary class="cursor-pointer px-4 py-3 font-semibold" i18n>Tokens & speed</summary>
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-1 px-4 pb-4 text-sm sm:grid-cols-3">
+            <div class="flex justify-between"><dt class="text-neutral-400" i18n>Input (uncached)</dt><dd>{{ f.tokens(w.figures.input) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-neutral-400" i18n>Cached</dt><dd>{{ f.tokens(w.figures.cached) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-neutral-400" i18n>Output</dt><dd>{{ f.tokens(w.figures.output) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-neutral-400" i18n>Reasoning</dt><dd>{{ f.tokens(w.figures.reasoning) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-neutral-400" i18n>Generation time</dt><dd>{{ f.duration(w.figures.generationMs) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-neutral-400" i18n>Median TTFT</dt><dd>{{ f.ttft(w.figures) }}</dd></div>
+          </dl>
+        </details>
+
+        @if (w.adjustments.length) {
+          <details class="rounded-2xl bg-[#181818]" data-testid="adjustments">
+            <summary class="cursor-pointer px-4 py-3 font-semibold" i18n>✎ Adjustments <span class="ml-1 text-xs font-normal text-neutral-500">what the human asked for after the report</span></summary>
+            <ol class="space-y-4 px-4 pb-4">
+              @for (a of w.adjustments; track a.at; let i = $index) {
+                <li class="border-l-2 border-amber-300/50 pl-3">
+                  <p class="text-xs text-neutral-500">#{{ i + 1 }} · {{ f.duration(a.figures.wallMs) }} · {{ f.tokens(f.total(a.figures)) }} tok · {{ a.figures.turns }} turns</p>
+                  <blockquote class="mt-1 rounded-lg bg-amber-300/10 px-3 py-2 text-sm whitespace-pre-wrap text-amber-100">{{ a.message }}</blockquote>
+                  @if (a.reportHtml) {
+                    <div class="report mt-2" [innerHTML]="a.reportHtml"></div>
+                  }
+                </li>
+              }
+            </ol>
+          </details>
+        }
+      </div>
+    </article>
+
+    <aside class="min-w-0">
+      <h2 class="mb-3 text-sm font-semibold text-neutral-300" i18n>Same scene, other models</h2>
+      <ul class="space-y-3">
+        @for (o of others(); track o.sessionId) {
+          <li>
+            <a [routerLink]="link(o)" class="group flex gap-2">
+              <div class="relative aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-[#181818]" [style.view-transition-name]="'world-' + o.sessionId">
+                <img [src]="o.media.poster" [alt]="o.title" loading="lazy" class="h-full w-full object-cover" />
+                <span class="absolute right-1 bottom-1 rounded bg-black/75 px-1 text-[10px]">{{ f.duration(o.figures.wallMs) }}</span>
+              </div>
+              <div class="min-w-0 text-sm">
+                <p class="font-semibold leading-snug group-hover:text-white">{{ o.model.name }}</p>
+                <p class="truncate text-xs text-neutral-400">{{ o.title }}</p>
+                <p class="text-xs text-neutral-500">{{ f.tokens(f.total(o.figures)) }} tok @if (o.adjustments.length) { · ✎ {{ o.adjustments.length }} }</p>
+              </div>
+            </a>
+          </li>
+        }
+      </ul>
+      <p class="mt-6 text-xs text-neutral-500" i18n>Tip: ← and → step through the models.</p>
+    </aside>
+  </div>
+}

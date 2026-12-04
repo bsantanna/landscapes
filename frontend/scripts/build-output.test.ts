@@ -1,0 +1,49 @@
+// Checks the static build in dist/frontend/browser. Run after `npm run build:site`.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { Catalog } from '../src/app/content/types.ts';
+
+const DIST = join(import.meta.dirname, '..', 'dist', 'frontend', 'browser');
+const read = (path: string) => readFileSync(join(DIST, path), 'utf8');
+const catalog: Catalog = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'generated', 'catalog.json'), 'utf8'));
+const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ');
+const firstWords = (html: string) => textOf(html).trim().split(' ').slice(0, 8).join(' ');
+
+describe('build output', () => {
+  it('prerenders the home page into index.html', () => {
+    const html = read('index.html');
+    expect(html).toMatch(/<app-root[^>]*>\s*<\S/);
+    expect(html).not.toMatch(/<app-root[^>]*>\s*<\/app-root>/);
+    expect(html).toMatch(/<h1[^>]*>[^<]*One prompt\. Many local models/);
+    for (const scene of catalog.scenes) expect(html).toContain(scene.title);
+  });
+
+  it('publishes the not-found page as 404.html at the root', () => {
+    expect(existsSync(join(DIST, '404.html'))).toBe(true);
+    expect(existsSync(join(DIST, '404', 'index.html'))).toBe(false);
+    expect(read('404.html')).toMatch(/<h1[^>]*>\s*Page not found/);
+  });
+
+  it.each(catalog.scenes.map((s) => [s.slug, s] as const))('prerenders scene %s with og:image', (slug, scene) => {
+    const html = read(`scenes/${slug}/index.html`);
+    expect(html).toContain('property="og:image"');
+    expect(html).toContain(`<h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-5xl">${scene.title}</h1>`);
+    for (const world of scene.worlds) expect(html).toContain(world.model.name);
+  });
+
+  const worlds = catalog.scenes.flatMap((s) => s.worlds.map((w) => [`${s.slug}/${w.model.slug}`, w] as const));
+  it.each(worlds)('prerenders world %s with og:image, its report and the live world', (path, world) => {
+    const html = read(`scenes/${path}/index.html`);
+    expect(html).toContain('property="og:image"');
+    expect(textOf(html)).toContain(firstWords(world.reportHtml));
+    expect(existsSync(join(DIST, world.media.world))).toBe(true);
+    expect(existsSync(join(DIST, world.media.video))).toBe(true);
+  });
+
+  it('is an English page titled landscapes', () => {
+    const html = read('index.html');
+    expect(html).toContain('<html lang="en"');
+    expect(html).toMatch(/<title>[^<]*landscapes[^<]*<\/title>/);
+  });
+});

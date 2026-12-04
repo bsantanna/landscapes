@@ -1,0 +1,12 @@
+{
+  "title": "The Cabin",
+  "cameras": [
+    "hero",
+    "wide",
+    "meadow",
+    "away",
+    "lake",
+    "motion",
+    "smoke"
+  ]
+}

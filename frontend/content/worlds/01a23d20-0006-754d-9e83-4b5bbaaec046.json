@@ -1,0 +1,32 @@
+{
+  "sessionId": "01a23d20-0006-754d-9e83-4b5bbaaec046",
+  "fingerprint": "72a011f0cd4c",
+  "skill": "world-taste",
+  "prompt": "WORLD:      a small log cabin on a mirror-still lake in a pine valley, late summer\nTIME:       sunset, clear, thin haze on the water\nHERO SHOT:  backlit cabin across still water, one warm window and chimney smoke,\n            reeds and wet stones close, far pines fading into amber haze\nDIRECTION:  #15 Lakeside cabin evening, pushed toward #9 mountain valley late afternoon\nCAMERA:     ground level\nDIALS:      REALISM 7 · DENSITY 7 · LIFE 6",
+  "dials": "REALISM 7 · DENSITY 7 · LIFE 6",
+  "modelId": "GLM-5.3-Flash-EXL3",
+  "thinking": "high",
+  "startedAt": "2026-12-03T18:24:51.691Z",
+  "summaryAt": "2026-12-03T19:19:37.136Z",
+  "reportMarkdown": "Done. Committed `ac3aa9f` in `cabin-lake/` (the project had its own repo; the session root is not one, so `commit.draft` ran there).\n\n**Final state**\n- All five cameras composed around one WSW 4° sun: hero looks straight into the glow with the cabin backlit mid-frame, lit window (TSL `emissiveNode`, breathes ±0.4) mirrored in the water, chimney on the camera-side gable, cleared sight-line through the shore pines.\n- Shadow lift via `TIME_KEYS` (hemi ×1.18, groundFill ×1.3, exposure ×1.06, clouds ×0.6 in the 0.2–0.55 window), `GRADE.lift` cooled, water body lifted — no more matte-void lake or crushed foreground.\n- Synth wind + water-lap audio (filtered noise, LFO swells), starts on first gesture. Smoke, birds, window all animate; `setTimeScale` wired.\n- README with hero still, controls, credits pointer.\n\n**Verification run after the last edit**\n- `world-check --headed --refs refs/hero`: **Must fix — none**; FPS 60, Metal renderer, 5 cameras hooked. Remaining \"look at these\" are comparator mismatches (hero/wide measured against hero refs; wide's true refs live in `refs/wide/` and read correctly in `stills/compare/wide.png).\n- `?hud=1`: hud renders, **0 console errors**.\n- `pnpm build` clean; `pnpm capture` 5 stills + compare sheets, 55–58 fps, `[gpu] adapter apple metal-3`.\n\n**Known deltas** (named, not hidden): cabin window reads only at capture resolution — at 1080p it's a 6-px patch; wide cam's upper frame still carries banded haze texture from the kit sky. Both cosmetic, no must-fixes open.",
+  "figures": {
+    "wallMs": 3285445,
+    "turns": 180,
+    "input": 359710,
+    "cached": 13953024,
+    "output": 36775,
+    "reasoning": 44282,
+    "generationMs": 2555700,
+    "outputTps": 14.4,
+    "ttftMedianMs": null,
+    "tools": {
+      "read": 55,
+      "todo": 7,
+      "bash": 108,
+      "write": 4,
+      "edit": 28,
+      "eval": 2
+    }
+  },
+  "adjustments": []
+}

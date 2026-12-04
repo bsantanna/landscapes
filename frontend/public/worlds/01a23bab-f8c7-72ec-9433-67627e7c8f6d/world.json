@@ -1,0 +1,10 @@
+{
+  "title": "Mirror Lake",
+  "cameras": [
+    "hero",
+    "wide",
+    "shore",
+    "away",
+    "motion"
+  ]
+}

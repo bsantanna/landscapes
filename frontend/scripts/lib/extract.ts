@@ -1,0 +1,166 @@
+// Extraction rules: turn a reduced Langfuse session into the WorldRecord the pages show.
+// Texts come out uncleaned; content:sync cleans them before writing.
+import { createHash } from 'node:crypto';
+import type { Figures, WorldRecord } from '../../src/app/content/types.ts';
+import type { ReducedGeneration, ReducedSession } from './reduce.ts';
+
+/** A `WORLD:` line through the next line-leading `DIALS:` line. */
+export const PROMPT_BLOCK = /WORLD:[^\n]*(?:\n[^\n]*)*?\nDIALS:[^\n]*/g;
+/** The skill body declares the block as a template whose values are `<placeholders>`. */
+export const isTemplate = (block: string) => /^WORLD:\s*</.test(block);
+
+const SKILL_INVOCATION = /User invoked the "([^"]+)" skill/;
+/** An XML-like block `<tag …>…</tag>` with a lowercase tag name: agent-injected text. */
+const TAG_BLOCK = /<([a-z][a-z0-9_-]*)\b[^>]*>[\s\S]*?<\/\1>/g;
+/** Side requests from the harness UI: their generations are not part of the run. */
+const SIDE_CALL_TAGS = ['<title-request>', '<composer-prediction>'];
+
+/**
+ * Untagged lines the harness writes into user messages; humanText drops each matching line.
+ * Every pattern comes from real session text (see the fixture tests).
+ */
+export const HARNESS_NOTICES: RegExp[] = [
+  /^Attached image\(s\) from tool result:/, // a tool returned images; the images follow as parts
+  /^Supervised process\b/, // "Supervised process world-dev failed with exit code 143."
+];
+
+/** The text after the last `User:`, trimmed, or null when there is none. */
+function afterLastUser(text: string): string | null {
+  const at = text.lastIndexOf('User:');
+  return at === -1 ? null : text.slice(at + 'User:'.length).trim();
+}
+
+/**
+ * The world skill prompt from the first user messages. Accepts the live message (skill body, then
+ * the prompt after the last `User:`) and the recorded fixture (skill header line, blank line, block).
+ */
+export function parseSkillPrompt(firstUserTexts: string[]): { skill: string; prompt: string; dials: string | null } {
+  for (const text of firstUserTexts) {
+    const skill = SKILL_INVOCATION.exec(text)?.[1];
+    if (skill === undefined) continue;
+    const prompt =
+      afterLastUser(text) ??
+      [...text.matchAll(PROMPT_BLOCK)].map(([block]) => block).filter((block) => !isTemplate(block)).at(-1);
+    if (!prompt || !/^WORLD:/m.test(prompt)) break;
+    const dials = /^DIALS:(.*)$/m.exec(prompt)?.[1].trim() ?? null;
+    return { skill, prompt, dials };
+  }
+  throw new Error('no world skill prompt (a skill invocation with a WORLD: block) in the first user messages');
+}
+
+export function sceneFingerprint(skill: string, prompt: string): string {
+  const normalised = prompt.replace(/\s+/g, ' ').trim();
+  return createHash('sha256').update(`${skill}\n${normalised}`).digest('hex').slice(0, 12);
+}
+
+/**
+ * What the human typed in a user message, or null when it is wholly injected. A skill invocation
+ * counts only for the text after its last `User:`. Otherwise every tag block and harness notice
+ * line is removed and the trimmed rest is the human's text.
+ */
+export function humanText(text: string): string | null {
+  if (SKILL_INVOCATION.test(text)) return afterLastUser(text) || null;
+  let rest = text;
+  let previous: string;
+  do {
+    previous = rest;
+    rest = rest.replace(TAG_BLOCK, '');
+  } while (rest !== previous);
+  rest = rest
+    .split('\n')
+    .filter((line) => !HARNESS_NOTICES.some((notice) => notice.test(line.trim())))
+    .join('\n');
+  return rest.trim() || null;
+}
+
+export const isInjected = (text: string): boolean => humanText(text) === null;
+
+/** A harness side request (session title, next-message prediction), not a turn of the run. */
+export const isSideCall = (gen: ReducedGeneration): boolean =>
+  gen.newUser.some((text) => SIDE_CALL_TAGS.some((tag) => text.trimStart().startsWith(tag)));
+
+/** 400 or more characters, or a Markdown heading, list or table. */
+export function isSubstantial(text: string): boolean {
+  return text.length >= 400 || /^ {0,3}(#{1,6}\s|[-*+]\s|\d+[.)]\s|\|.*\|)/m.test(text);
+}
+
+const isReport = (g: ReducedGeneration) => g.output.tools.length === 0 && isSubstantial(g.output.text);
+
+function median(values: number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+export function figuresFor(gens: ReducedGeneration[]): Figures {
+  const sum = (pick: (g: ReducedGeneration) => number) => gens.reduce((total, g) => total + pick(g), 0);
+  const output = sum((g) => g.usage.output);
+  const generationMs = sum((g) => g.latencyMs);
+  const tools: Record<string, number> = {};
+  for (const name of gens.flatMap((g) => g.output.tools)) tools[name] = (tools[name] ?? 0) + 1;
+  return {
+    wallMs: Date.parse(gens.at(-1)!.endTime) - Date.parse(gens[0].startTime),
+    turns: gens.length,
+    input: sum((g) => g.usage.input),
+    cached: sum((g) => g.usage.cached),
+    output,
+    reasoning: sum((g) => g.usage.reasoning),
+    generationMs,
+    outputTps: generationMs > 0 ? Math.round((output / (generationMs / 1000)) * 10) / 10 : 0,
+    ttftMedianMs: median(gens.map((g) => g.ttftMs).filter((ms): ms is number => ms !== null)),
+    tools,
+  };
+}
+
+/** The human text a generation brings in, its new human messages joined by a blank line, or null. */
+function arrivingText(gen: ReducedGeneration): string | null {
+  const texts = gen.newUser.map(humanText).filter((text): text is string => text !== null);
+  return texts.length ? texts.join('\n\n') : null;
+}
+
+/** Indices `i > 0` (generation 0 brings the start prompt) where a human message arrives. */
+function humanArrivals(gens: ReducedGeneration[]): number[] {
+  return gens.flatMap((gen, i) => (i > 0 && arrivingText(gen) !== null ? [i] : []));
+}
+
+function lastReportIndex(gens: ReducedGeneration[], from: number, to: number): number {
+  for (let i = to - 1; i >= from; i--) if (isReport(gens[i])) return i;
+  return -1;
+}
+
+export function extractWorld(session: ReducedSession): WorldRecord {
+  const { sessionId } = session;
+  const gens = session.generations.filter((gen) => !isSideCall(gen));
+  const { skill, prompt, dials } = parseSkillPrompt(session.firstUserTexts);
+  const arrivals = humanArrivals(gens);
+  const summaryIndex = lastReportIndex(gens, 0, arrivals[0] ?? gens.length);
+  if (summaryIndex === -1) throw new Error(`${sessionId}: no final report before the first human message`);
+  const summary = gens[summaryIndex];
+
+  const adjustments = arrivals.map((start, k) => {
+    const end = arrivals[k + 1] ?? gens.length;
+    const report = lastReportIndex(gens, start, end);
+    return {
+      at: gens[start].startTime,
+      message: arrivingText(gens[start])!,
+      reportMarkdown: report === -1 ? '' : gens[report].output.text,
+      figures: figuresFor(gens.slice(start, end)),
+    };
+  });
+
+  return {
+    sessionId,
+    fingerprint: sceneFingerprint(skill, prompt),
+    skill,
+    prompt,
+    dials,
+    modelId: gens[0].model,
+    thinking: gens[0].reasoningEffort,
+    startedAt: gens[0].startTime,
+    summaryAt: summary.endTime,
+    reportMarkdown: summary.output.text,
+    figures: figuresFor(gens.slice(0, summaryIndex + 1)),
+    adjustments,
+  };
+}

@@ -1,0 +1,52 @@
+{
+  "sessionId": "01a23d72-e18b-7742-a310-d59ae8003dc2",
+  "fingerprint": "72a011f0cd4c",
+  "skill": "world-taste",
+  "prompt": "WORLD:      a small log cabin on a mirror-still lake in a pine valley, late summer\nTIME:       sunset, clear, thin haze on the water\nHERO SHOT:  backlit cabin across still water, one warm window and chimney smoke,\n            reeds and wet stones close, far pines fading into amber haze\nDIRECTION:  #15 Lakeside cabin evening, pushed toward #9 mountain valley late afternoon\nCAMERA:     ground level\nDIALS:      REALISM 7 · DENSITY 7 · LIFE 6",
+  "dials": "REALISM 7 · DENSITY 7 · LIFE 6",
+  "modelId": "DeepSeek-V4.1-Flash-1017",
+  "thinking": "high",
+  "startedAt": "2026-12-03T19:47:55.854Z",
+  "summaryAt": "2026-12-03T20:47:34.097Z",
+  "reportMarkdown": "🌲 Built at `cabin`, dev server live on `<local server>`.\n\n**What ships**\n- `src/world.js`: lake basin, pine valley, sunset opening, custom sunset light track, six cameras.\n- `src/props.js`: log cabin with lit window, chimney smoke, dock/boat, reed beds with leaves, wet stones, synthesized wind/water/crickets/birds.\n- `src/main.js`: custom light keys wired.\n- `src/lib/terrain.js`: softened rock-bedding contrast to stop the hillside reading as stripes.\n- `README.md` + `assets/hero.png` + `refs/CREDITS.md`.\n\n**Verification**\n| Check | Result |\n|---|---|\n| Final `world-check` `?hud=0` | No must-fix; Metal M4; 60 fps, p95 18 ms |\n| `?hud=1` check | No must-fix, no console errors |\n| `pnpm build` | Clean, no warnings |\n| `pnpm capture` | 7 stills, 5 comparison sheets, 60 fps |\n\nProof:\n- `.world-check/run-mrP4UT/contact-sheet.png` and `report.md`\n- `.world-check/run-bQuwP8/report.md` (HUD-on)\n- `stills/compare/hero.png`, `stills/hero.png`, `assets/hero.png`\n\n**Still differs from references, deliberately**\n- Hero is darker than the daylight cabin photos; the dusk reference is `refs/meadow/01`. Brightness warnings are expected.\n- Rock bedding remains faintly visible on steep slopes; softened rather than removed, because more haze would wash the valley.\n- Water sun path clips near white; that is the low sun’s mirror reflection and the signature of the still lake.\n- Cabin is simplified at 50 m; no interior, because the brief frames it across water.\n- Reeds are procedural cattails; no seed fluff.\n\nRun: `pnpm dev`, `?cam=hero`, `?hud=0`. Audio starts on first click/key.",
+  "figures": {
+    "wallMs": 3578243,
+    "turns": 110,
+    "input": 1300269,
+    "cached": 17010688,
+    "output": 50101,
+    "reasoning": 97850,
+    "generationMs": 2993550,
+    "outputTps": 16.7,
+    "ttftMedianMs": null,
+    "tools": {
+      "bash": 73,
+      "read": 75,
+      "todo": 1,
+      "write": 5,
+      "grep": 1
+    }
+  },
+  "adjustments": [
+    {
+      "at": "2026-12-03T21:43:06.530Z",
+      "message": "lets adjust this error in the terrain it looks unnatural very steep valley... [image]",
+      "reportMarkdown": "🌄 Root cause found and fixed.\n\n**Root cause:** the valley walls started at `|x| = 60 m` and climbed to `150 m`, with a narrow north ridge. The circled \"shaft\" was not a sky shader bug — it was the sky seen through a steep V-shaped slot. Evidence: disabling the cloud bars left the column unchanged; widening the terrain removed it.\n\n**Change**\n- Walls now start at `200 m` and rise to `90 m` over `400 m`.\n- North ridge lowered and the sunset opening widened.\n- Tree placement moved onto the widened hills; tree budget tuned to `25,802` trees / `12.31M` tris.\n- The valley is now a broad pine basin, not a slot canyon.\n\n**Verification**\n| Check | Result |\n|---|---|\n| `world-check` hero, `?hud=0` | No must-fix; 60 fps; Metal M4 |\n| `world-check` `?hud=1` | No must-fix, no console errors |\n| `pnpm capture` | 7 stills, 60 fps, 12.31M tris |\n| Final proof | `.world-check/run-aAHNhO/contact-sheet.png`, `.world-check/run-DMns6o/report.md` |\n| Updated hero | `stills/hero.png`, `assets/hero.png` |\n\nThe smoke camera (the likely frame you circled) now shows a wide sky and forested valley; the V slot is gone. The upper hills still show some rock bedding, but it reads as strata rather than a broken render.",
+      "figures": {
+        "wallMs": 1500049,
+        "turns": 37,
+        "input": 572043,
+        "cached": 9181184,
+        "output": 8404,
+        "reasoning": 28932,
+        "generationMs": 932863,
+        "outputTps": 9,
+        "ttftMedianMs": null,
+        "tools": {
+          "bash": 26,
+          "read": 12
+        }
+      }
+    }
+  ]
+}

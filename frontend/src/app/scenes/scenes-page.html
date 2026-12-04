@@ -1,0 +1,84 @@
+<section class="mx-auto max-w-[1600px] px-4 pt-6 pb-2 sm:px-6">
+  <p class="text-xs font-semibold tracking-[0.2em] text-[#7cf0b0] uppercase" i18n>A benchmark for local inference</p>
+  <h1 class="mt-2 max-w-3xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl" i18n>
+    One prompt. Many local models. See the worlds they build.
+  </h1>
+  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-400" i18n>
+    Each scene gives every model the same prompt, harness and skill. Open a scene to compare what each model made, how long it
+    took, and what it cost in tokens.
+  </p>
+  <p class="mt-3 text-xs text-neutral-500">
+    {{ sceneLabel }} · {{ worldCount }} worlds · {{ modelCount }} models
+  </p>
+</section>
+
+<nav class="sticky top-0 z-10 bg-[#0f0f10]/90 backdrop-blur" aria-label="Filter scenes" i18n-aria-label>
+  <div class="mx-auto flex max-w-[1600px] gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+    @for (chip of chips; track chipKey(chip)) {
+      <button
+        type="button"
+        class="shrink-0 rounded-lg px-3 py-1.5 text-sm transition-colors"
+        [class]="
+          chipKey(chip) === chipKey(active())
+            ? 'bg-neutral-100 font-semibold text-[#0f0f10]'
+            : 'bg-[#272727] text-neutral-200 hover:bg-[#3a3a3a]'
+        "
+        [attr.aria-pressed]="chipKey(chip) === chipKey(active())"
+        (click)="active.set(chip)"
+      >
+        {{ chipLabel(chip) }}
+      </button>
+    }
+  </div>
+</nav>
+
+<section class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-4 gap-y-8 px-4 pt-2 pb-16 sm:grid-cols-2 sm:px-6 xl:grid-cols-3">
+  @for (scene of scenes(); track scene.slug) {
+    @let world = cover(scene);
+    <a
+      [routerLink]="['/scenes', scene.slug]"
+      class="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7cf0b0]"
+      (pointerenter)="video.play()"
+      (pointerleave)="video.stop()"
+    >
+      <div
+        class="relative aspect-video overflow-hidden rounded-2xl bg-[#181818]"
+        [style.view-transition-name]="'scene-' + scene.slug"
+      >
+        <img [src]="world.media.poster" [alt]="scene.title" class="absolute inset-0 h-full w-full object-cover" />
+        <video
+          #video="appHoverVideo"
+          appHoverVideo
+          [src]="world.media.video"
+          [poster]="world.media.poster"
+          muted
+          loop
+          playsinline
+          preload="none"
+          class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          aria-hidden="true"
+        ></video>
+        @if ($first && active().kind === 'all') {
+          <span class="absolute top-2 left-2 rounded-md bg-[#7cf0b0] px-1.5 py-0.5 text-[11px] font-bold text-[#0f0f10]" i18n>NEW</span>
+        }
+        <span class="absolute right-2 bottom-2 rounded-md bg-black/75 px-2 py-0.5 text-xs font-medium" i18n>
+          {{ scene.worlds.length }} models
+        </span>
+      </div>
+      <div class="flex gap-3 pt-3">
+        <div class="flex pt-0.5">
+          @for (model of models(scene).slice(0, 4); track model.id; let i = $index) {
+            <app-model-avatar [model]="model" [size]="26" [class.-ml-2]="i > 0" />
+          }
+        </div>
+        <div class="min-w-0">
+          <h2 class="line-clamp-2 text-base leading-snug font-semibold group-hover:text-white">{{ scene.title }}</h2>
+          <p class="mt-1 line-clamp-2 text-sm text-neutral-400">{{ scene.description }}</p>
+          <p class="mt-1 text-xs text-neutral-500">{{ scene.skill }} · <span i18n>updated</span> {{ formatDate(scene.updatedAt) }}</p>
+        </div>
+      </div>
+    </a>
+  } @empty {
+    <p class="col-span-full py-16 text-center text-neutral-500" i18n>No scenes match this filter.</p>
+  }
+</section>

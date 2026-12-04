@@ -1,0 +1,19 @@
+import { RenderMode, ServerRoute } from '@angular/ssr';
+import { CATALOG } from './content/catalog';
+
+export const serverRoutes: ServerRoute[] = [
+  { path: '', renderMode: RenderMode.Prerender },
+  {
+    path: 'scenes/:scene',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => CATALOG.scenes.map((s) => ({ scene: s.slug })),
+  },
+  {
+    path: 'scenes/:scene/:model',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () =>
+      CATALOG.scenes.flatMap((s) => s.worlds.map((w) => ({ scene: s.slug, model: w.model.slug }))),
+  },
+  { path: '404', renderMode: RenderMode.Prerender },
+  { path: '**', renderMode: RenderMode.Client },
+];

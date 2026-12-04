@@ -1,0 +1,38 @@
+[
+  {
+    "id": "DeepSeek-V4.1-Flash-1017",
+    "slug": "deepseek-v4-1-flash",
+    "name": "DeepSeek-V4.1-Flash",
+    "family": "DeepSeek",
+    "color": "#4d8bf5",
+    "logo": "/models/deepseek.svg",
+    "maker": "DeepSeek"
+  },
+  {
+    "id": "Inkling-2-Small-DERISKED",
+    "slug": "inkling-2-small",
+    "name": "Inkling-2-Small",
+    "family": "Inkling",
+    "color": "#e8a33d",
+    "logo": "/models/thinking-machines.svg",
+    "maker": "Thinking Machines"
+  },
+  {
+    "id": "Qwen3.8-Flash-Next",
+    "slug": "qwen3-8-flash-next",
+    "name": "Qwen3.8-Flash-Next",
+    "family": "Qwen",
+    "color": "#a678f0",
+    "logo": "/models/qwen.svg",
+    "maker": "Alibaba Qwen"
+  },
+  {
+    "id": "GLM-5.3-Flash-EXL3",
+    "slug": "glm-5-3-flash",
+    "name": "GLM-5.3-Flash",
+    "family": "GLM",
+    "color": "#f06a7a",
+    "logo": "/models/zai.svg",
+    "maker": "Z.ai"
+  }
+]

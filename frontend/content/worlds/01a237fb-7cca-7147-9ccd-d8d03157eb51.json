@@ -1,0 +1,36 @@
+{
+  "sessionId": "01a237fb-7cca-7147-9ccd-d8d03157eb51",
+  "fingerprint": "72a011f0cd4c",
+  "skill": "world-taste",
+  "prompt": "WORLD:      a small log cabin on a mirror-still lake in a pine valley, late summer\nTIME:       sunset, clear, thin haze on the water\nHERO SHOT:  backlit cabin across still water, one warm window and chimney smoke,\n            reeds and wet stones close, far pines fading into amber haze\nDIRECTION:  #15 Lakeside cabin evening, pushed toward #9 mountain valley late afternoon\nCAMERA:     ground level\nDIALS:      REALISM 7 · DENSITY 7 · LIFE 6",
+  "dials": "REALISM 7 · DENSITY 7 · LIFE 6",
+  "modelId": "Inkling-2-Small-DERISKED",
+  "thinking": "high",
+  "startedAt": "2026-12-02T18:19:22.294Z",
+  "summaryAt": "2026-12-03T01:25:24.309Z",
+  "reportMarkdown": "Build and verification are complete; final state here is what's actually shipped and checked, not what's on disk for show.\n\n**Verified after last edit** (`README.md` + proof copies): `node -e \"import('./src/props.js')...\"` → \"props ok\"; `ls proof` confirms `StillWater.mp4`, `StillWater-first.png`, `hero.png`, `hero-compare.png`, `check-contact-sheet.png`, `check-report.{md,json}` exist; ffprobe on the MP4: 1920×1080, `r_frame_rate=60/1`, 1843 frames, 30.7 s; `StillWater-first.png` opens on the hero (loader/ghost trimmed; title card gone).\n\n**Check runs (must-fix = none)**: run-dN5Bc4 (`?hud=0`, 1280×720, 55 fps, p95 33 ms, 15 refs) and run-GRiuPD (`?hud=1`, 1280×720, 60 fps, p95 19 ms, Metal/M4) both report \"Must fix: Nothing\". `proof/check-contact-sheet.png` is that HUD-visible run's sheet; its bottom 8 frames at 0.25× are the slow-motion strip (something moves, so the frames do).\n\n**Still differs from references** (left, on purpose):\n- Every shot sits darker/closer to amber than the Commons CC BY-SA ceiling (hero 0.308 vs 0.45 avg refs; wide 0.247; away 0.241; lake 0.171 with 19% near-black flagged \"crushed\"). Raising fill/IBL past 0.72 washes out the #15 blue-shadow contrast; references are mostly brighter daylight/sunset.\n- `lake` still trips the near-black warning (19.05%) — cabin backlit, tree dark, intentionally left.\n- `away` beats composition over density (crater of 0.95 tree acceptance) — left because DENSITY 7 allows it in a feed shot.\n- Saturation differs (meadow 0.478/wide 0.547 vs refs ~0.35) — grade was raised into saturation on the sun disc; left.\n\n**Caveats / not done**:\n- `StillWater.mp4` has **no audio track** (Playwright `recordVideo`; audio is Web Audio live on first click/key, started from `pointerdown`/`keydown`). Ambience is heard only in-browser.\n- Recording was ffmpeg-re-trimmed twice to remove the title loader; there is no in-app \"skip loader\" flag, so the MP4's zero-second frame is a re-created first frame, not a live-capture of a 0 s launch.\n- `dist/index.html` build logged one benign warning (`Import 'CENTER' will always be undefined` in main.js); harmless fallback to GRASS center.\n- Dev server kept supervised as `world-dev` at `<local server>`.\n\nRefs move per your approval: 15 files are flat (`<camera>-NN-*`); the five subfolders were removed after enumerating contents (all flat-link identical inodes, never lost); CREDITS/OBSERVATIONS/README/tools updated to flat paths. No other deletions made.\n\nRemaining known warnings are documented in `README.md` under \"Known differs from the references\". If you want the scene brightened toward the references (IBL > 0.72, SAT ≥ 0.95) or the lake's near-black warning chased, that's one dial change plus a re-run of world-check; say so and I'll do it.",
+  "figures": {
+    "wallMs": 25562015,
+    "turns": 250,
+    "input": 33265133,
+    "cached": 274773,
+    "output": 60753,
+    "reasoning": 115211,
+    "generationMs": 22669058,
+    "outputTps": 2.7,
+    "ttftMedianMs": null,
+    "tools": {
+      "read": 79,
+      "bash": 154,
+      "write": 6,
+      "todo": 7,
+      "eval": 12,
+      "edit": 22,
+      "glob": 1,
+      "grep": 1,
+      "ask": 1,
+      "wait": 1
+    }
+  },
+  "adjustments": []
+}
