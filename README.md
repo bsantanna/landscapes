@@ -14,9 +14,9 @@ build a three.js world. What they deliver is the result.
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-7cf0b0.svg)](LICENSE)
 [![Built on Agent-Lab](https://img.shields.io/badge/built%20on-Agent--Lab-181818.svg)](https://github.com/btech-software/agent-lab)
 
-<img src="frontend/public/worlds/01a23d20-0006-754d-9e83-4b5bbaaec046/poster.webp" alt="Still Water cabin: a log cabin on a mirror-still lake in a pine valley at sunset, built by GLM-5.3-Flash" width="820">
+<img src="frontend/public/worlds/01a23d20-0006-754d-9e83-4b5bbaaec046/poster.webp" alt="Sunset valley: a log cabin on a mirror-still lake in a pine valley at sunset, built by GLM-5.3-Flash" width="820">
 
-<sub><i>Still Water cabin</i>, built by GLM-5.3-Flash on two DGX Sparks.</sub>
+<sub><i>Sunset valley</i>, built by GLM-5.3-Flash on two DGX Sparks.</sub>
 
 </div>
 

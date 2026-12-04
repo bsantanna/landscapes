@@ -9,9 +9,9 @@ const catalogOf = (...slugs: string[]): Catalog => ({
 
 describe('catalog', () => {
   it('resolves the GLM world of the cabin scene', () => {
-    expect(sceneBySlug('still-water-cabin')?.title).toBe('Still Water cabin');
-    expect(worldBySlugs('still-water-cabin', 'glm-5-3-flash')?.model.name).toBe('GLM-5.3-Flash');
-    expect(worldBySlugs('still-water-cabin', 'nope')).toBeUndefined();
+    expect(sceneBySlug('sunset-valley')?.title).toBe('Sunset valley');
+    expect(worldBySlugs('sunset-valley', 'glm-5-3-flash')?.model.name).toBe('GLM-5.3-Flash');
+    expect(worldBySlugs('sunset-valley', 'nope')).toBeUndefined();
     expect(CATALOG.scenes[0].worlds.length).toBe(4);
   });
 

@@ -15,9 +15,6 @@ import { Seo } from '../seo/seo';
 export class ScenesPage {
   /** Newest first (content:build sorts them). */
   protected readonly scenes = CATALOG.scenes;
-  protected readonly sceneLabel = `${CATALOG.scenes.length} ${CATALOG.scenes.length === 1 ? $localize`scene` : $localize`scenes`}`;
-  protected readonly worldCount = CATALOG.scenes.reduce((n, s) => n + s.worlds.length, 0);
-  protected readonly modelCount = new Set(CATALOG.scenes.flatMap((s) => s.worlds.map((w) => w.model.id))).size;
   protected readonly cover = coverWorld;
   protected readonly formatDate = formatDate;
 

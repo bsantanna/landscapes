@@ -15,7 +15,7 @@ describe('build output', () => {
     const html = read('index.html');
     expect(html).toMatch(/<app-root[^>]*>\s*<\S/);
     expect(html).not.toMatch(/<app-root[^>]*>\s*<\/app-root>/);
-    expect(html).toMatch(/<h1[^>]*>[^<]*One prompt\. Many local models/);
+    expect(html).toMatch(/<h1[^>]*>[^<]*Local AI models, making worlds/);
     for (const scene of catalog.scenes) expect(html).toContain(scene.title);
   });
 
