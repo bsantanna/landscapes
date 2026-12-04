@@ -10,8 +10,12 @@ export interface ModelInfo {
   logo: string;
   /** Who makes the model, for the logo's label. */
   maker: string;
+  /** The maker's official website. */
+  makerUrl: string;
   /** The machines it ran on in the lab, e.g. "2× NVIDIA DGX Spark". */
   hardware: string;
+  /** The Mia AI Lab serving recipe this model ran with. */
+  recipe: string;
   /** The maker's model card on Hugging Face. */
   huggingface: string;
 }
@@ -45,6 +49,23 @@ export interface AdjustmentRecord {
   figures: Figures;
 }
 
+/** One model call on the session clock, for the timeline. */
+export interface TimelineCall {
+  /** Start, in ms after the session's first call. */
+  t: number;
+  /** Duration, in ms. */
+  d: number;
+  /** Time to first token, in ms, when known. */
+  ttft: number | null;
+  /** 0 for the initial build, k for adjustment k. */
+  phase: number;
+  input: number;
+  cached: number;
+  output: number;
+  /** Tools the call asked for; none for a text reply. */
+  tools: string[];
+}
+
 /** content/worlds/<sessionId>.json */
 export interface WorldRecord {
   sessionId: string;
@@ -59,16 +80,18 @@ export interface WorldRecord {
   reportMarkdown: string;
   figures: Figures;
   adjustments: AdjustmentRecord[];
+  /** Every model call of the session (side calls excluded), in start order. */
+  timeline: TimelineCall[];
 }
 
-export interface CatalogWorld extends Omit<WorldRecord, 'reportMarkdown' | 'adjustments'> {
+export interface CatalogWorld extends Omit<WorldRecord, 'reportMarkdown' | 'adjustments' | 'timeline'> {
   title: string;
   model: ModelInfo;
   sceneSlug: string;
   reportHtml: string;
   adjustments: (Omit<AdjustmentRecord, 'reportMarkdown'> & { reportHtml: string })[];
-  /** Site-absolute URLs. */
-  media: { world: string; video: string; poster: string; stills: Record<string, string> };
+  /** Site-absolute URLs; `timeline` is a JSON TimelineCall[], loaded on demand. */
+  media: { world: string; video: string; poster: string; timeline: string; stills: Record<string, string> };
   /** The latest startedAt in its scene. */
   isNew: boolean;
 }

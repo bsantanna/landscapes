@@ -52,5 +52,5544 @@
         }
       }
     }
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "d": 23960,
+      "ttft": null,
+      "phase": 0,
+      "input": 30117,
+      "cached": 0,
+      "output": 253,
+      "tools": [
+        "bash",
+        "read"
+      ]
+    },
+    {
+      "t": 24179,
+      "d": 6016,
+      "ttft": null,
+      "phase": 0,
+      "input": 5493,
+      "cached": 30112,
+      "output": 107,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 30349,
+      "d": 8466,
+      "ttft": null,
+      "phase": 0,
+      "input": 9853,
+      "cached": 35600,
+      "output": 202,
+      "tools": [
+        "bash",
+        "read"
+      ]
+    },
+    {
+      "t": 39583,
+      "d": 4567,
+      "ttft": null,
+      "phase": 0,
+      "input": 1525,
+      "cached": 45448,
+      "output": 188,
+      "tools": [
+        "bash",
+        "read"
+      ]
+    },
+    {
+      "t": 44313,
+      "d": 5496,
+      "ttft": null,
+      "phase": 0,
+      "input": 2882,
+      "cached": 46968,
+      "output": 177,
+      "tools": [
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "t": 49972,
+      "d": 37656,
+      "ttft": null,
+      "phase": 0,
+      "input": 7486,
+      "cached": 49845,
+      "output": 445,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 87876,
+      "d": 10353,
+      "ttft": null,
+      "phase": 0,
+      "input": 1413,
+      "cached": 57326,
+      "output": 187,
+      "tools": [
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "t": 98419,
+      "d": 4160,
+      "ttft": null,
+      "phase": 0,
+      "input": 1465,
+      "cached": 58734,
+      "output": 128,
+      "tools": [
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "t": 102665,
+      "d": 10016,
+      "ttft": null,
+      "phase": 0,
+      "input": 1085,
+      "cached": 60194,
+      "output": 401,
+      "tools": [
+        "bash",
+        "write"
+      ]
+    },
+    {
+      "t": 112883,
+      "d": 2420,
+      "ttft": null,
+      "phase": 0,
+      "input": 533,
+      "cached": 61274,
+      "output": 86,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 175584,
+      "d": 9366,
+      "ttft": null,
+      "phase": 0,
+      "input": 133,
+      "cached": 61802,
+      "output": 114,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 185033,
+      "d": 9613,
+      "ttft": null,
+      "phase": 0,
+      "input": 2274,
+      "cached": 61930,
+      "output": 121,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 194976,
+      "d": 4507,
+      "ttft": null,
+      "phase": 0,
+      "input": 2169,
+      "cached": 64199,
+      "output": 158,
+      "tools": [
+        "bash",
+        "read"
+      ]
+    },
+    {
+      "t": 199595,
+      "d": 4844,
+      "ttft": null,
+      "phase": 0,
+      "input": 1887,
+      "cached": 66363,
+      "output": 150,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 204917,
+      "d": 12375,
+      "ttft": null,
+      "phase": 0,
+      "input": 3641,
+      "cached": 68245,
+      "output": 133,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 217919,
+      "d": 15455,
+      "ttft": null,
+      "phase": 0,
+      "input": 3009,
+      "cached": 71881,
+      "output": 143,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 234098,
+      "d": 38412,
+      "ttft": null,
+      "phase": 0,
+      "input": 47141,
+      "cached": 30112,
+      "output": 119,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 272959,
+      "d": 17297,
+      "ttft": null,
+      "phase": 0,
+      "input": 1232,
+      "cached": 77248,
+      "output": 94,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 290833,
+      "d": 35645,
+      "ttft": null,
+      "phase": 0,
+      "input": 48300,
+      "cached": 30112,
+      "output": 77,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 326781,
+      "d": 33231,
+      "ttft": null,
+      "phase": 0,
+      "input": 47727,
+      "cached": 30112,
+      "output": 83,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 360470,
+      "d": 35522,
+      "ttft": null,
+      "phase": 0,
+      "input": 48556,
+      "cached": 30112,
+      "output": 80,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 396891,
+      "d": 52718,
+      "ttft": null,
+      "phase": 0,
+      "input": 48529,
+      "cached": 30112,
+      "output": 80,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 449861,
+      "d": 20101,
+      "ttft": null,
+      "phase": 0,
+      "input": 2115,
+      "cached": 78636,
+      "output": 78,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 470601,
+      "d": 51958,
+      "ttft": null,
+      "phase": 0,
+      "input": 50703,
+      "cached": 30112,
+      "output": 79,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 523051,
+      "d": 34572,
+      "ttft": null,
+      "phase": 0,
+      "input": 163,
+      "cached": 80810,
+      "output": 1138,
+      "tools": [
+        "todo",
+        "write"
+      ]
+    },
+    {
+      "t": 557949,
+      "d": 17024,
+      "ttft": null,
+      "phase": 0,
+      "input": 1868,
+      "cached": 80968,
+      "output": 94,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 590567,
+      "d": 12872,
+      "ttft": null,
+      "phase": 0,
+      "input": 146,
+      "cached": 82831,
+      "output": 46,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 604235,
+      "d": 71015,
+      "ttft": null,
+      "phase": 0,
+      "input": 53583,
+      "cached": 30112,
+      "output": 235,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 711501,
+      "d": 17366,
+      "ttft": null,
+      "phase": 0,
+      "input": 636,
+      "cached": 83690,
+      "output": 136,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 748759,
+      "d": 15132,
+      "ttft": null,
+      "phase": 0,
+      "input": 493,
+      "cached": 84321,
+      "output": 74,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 784635,
+      "d": 23382,
+      "ttft": null,
+      "phase": 0,
+      "input": 125,
+      "cached": 84809,
+      "output": 108,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 828997,
+      "d": 17028,
+      "ttft": null,
+      "phase": 0,
+      "input": 199,
+      "cached": 84929,
+      "output": 99,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 846940,
+      "d": 14795,
+      "ttft": null,
+      "phase": 0,
+      "input": 164,
+      "cached": 85123,
+      "output": 113,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 862350,
+      "d": 14112,
+      "ttft": null,
+      "phase": 0,
+      "input": 175,
+      "cached": 85282,
+      "output": 43,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 876974,
+      "d": 41986,
+      "ttft": null,
+      "phase": 0,
+      "input": 55053,
+      "cached": 30112,
+      "output": 43,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 919445,
+      "d": 40952,
+      "ttft": null,
+      "phase": 0,
+      "input": 53763,
+      "cached": 30112,
+      "output": 44,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 960870,
+      "d": 34387,
+      "ttft": null,
+      "phase": 0,
+      "input": 52580,
+      "cached": 30112,
+      "output": 43,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 995656,
+      "d": 63091,
+      "ttft": null,
+      "phase": 0,
+      "input": 51437,
+      "cached": 30112,
+      "output": 165,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1071522,
+      "d": 28137,
+      "ttft": null,
+      "phase": 0,
+      "input": 2964,
+      "cached": 81544,
+      "output": 481,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1100055,
+      "d": 21603,
+      "ttft": null,
+      "phase": 0,
+      "input": 836,
+      "cached": 84503,
+      "output": 1222,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 1122052,
+      "d": 99269,
+      "ttft": null,
+      "phase": 0,
+      "input": 1268,
+      "cached": 85334,
+      "output": 277,
+      "tools": [
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "t": 1224681,
+      "d": 23030,
+      "ttft": null,
+      "phase": 0,
+      "input": 2774,
+      "cached": 86597,
+      "output": 503,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1248308,
+      "d": 10397,
+      "ttft": null,
+      "phase": 0,
+      "input": 746,
+      "cached": 89366,
+      "output": 194,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 1258970,
+      "d": 12362,
+      "ttft": null,
+      "phase": 0,
+      "input": 392,
+      "cached": 90107,
+      "output": 748,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1274472,
+      "d": 57816,
+      "ttft": null,
+      "phase": 0,
+      "input": 2238,
+      "cached": 90494,
+      "output": 110,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 1332514,
+      "d": 75934,
+      "ttft": null,
+      "phase": 0,
+      "input": 1059,
+      "cached": 92727,
+      "output": 3160,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 1408823,
+      "d": 7488,
+      "ttft": null,
+      "phase": 0,
+      "input": 3198,
+      "cached": 93781,
+      "output": 49,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 1416691,
+      "d": 9203,
+      "ttft": null,
+      "phase": 0,
+      "input": 859,
+      "cached": 96974,
+      "output": 183,
+      "tools": [
+        "read",
+        "bash"
+      ]
+    },
+    {
+      "t": 1426086,
+      "d": 8331,
+      "ttft": null,
+      "phase": 0,
+      "input": 2243,
+      "cached": 97828,
+      "output": 112,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1434795,
+      "d": 176419,
+      "ttft": null,
+      "phase": 0,
+      "input": 1164,
+      "cached": 100066,
+      "output": 3456,
+      "tools": [
+        "todo",
+        "write"
+      ]
+    },
+    {
+      "t": 1611357,
+      "d": 17301,
+      "ttft": null,
+      "phase": 0,
+      "input": 4145,
+      "cached": 101225,
+      "output": 532,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1629281,
+      "d": 123627,
+      "ttft": null,
+      "phase": 0,
+      "input": 1016,
+      "cached": 105365,
+      "output": 3404,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 1753226,
+      "d": 28377,
+      "ttft": null,
+      "phase": 0,
+      "input": 3440,
+      "cached": 106376,
+      "output": 249,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1782150,
+      "d": 28911,
+      "ttft": null,
+      "phase": 0,
+      "input": 355,
+      "cached": 109811,
+      "output": 1031,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 1811444,
+      "d": 15735,
+      "ttft": null,
+      "phase": 0,
+      "input": 1702,
+      "cached": 110161,
+      "output": 310,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1827777,
+      "d": 13779,
+      "ttft": null,
+      "phase": 0,
+      "input": 497,
+      "cached": 111858,
+      "output": 411,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1842139,
+      "d": 22054,
+      "ttft": null,
+      "phase": 0,
+      "input": 632,
+      "cached": 112350,
+      "output": 435,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 1864573,
+      "d": 19228,
+      "ttft": null,
+      "phase": 0,
+      "input": 784,
+      "cached": 112977,
+      "output": 389,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1884360,
+      "d": 63146,
+      "ttft": null,
+      "phase": 0,
+      "input": 574,
+      "cached": 113756,
+      "output": 123,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 1947857,
+      "d": 76253,
+      "ttft": null,
+      "phase": 0,
+      "input": 478,
+      "cached": 114325,
+      "output": 826,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2024748,
+      "d": 14599,
+      "ttft": null,
+      "phase": 0,
+      "input": 926,
+      "cached": 114798,
+      "output": 598,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2040260,
+      "d": 26135,
+      "ttft": null,
+      "phase": 0,
+      "input": 628,
+      "cached": 115719,
+      "output": 332,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2066914,
+      "d": 49633,
+      "ttft": null,
+      "phase": 0,
+      "input": 517,
+      "cached": 116342,
+      "output": 485,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2116766,
+      "d": 29577,
+      "ttft": null,
+      "phase": 0,
+      "input": 761,
+      "cached": 116854,
+      "output": 1327,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2146712,
+      "d": 14399,
+      "ttft": null,
+      "phase": 0,
+      "input": 2158,
+      "cached": 117610,
+      "output": 586,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2161681,
+      "d": 26140,
+      "ttft": null,
+      "phase": 0,
+      "input": 766,
+      "cached": 119763,
+      "output": 651,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2188257,
+      "d": 58307,
+      "ttft": null,
+      "phase": 0,
+      "input": 906,
+      "cached": 120524,
+      "output": 269,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2247114,
+      "d": 53710,
+      "ttft": null,
+      "phase": 0,
+      "input": 613,
+      "cached": 121425,
+      "output": 457,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2301208,
+      "d": 26261,
+      "ttft": null,
+      "phase": 0,
+      "input": 839,
+      "cached": 122033,
+      "output": 289,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2328042,
+      "d": 13988,
+      "ttft": null,
+      "phase": 0,
+      "input": 339,
+      "cached": 122867,
+      "output": 368,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2342425,
+      "d": 11205,
+      "ttft": null,
+      "phase": 0,
+      "input": 594,
+      "cached": 123201,
+      "output": 321,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2354438,
+      "d": 23353,
+      "ttft": null,
+      "phase": 0,
+      "input": 616,
+      "cached": 123790,
+      "output": 271,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2378188,
+      "d": 74377,
+      "ttft": null,
+      "phase": 0,
+      "input": 563,
+      "cached": 124401,
+      "output": 718,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2452794,
+      "d": 90212,
+      "ttft": null,
+      "phase": 0,
+      "input": 1248,
+      "cached": 124959,
+      "output": 4340,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 2543401,
+      "d": 27103,
+      "ttft": null,
+      "phase": 0,
+      "input": 4426,
+      "cached": 126202,
+      "output": 678,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2571123,
+      "d": 40973,
+      "ttft": null,
+      "phase": 0,
+      "input": 926,
+      "cached": 130623,
+      "output": 1769,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2612485,
+      "d": 19924,
+      "ttft": null,
+      "phase": 0,
+      "input": 2712,
+      "cached": 131544,
+      "output": 1681,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2632802,
+      "d": 20131,
+      "ttft": null,
+      "phase": 0,
+      "input": 2592,
+      "cached": 134251,
+      "output": 425,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2653279,
+      "d": 59896,
+      "ttft": null,
+      "phase": 0,
+      "input": 719,
+      "cached": 136838,
+      "output": 1168,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2713552,
+      "d": 53036,
+      "ttft": null,
+      "phase": 0,
+      "input": 1863,
+      "cached": 137552,
+      "output": 1696,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2766988,
+      "d": 18012,
+      "ttft": null,
+      "phase": 0,
+      "input": 2665,
+      "cached": 139410,
+      "output": 613,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2785604,
+      "d": 38900,
+      "ttft": null,
+      "phase": 0,
+      "input": 936,
+      "cached": 142070,
+      "output": 324,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2824886,
+      "d": 24563,
+      "ttft": null,
+      "phase": 0,
+      "input": 559,
+      "cached": 143001,
+      "output": 271,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2850470,
+      "d": 8409,
+      "ttft": null,
+      "phase": 0,
+      "input": 428,
+      "cached": 143555,
+      "output": 235,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 2859114,
+      "d": 18706,
+      "ttft": null,
+      "phase": 0,
+      "input": 534,
+      "cached": 143978,
+      "output": 130,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2879165,
+      "d": 8793,
+      "ttft": null,
+      "phase": 0,
+      "input": 176,
+      "cached": 144507,
+      "output": 127,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 2907151,
+      "d": 6365,
+      "ttft": null,
+      "phase": 0,
+      "input": 691,
+      "cached": 144678,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 2913909,
+      "d": 149450,
+      "ttft": null,
+      "phase": 0,
+      "input": 115692,
+      "cached": 30112,
+      "output": 1770,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3063540,
+      "d": 42722,
+      "ttft": null,
+      "phase": 0,
+      "input": 2732,
+      "cached": 145799,
+      "output": 907,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3106629,
+      "d": 44553,
+      "ttft": null,
+      "phase": 0,
+      "input": 1436,
+      "cached": 148526,
+      "output": 582,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3151562,
+      "d": 20132,
+      "ttft": null,
+      "phase": 0,
+      "input": 994,
+      "cached": 149957,
+      "output": 122,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 3190359,
+      "d": 8932,
+      "ttft": null,
+      "phase": 0,
+      "input": 672,
+      "cached": 150946,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 3199666,
+      "d": 88923,
+      "ttft": null,
+      "phase": 0,
+      "input": 123454,
+      "cached": 30112,
+      "output": 1078,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3288959,
+      "d": 49765,
+      "ttft": null,
+      "phase": 0,
+      "input": 1514,
+      "cached": 153561,
+      "output": 1379,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3339074,
+      "d": 13869,
+      "ttft": null,
+      "phase": 0,
+      "input": 2207,
+      "cached": 155070,
+      "output": 96,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3353135,
+      "d": 120644,
+      "ttft": null,
+      "phase": 0,
+      "input": 283,
+      "cached": 157272,
+      "output": 136,
+      "tools": [
+        "read",
+        "read"
+      ]
+    },
+    {
+      "t": 3473946,
+      "d": 208857,
+      "ttft": null,
+      "phase": 0,
+      "input": 1348,
+      "cached": 157550,
+      "output": 6243,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 3682935,
+      "d": 27189,
+      "ttft": null,
+      "phase": 0,
+      "input": 6281,
+      "cached": 158893,
+      "output": 67,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 3710379,
+      "d": 47611,
+      "ttft": null,
+      "phase": 0,
+      "input": 389,
+      "cached": 165169,
+      "output": 1532,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3758354,
+      "d": 45600,
+      "ttft": null,
+      "phase": 0,
+      "input": 2477,
+      "cached": 165553,
+      "output": 123,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 3804338,
+      "d": 12231,
+      "ttft": null,
+      "phase": 0,
+      "input": 272,
+      "cached": 168025,
+      "output": 101,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 3816988,
+      "d": 13520,
+      "ttft": null,
+      "phase": 0,
+      "input": 428,
+      "cached": 168292,
+      "output": 145,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 3830928,
+      "d": 28816,
+      "ttft": null,
+      "phase": 0,
+      "input": 290,
+      "cached": 168715,
+      "output": 121,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 3878923,
+      "d": 11447,
+      "ttft": null,
+      "phase": 0,
+      "input": 686,
+      "cached": 169000,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 3890977,
+      "d": 107236,
+      "ttft": null,
+      "phase": 0,
+      "input": 141522,
+      "cached": 30112,
+      "output": 159,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 3998489,
+      "d": 53634,
+      "ttft": null,
+      "phase": 0,
+      "input": 280,
+      "cached": 171629,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4052492,
+      "d": 62921,
+      "ttft": null,
+      "phase": 0,
+      "input": 642,
+      "cached": 171904,
+      "output": 289,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4115695,
+      "d": 47401,
+      "ttft": null,
+      "phase": 0,
+      "input": 500,
+      "cached": 172541,
+      "output": 284,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4163508,
+      "d": 32249,
+      "ttft": null,
+      "phase": 0,
+      "input": 597,
+      "cached": 173036,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4196989,
+      "d": 87497,
+      "ttft": null,
+      "phase": 0,
+      "input": 755,
+      "cached": 173628,
+      "output": 380,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4284711,
+      "d": 46244,
+      "ttft": null,
+      "phase": 0,
+      "input": 651,
+      "cached": 174378,
+      "output": 1120,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4331298,
+      "d": 65237,
+      "ttft": null,
+      "phase": 0,
+      "input": 1932,
+      "cached": 175024,
+      "output": 104,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4396790,
+      "d": 74392,
+      "ttft": null,
+      "phase": 0,
+      "input": 240,
+      "cached": 176951,
+      "output": 1025,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4471586,
+      "d": 36598,
+      "ttft": null,
+      "phase": 0,
+      "input": 1643,
+      "cached": 177186,
+      "output": 264,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 4508625,
+      "d": 22240,
+      "ttft": null,
+      "phase": 0,
+      "input": 553,
+      "cached": 178824,
+      "output": 308,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4531371,
+      "d": 68233,
+      "ttft": null,
+      "phase": 0,
+      "input": 481,
+      "cached": 179372,
+      "output": 117,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4600030,
+      "d": 63309,
+      "ttft": null,
+      "phase": 0,
+      "input": 1004,
+      "cached": 179848,
+      "output": 2129,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4663746,
+      "d": 105532,
+      "ttft": null,
+      "phase": 0,
+      "input": 184857,
+      "cached": 0,
+      "output": 147,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4769593,
+      "d": 16254,
+      "ttft": null,
+      "phase": 0,
+      "input": 214,
+      "cached": 184852,
+      "output": 223,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 4786364,
+      "d": 25602,
+      "ttft": null,
+      "phase": 0,
+      "input": 375,
+      "cached": 185061,
+      "output": 137,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 4828806,
+      "d": 14719,
+      "ttft": null,
+      "phase": 0,
+      "input": 598,
+      "cached": 185431,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 4844121,
+      "d": 157586,
+      "ttft": null,
+      "phase": 0,
+      "input": 187879,
+      "cached": 0,
+      "output": 2017,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 5001945,
+      "d": 31718,
+      "ttft": null,
+      "phase": 0,
+      "input": 2858,
+      "cached": 187874,
+      "output": 236,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5034118,
+      "d": 56264,
+      "ttft": null,
+      "phase": 0,
+      "input": 455,
+      "cached": 190727,
+      "output": 1358,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 5090794,
+      "d": 26162,
+      "ttft": null,
+      "phase": 0,
+      "input": 2014,
+      "cached": 191177,
+      "output": 323,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 5117399,
+      "d": 23948,
+      "ttft": null,
+      "phase": 0,
+      "input": 706,
+      "cached": 193186,
+      "output": 401,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5142049,
+      "d": 38088,
+      "ttft": null,
+      "phase": 0,
+      "input": 435,
+      "cached": 193887,
+      "output": 422,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5180604,
+      "d": 25392,
+      "ttft": null,
+      "phase": 0,
+      "input": 502,
+      "cached": 194317,
+      "output": 195,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 5206264,
+      "d": 22748,
+      "ttft": null,
+      "phase": 0,
+      "input": 379,
+      "cached": 194814,
+      "output": 112,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5241434,
+      "d": 22798,
+      "ttft": null,
+      "phase": 0,
+      "input": 433,
+      "cached": 195188,
+      "output": 336,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5304945,
+      "d": 23159,
+      "ttft": null,
+      "phase": 0,
+      "input": 369,
+      "cached": 195616,
+      "output": 370,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5331095,
+      "d": 18764,
+      "ttft": null,
+      "phase": 0,
+      "input": 418,
+      "cached": 195980,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5368440,
+      "d": 17478,
+      "ttft": null,
+      "phase": 0,
+      "input": 560,
+      "cached": 196393,
+      "output": 58,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 5386542,
+      "d": 317,
+      "ttft": null,
+      "phase": 0,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 5393256,
+      "d": 311,
+      "ttft": null,
+      "phase": 0,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 5400302,
+      "d": 308,
+      "ttft": null,
+      "phase": 0,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 5407501,
+      "d": 306,
+      "ttft": null,
+      "phase": 0,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 5417316,
+      "d": 311,
+      "ttft": null,
+      "phase": 0,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 5431616,
+      "d": 319,
+      "ttft": null,
+      "phase": 0,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 5438526,
+      "d": 71971,
+      "ttft": null,
+      "phase": 0,
+      "input": 57050,
+      "cached": 0,
+      "output": 329,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5510860,
+      "d": 70480,
+      "ttft": null,
+      "phase": 0,
+      "input": 623,
+      "cached": 57045,
+      "output": 161,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 5581644,
+      "d": 31635,
+      "ttft": null,
+      "phase": 0,
+      "input": 1181,
+      "cached": 57663,
+      "output": 90,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5613662,
+      "d": 18471,
+      "ttft": null,
+      "phase": 0,
+      "input": 830,
+      "cached": 58839,
+      "output": 99,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5632324,
+      "d": 29213,
+      "ttft": null,
+      "phase": 0,
+      "input": 282,
+      "cached": 59664,
+      "output": 109,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5661897,
+      "d": 17850,
+      "ttft": null,
+      "phase": 0,
+      "input": 191,
+      "cached": 59941,
+      "output": 102,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5679919,
+      "d": 18289,
+      "ttft": null,
+      "phase": 0,
+      "input": 131,
+      "cached": 60127,
+      "output": 96,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5698403,
+      "d": 18297,
+      "ttft": null,
+      "phase": 0,
+      "input": 655,
+      "cached": 60253,
+      "output": 99,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5717069,
+      "d": 53327,
+      "ttft": null,
+      "phase": 0,
+      "input": 624,
+      "cached": 60903,
+      "output": 103,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5770771,
+      "d": 30479,
+      "ttft": null,
+      "phase": 0,
+      "input": 204,
+      "cached": 61522,
+      "output": 76,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5801746,
+      "d": 42822,
+      "ttft": null,
+      "phase": 0,
+      "input": 414,
+      "cached": 61721,
+      "output": 848,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 5844795,
+      "d": 23504,
+      "ttft": null,
+      "phase": 0,
+      "input": 1745,
+      "cached": 62130,
+      "output": 297,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 5868547,
+      "d": 18728,
+      "ttft": null,
+      "phase": 0,
+      "input": 794,
+      "cached": 63870,
+      "output": 109,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5905530,
+      "d": 21391,
+      "ttft": null,
+      "phase": 0,
+      "input": 446,
+      "cached": 64659,
+      "output": 77,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5927324,
+      "d": 19360,
+      "ttft": null,
+      "phase": 0,
+      "input": 110,
+      "cached": 65100,
+      "output": 77,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 5947186,
+      "d": 49142,
+      "ttft": null,
+      "phase": 0,
+      "input": 64736,
+      "cached": 0,
+      "output": 108,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 5996546,
+      "d": 29999,
+      "ttft": null,
+      "phase": 0,
+      "input": 567,
+      "cached": 64731,
+      "output": 117,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6026948,
+      "d": 25981,
+      "ttft": null,
+      "phase": 0,
+      "input": 197,
+      "cached": 65293,
+      "output": 110,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6053486,
+      "d": 25349,
+      "ttft": null,
+      "phase": 0,
+      "input": 509,
+      "cached": 65485,
+      "output": 73,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 6079186,
+      "d": 15914,
+      "ttft": null,
+      "phase": 0,
+      "input": 990,
+      "cached": 65989,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 6095687,
+      "d": 22520,
+      "ttft": null,
+      "phase": 0,
+      "input": 1094,
+      "cached": 66974,
+      "output": 0,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6118778,
+      "d": 15164,
+      "ttft": null,
+      "phase": 0,
+      "input": 113,
+      "cached": 68063,
+      "output": 65,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6134291,
+      "d": 28218,
+      "ttft": null,
+      "phase": 0,
+      "input": 194,
+      "cached": 68171,
+      "output": 100,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6162672,
+      "d": 59062,
+      "ttft": null,
+      "phase": 0,
+      "input": 966,
+      "cached": 68360,
+      "output": 112,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6221927,
+      "d": 25249,
+      "ttft": null,
+      "phase": 0,
+      "input": 340,
+      "cached": 69321,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 6247315,
+      "d": 71797,
+      "ttft": null,
+      "phase": 0,
+      "input": 826,
+      "cached": 69656,
+      "output": 582,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6319474,
+      "d": 16414,
+      "ttft": null,
+      "phase": 0,
+      "input": 954,
+      "cached": 70477,
+      "output": 99,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6336304,
+      "d": 23165,
+      "ttft": null,
+      "phase": 0,
+      "input": 767,
+      "cached": 71426,
+      "output": 359,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 6359844,
+      "d": 45266,
+      "ttft": null,
+      "phase": 0,
+      "input": 709,
+      "cached": 72188,
+      "output": 797,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6405459,
+      "d": 24206,
+      "ttft": null,
+      "phase": 0,
+      "input": 1754,
+      "cached": 72892,
+      "output": 729,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6430021,
+      "d": 21879,
+      "ttft": null,
+      "phase": 0,
+      "input": 1102,
+      "cached": 74641,
+      "output": 404,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6452267,
+      "d": 27482,
+      "ttft": null,
+      "phase": 0,
+      "input": 904,
+      "cached": 75738,
+      "output": 148,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6480101,
+      "d": 18317,
+      "ttft": null,
+      "phase": 0,
+      "input": 273,
+      "cached": 76637,
+      "output": 154,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6498799,
+      "d": 18983,
+      "ttft": null,
+      "phase": 0,
+      "input": 237,
+      "cached": 76905,
+      "output": 178,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6518251,
+      "d": 21220,
+      "ttft": null,
+      "phase": 0,
+      "input": 339,
+      "cached": 77137,
+      "output": 173,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 6539849,
+      "d": 22666,
+      "ttft": null,
+      "phase": 0,
+      "input": 367,
+      "cached": 77471,
+      "output": 85,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6562928,
+      "d": 21517,
+      "ttft": null,
+      "phase": 0,
+      "input": 255,
+      "cached": 77833,
+      "output": 91,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6584905,
+      "d": 20255,
+      "ttft": null,
+      "phase": 0,
+      "input": 341,
+      "cached": 78083,
+      "output": 205,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6620227,
+      "d": 20537,
+      "ttft": null,
+      "phase": 0,
+      "input": 821,
+      "cached": 78419,
+      "output": 467,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 6644669,
+      "d": 22438,
+      "ttft": null,
+      "phase": 0,
+      "input": 870,
+      "cached": 79235,
+      "output": 133,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6688827,
+      "d": 17980,
+      "ttft": null,
+      "phase": 0,
+      "input": 549,
+      "cached": 80100,
+      "output": 58,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 6707248,
+      "d": 93962,
+      "ttft": null,
+      "phase": 0,
+      "input": 57577,
+      "cached": 22531,
+      "output": 477,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 6801394,
+      "d": 49210,
+      "ttft": null,
+      "phase": 0,
+      "input": 890,
+      "cached": 80103,
+      "output": 67,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6851207,
+      "d": 50190,
+      "ttft": null,
+      "phase": 0,
+      "input": 1425,
+      "cached": 80988,
+      "output": 684,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 6901788,
+      "d": 18208,
+      "ttft": null,
+      "phase": 0,
+      "input": 1396,
+      "cached": 82408,
+      "output": 342,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6921144,
+      "d": 17286,
+      "ttft": null,
+      "phase": 0,
+      "input": 391,
+      "cached": 83799,
+      "output": 328,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6942333,
+      "d": 14245,
+      "ttft": null,
+      "phase": 0,
+      "input": 364,
+      "cached": 84185,
+      "output": 111,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 6979554,
+      "d": 14043,
+      "ttft": null,
+      "phase": 0,
+      "input": 490,
+      "cached": 84544,
+      "output": 55,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 6994047,
+      "d": 75812,
+      "ttft": null,
+      "phase": 0,
+      "input": 62214,
+      "cached": 24579,
+      "output": 407,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7073321,
+      "d": 21977,
+      "ttft": null,
+      "phase": 0,
+      "input": 517,
+      "cached": 86788,
+      "output": 528,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7098887,
+      "d": 20684,
+      "ttft": null,
+      "phase": 0,
+      "input": 715,
+      "cached": 87300,
+      "output": 422,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7122499,
+      "d": 71884,
+      "ttft": null,
+      "phase": 0,
+      "input": 687,
+      "cached": 88010,
+      "output": 375,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 7194594,
+      "d": 45784,
+      "ttft": null,
+      "phase": 0,
+      "input": 750,
+      "cached": 88692,
+      "output": 625,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 7240621,
+      "d": 45793,
+      "ttft": null,
+      "phase": 0,
+      "input": 1062,
+      "cached": 89437,
+      "output": 136,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7286794,
+      "d": 33321,
+      "ttft": null,
+      "phase": 0,
+      "input": 405,
+      "cached": 90494,
+      "output": 362,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 7320501,
+      "d": 50357,
+      "ttft": null,
+      "phase": 0,
+      "input": 602,
+      "cached": 90894,
+      "output": 589,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 7371239,
+      "d": 18154,
+      "ttft": null,
+      "phase": 0,
+      "input": 1031,
+      "cached": 91491,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 7389794,
+      "d": 26064,
+      "ttft": null,
+      "phase": 0,
+      "input": 1472,
+      "cached": 92517,
+      "output": 1091,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 7416069,
+      "d": 20737,
+      "ttft": null,
+      "phase": 0,
+      "input": 1844,
+      "cached": 93984,
+      "output": 391,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 7437208,
+      "d": 20150,
+      "ttft": null,
+      "phase": 0,
+      "input": 789,
+      "cached": 95823,
+      "output": 336,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7517758,
+      "d": 19625,
+      "ttft": null,
+      "phase": 0,
+      "input": 383,
+      "cached": 96607,
+      "output": 30,
+      "tools": [
+        "wait"
+      ]
+    },
+    {
+      "t": 7577601,
+      "d": 19669,
+      "ttft": null,
+      "phase": 0,
+      "input": 153,
+      "cached": 96985,
+      "output": 96,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7597691,
+      "d": 17964,
+      "ttft": null,
+      "phase": 0,
+      "input": 231,
+      "cached": 97133,
+      "output": 130,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7638014,
+      "d": 19800,
+      "ttft": null,
+      "phase": 0,
+      "input": 511,
+      "cached": 97359,
+      "output": 387,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7661285,
+      "d": 20187,
+      "ttft": null,
+      "phase": 0,
+      "input": 525,
+      "cached": 97865,
+      "output": 94,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 7682091,
+      "d": 52833,
+      "ttft": null,
+      "phase": 0,
+      "input": 73450,
+      "cached": 24579,
+      "output": 452,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7738490,
+      "d": 33663,
+      "ttft": null,
+      "phase": 0,
+      "input": 646,
+      "cached": 98024,
+      "output": 225,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 7772352,
+      "d": 22949,
+      "ttft": null,
+      "phase": 0,
+      "input": 468,
+      "cached": 98665,
+      "output": 279,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7795747,
+      "d": 33641,
+      "ttft": null,
+      "phase": 0,
+      "input": 335,
+      "cached": 99128,
+      "output": 255,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 7829786,
+      "d": 78566,
+      "ttft": null,
+      "phase": 0,
+      "input": 557,
+      "cached": 99458,
+      "output": 493,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 7908735,
+      "d": 23498,
+      "ttft": null,
+      "phase": 0,
+      "input": 925,
+      "cached": 100010,
+      "output": 143,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 7955184,
+      "d": 39057,
+      "ttft": null,
+      "phase": 0,
+      "input": 485,
+      "cached": 100930,
+      "output": 307,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 7994496,
+      "d": 21811,
+      "ttft": null,
+      "phase": 0,
+      "input": 591,
+      "cached": 101410,
+      "output": 109,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8038748,
+      "d": 35276,
+      "ttft": null,
+      "phase": 0,
+      "input": 446,
+      "cached": 101996,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 8074618,
+      "d": 85021,
+      "ttft": null,
+      "phase": 0,
+      "input": 77416,
+      "cached": 24579,
+      "output": 92,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 8159840,
+      "d": 16849,
+      "ttft": null,
+      "phase": 0,
+      "input": 1112,
+      "cached": 101990,
+      "output": 56,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 8177176,
+      "d": 39748,
+      "ttft": null,
+      "phase": 0,
+      "input": 667,
+      "cached": 103097,
+      "output": 398,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 8217176,
+      "d": 18510,
+      "ttft": null,
+      "phase": 0,
+      "input": 777,
+      "cached": 103759,
+      "output": 143,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8258510,
+      "d": 27326,
+      "ttft": null,
+      "phase": 0,
+      "input": 659,
+      "cached": 104531,
+      "output": 56,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 8286448,
+      "d": 68792,
+      "ttft": null,
+      "phase": 0,
+      "input": 80947,
+      "cached": 24579,
+      "output": 155,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8355671,
+      "d": 29183,
+      "ttft": null,
+      "phase": 0,
+      "input": 947,
+      "cached": 105521,
+      "output": 102,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8385262,
+      "d": 43672,
+      "ttft": null,
+      "phase": 0,
+      "input": 528,
+      "cached": 106463,
+      "output": 582,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 8429351,
+      "d": 20971,
+      "ttft": null,
+      "phase": 0,
+      "input": 971,
+      "cached": 106986,
+      "output": 119,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8473352,
+      "d": 15789,
+      "ttft": null,
+      "phase": 0,
+      "input": 410,
+      "cached": 107952,
+      "output": 68,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8489683,
+      "d": 17482,
+      "ttft": null,
+      "phase": 0,
+      "input": 463,
+      "cached": 108357,
+      "output": 60,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 8507847,
+      "d": 101920,
+      "ttft": null,
+      "phase": 0,
+      "input": 84385,
+      "cached": 24579,
+      "output": 744,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 8610472,
+      "d": 17526,
+      "ttft": null,
+      "phase": 0,
+      "input": 1422,
+      "cached": 108959,
+      "output": 128,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8643299,
+      "d": 16672,
+      "ttft": null,
+      "phase": 0,
+      "input": 335,
+      "cached": 110376,
+      "output": 123,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8681714,
+      "d": 16787,
+      "ttft": null,
+      "phase": 0,
+      "input": 402,
+      "cached": 110706,
+      "output": 68,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8698925,
+      "d": 50597,
+      "ttft": null,
+      "phase": 0,
+      "input": 302,
+      "cached": 111103,
+      "output": 78,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8749938,
+      "d": 37624,
+      "ttft": null,
+      "phase": 0,
+      "input": 260,
+      "cached": 111400,
+      "output": 91,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 8788168,
+      "d": 89509,
+      "ttft": null,
+      "phase": 0,
+      "input": 87256,
+      "cached": 24579,
+      "output": 79,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8878237,
+      "d": 80986,
+      "ttft": null,
+      "phase": 0,
+      "input": 834,
+      "cached": 111830,
+      "output": 977,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 8959505,
+      "d": 16410,
+      "ttft": null,
+      "phase": 0,
+      "input": 1600,
+      "cached": 112659,
+      "output": 135,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 8998780,
+      "d": 19837,
+      "ttft": null,
+      "phase": 0,
+      "input": 422,
+      "cached": 114254,
+      "output": 177,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9019105,
+      "d": 23927,
+      "ttft": null,
+      "phase": 0,
+      "input": 250,
+      "cached": 114671,
+      "output": 634,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9044141,
+      "d": 51642,
+      "ttft": null,
+      "phase": 0,
+      "input": 737,
+      "cached": 114916,
+      "output": 686,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 9096074,
+      "d": 40795,
+      "ttft": null,
+      "phase": 0,
+      "input": 1317,
+      "cached": 115648,
+      "output": 497,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9137951,
+      "d": 49290,
+      "ttft": null,
+      "phase": 0,
+      "input": 610,
+      "cached": 116960,
+      "output": 732,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 9187630,
+      "d": 21672,
+      "ttft": null,
+      "phase": 0,
+      "input": 1391,
+      "cached": 117565,
+      "output": 135,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9224570,
+      "d": 16156,
+      "ttft": null,
+      "phase": 0,
+      "input": 362,
+      "cached": 118951,
+      "output": 122,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9262261,
+      "d": 36386,
+      "ttft": null,
+      "phase": 0,
+      "input": 401,
+      "cached": 119308,
+      "output": 615,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 9299099,
+      "d": 16593,
+      "ttft": null,
+      "phase": 0,
+      "input": 1156,
+      "cached": 119704,
+      "output": 120,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9336353,
+      "d": 18733,
+      "ttft": null,
+      "phase": 0,
+      "input": 409,
+      "cached": 120855,
+      "output": 58,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 9355717,
+      "d": 90658,
+      "ttft": null,
+      "phase": 0,
+      "input": 96876,
+      "cached": 24579,
+      "output": 74,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9446865,
+      "d": 17627,
+      "ttft": null,
+      "phase": 0,
+      "input": 161,
+      "cached": 121450,
+      "output": 67,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9464935,
+      "d": 33308,
+      "ttft": null,
+      "phase": 0,
+      "input": 518,
+      "cached": 121606,
+      "output": 345,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 9498508,
+      "d": 17995,
+      "ttft": null,
+      "phase": 0,
+      "input": 678,
+      "cached": 122119,
+      "output": 99,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9516737,
+      "d": 18467,
+      "ttft": null,
+      "phase": 0,
+      "input": 291,
+      "cached": 122792,
+      "output": 66,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9535632,
+      "d": 45150,
+      "ttft": null,
+      "phase": 0,
+      "input": 1202,
+      "cached": 123078,
+      "output": 510,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 9581222,
+      "d": 30901,
+      "ttft": null,
+      "phase": 0,
+      "input": 979,
+      "cached": 124275,
+      "output": 597,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 9612560,
+      "d": 17050,
+      "ttft": null,
+      "phase": 0,
+      "input": 979,
+      "cached": 125249,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9644852,
+      "d": 15763,
+      "ttft": null,
+      "phase": 0,
+      "input": 338,
+      "cached": 126223,
+      "output": 110,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9682322,
+      "d": 48620,
+      "ttft": null,
+      "phase": 0,
+      "input": 391,
+      "cached": 126556,
+      "output": 172,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9731383,
+      "d": 40995,
+      "ttft": null,
+      "phase": 0,
+      "input": 379,
+      "cached": 126942,
+      "output": 115,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 9772783,
+      "d": 98256,
+      "ttft": null,
+      "phase": 0,
+      "input": 102063,
+      "cached": 24579,
+      "output": 721,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 9871291,
+      "d": 15174,
+      "ttft": null,
+      "phase": 0,
+      "input": 1556,
+      "cached": 126637,
+      "output": 121,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9909228,
+      "d": 22099,
+      "ttft": null,
+      "phase": 0,
+      "input": 410,
+      "cached": 128188,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 9931785,
+      "d": 19161,
+      "ttft": null,
+      "phase": 0,
+      "input": 247,
+      "cached": 128593,
+      "output": 59,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 9951529,
+      "d": 124497,
+      "ttft": null,
+      "phase": 0,
+      "input": 103526,
+      "cached": 24579,
+      "output": 966,
+      "tools": [
+        "edit",
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 10076249,
+      "d": 16059,
+      "ttft": null,
+      "phase": 0,
+      "input": 1837,
+      "cached": 128100,
+      "output": 130,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10107585,
+      "d": 15720,
+      "ttft": null,
+      "phase": 0,
+      "input": 339,
+      "cached": 129932,
+      "output": 305,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10148896,
+      "d": 12692,
+      "ttft": null,
+      "phase": 0,
+      "input": 585,
+      "cached": 130266,
+      "output": 59,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 10161928,
+      "d": 76387,
+      "ttft": null,
+      "phase": 0,
+      "input": 105537,
+      "cached": 24579,
+      "output": 57,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 10238737,
+      "d": 40739,
+      "ttft": null,
+      "phase": 0,
+      "input": 1213,
+      "cached": 130111,
+      "output": 424,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 10279718,
+      "d": 10463,
+      "ttft": null,
+      "phase": 0,
+      "input": 977,
+      "cached": 131319,
+      "output": 127,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10304988,
+      "d": 19281,
+      "ttft": null,
+      "phase": 0,
+      "input": 334,
+      "cached": 132291,
+      "output": 109,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10345979,
+      "d": 11004,
+      "ttft": null,
+      "phase": 0,
+      "input": 383,
+      "cached": 132620,
+      "output": 56,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 10357537,
+      "d": 84746,
+      "ttft": null,
+      "phase": 0,
+      "input": 107686,
+      "cached": 24579,
+      "output": 187,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10442674,
+      "d": 8522,
+      "ttft": null,
+      "phase": 0,
+      "input": 398,
+      "cached": 132260,
+      "output": 74,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10451427,
+      "d": 25960,
+      "ttft": null,
+      "phase": 0,
+      "input": 252,
+      "cached": 132653,
+      "output": 339,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10482634,
+      "d": 8360,
+      "ttft": null,
+      "phase": 0,
+      "input": 550,
+      "cached": 132900,
+      "output": 44,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 10491409,
+      "d": 119775,
+      "ttft": null,
+      "phase": 0,
+      "input": 108655,
+      "cached": 24579,
+      "output": 116,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10611432,
+      "d": 8398,
+      "ttft": null,
+      "phase": 0,
+      "input": 145,
+      "cached": 133229,
+      "output": 96,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10620205,
+      "d": 7008,
+      "ttft": null,
+      "phase": 0,
+      "input": 132,
+      "cached": 133369,
+      "output": 62,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10627649,
+      "d": 7250,
+      "ttft": null,
+      "phase": 0,
+      "input": 110,
+      "cached": 133496,
+      "output": 62,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10635152,
+      "d": 12167,
+      "ttft": null,
+      "phase": 0,
+      "input": 348,
+      "cached": 133601,
+      "output": 82,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10647717,
+      "d": 7720,
+      "ttft": null,
+      "phase": 0,
+      "input": 118,
+      "cached": 133944,
+      "output": 72,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10655644,
+      "d": 8317,
+      "ttft": null,
+      "phase": 0,
+      "input": 137,
+      "cached": 134057,
+      "output": 156,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 10664369,
+      "d": 30297,
+      "ttft": null,
+      "phase": 0,
+      "input": 390,
+      "cached": 134189,
+      "output": 144,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10716962,
+      "d": 11397,
+      "ttft": null,
+      "phase": 0,
+      "input": 422,
+      "cached": 134574,
+      "output": 56,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 10728768,
+      "d": 76129,
+      "ttft": null,
+      "phase": 0,
+      "input": 111392,
+      "cached": 24579,
+      "output": 148,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10810429,
+      "d": 31240,
+      "ttft": null,
+      "phase": 0,
+      "input": 201,
+      "cached": 135966,
+      "output": 299,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10845434,
+      "d": 74816,
+      "ttft": null,
+      "phase": 0,
+      "input": 136511,
+      "cached": 0,
+      "output": 107,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10942514,
+      "d": 19761,
+      "ttft": null,
+      "phase": 0,
+      "input": 434,
+      "cached": 136506,
+      "output": 186,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 10962564,
+      "d": 21295,
+      "ttft": null,
+      "phase": 0,
+      "input": 2071,
+      "cached": 136935,
+      "output": 102,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10984261,
+      "d": 11534,
+      "ttft": null,
+      "phase": 0,
+      "input": 406,
+      "cached": 139001,
+      "output": 105,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 10996192,
+      "d": 19704,
+      "ttft": null,
+      "phase": 0,
+      "input": 404,
+      "cached": 139402,
+      "output": 544,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11020384,
+      "d": 14514,
+      "ttft": null,
+      "phase": 0,
+      "input": 875,
+      "cached": 139801,
+      "output": 131,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11035360,
+      "d": 165304,
+      "ttft": null,
+      "phase": 0,
+      "input": 364,
+      "cached": 140671,
+      "output": 405,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11203950,
+      "d": 22225,
+      "ttft": null,
+      "phase": 0,
+      "input": 1233,
+      "cached": 141030,
+      "output": 755,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11228638,
+      "d": 14235,
+      "ttft": null,
+      "phase": 0,
+      "input": 1024,
+      "cached": 142258,
+      "output": 521,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11244901,
+      "d": 13074,
+      "ttft": null,
+      "phase": 0,
+      "input": 849,
+      "cached": 143277,
+      "output": 355,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11278390,
+      "d": 22520,
+      "ttft": null,
+      "phase": 0,
+      "input": 427,
+      "cached": 144121,
+      "output": 1550,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 11301371,
+      "d": 20535,
+      "ttft": null,
+      "phase": 0,
+      "input": 1589,
+      "cached": 144543,
+      "output": 80,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11322129,
+      "d": 21670,
+      "ttft": null,
+      "phase": 0,
+      "input": 280,
+      "cached": 146127,
+      "output": 652,
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "t": 11344517,
+      "d": 23603,
+      "ttft": null,
+      "phase": 0,
+      "input": 688,
+      "cached": 146402,
+      "output": 100,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11368956,
+      "d": 9173,
+      "ttft": null,
+      "phase": 0,
+      "input": 220,
+      "cached": 147085,
+      "output": 88,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11378586,
+      "d": 8281,
+      "ttft": null,
+      "phase": 0,
+      "input": 117,
+      "cached": 147300,
+      "output": 74,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11387470,
+      "d": 11914,
+      "ttft": null,
+      "phase": 0,
+      "input": 370,
+      "cached": 147412,
+      "output": 118,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11399768,
+      "d": 33629,
+      "ttft": null,
+      "phase": 0,
+      "input": 665,
+      "cached": 147777,
+      "output": 155,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11433778,
+      "d": 19192,
+      "ttft": null,
+      "phase": 0,
+      "input": 488,
+      "cached": 148437,
+      "output": 170,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 11453357,
+      "d": 10628,
+      "ttft": null,
+      "phase": 0,
+      "input": 394,
+      "cached": 148920,
+      "output": 101,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11464716,
+      "d": 12829,
+      "ttft": null,
+      "phase": 0,
+      "input": 167,
+      "cached": 149309,
+      "output": 134,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 11501572,
+      "d": 14864,
+      "ttft": null,
+      "phase": 0,
+      "input": 459,
+      "cached": 149471,
+      "output": 216,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 11516847,
+      "d": 30584,
+      "ttft": null,
+      "phase": 0,
+      "input": 782,
+      "cached": 149925,
+      "output": 644,
+      "tools": []
+    },
+    {
+      "t": 11801237,
+      "d": 107459,
+      "ttft": null,
+      "phase": 1,
+      "input": 153322,
+      "cached": 0,
+      "output": 294,
+      "tools": [
+        "todo",
+        "bash"
+      ]
+    },
+    {
+      "t": 11908917,
+      "d": 10800,
+      "ttft": null,
+      "phase": 1,
+      "input": 868,
+      "cached": 153317,
+      "output": 55,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 11920134,
+      "d": 49820,
+      "ttft": null,
+      "phase": 1,
+      "input": 1426,
+      "cached": 154180,
+      "output": 165,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 11970348,
+      "d": 39843,
+      "ttft": null,
+      "phase": 1,
+      "input": 1803,
+      "cached": 155601,
+      "output": 617,
+      "tools": [
+        "eval"
+      ]
+    },
+    {
+      "t": 12010861,
+      "d": 130554,
+      "ttft": null,
+      "phase": 1,
+      "input": 1892,
+      "cached": 157399,
+      "output": 808,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 12141733,
+      "d": 70731,
+      "ttft": null,
+      "phase": 1,
+      "input": 1390,
+      "cached": 159286,
+      "output": 150,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 12212701,
+      "d": 140780,
+      "ttft": null,
+      "phase": 1,
+      "input": 1315,
+      "cached": 160671,
+      "output": 1102,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 12353945,
+      "d": 24692,
+      "ttft": null,
+      "phase": 1,
+      "input": 1969,
+      "cached": 161981,
+      "output": 849,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 12378859,
+      "d": 37634,
+      "ttft": null,
+      "phase": 1,
+      "input": 1392,
+      "cached": 163945,
+      "output": 87,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12417009,
+      "d": 29137,
+      "ttft": null,
+      "phase": 1,
+      "input": 109,
+      "cached": 165332,
+      "output": 169,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 12446625,
+      "d": 38708,
+      "ttft": null,
+      "phase": 1,
+      "input": 348,
+      "cached": 165436,
+      "output": 319,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12485925,
+      "d": 22247,
+      "ttft": null,
+      "phase": 1,
+      "input": 380,
+      "cached": 165779,
+      "output": 234,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 12508690,
+      "d": 12812,
+      "ttft": null,
+      "phase": 1,
+      "input": 451,
+      "cached": 166154,
+      "output": 248,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12522145,
+      "d": 28972,
+      "ttft": null,
+      "phase": 1,
+      "input": 299,
+      "cached": 166600,
+      "output": 351,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12551447,
+      "d": 19858,
+      "ttft": null,
+      "phase": 1,
+      "input": 532,
+      "cached": 166894,
+      "output": 817,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12580004,
+      "d": 17335,
+      "ttft": null,
+      "phase": 1,
+      "input": 914,
+      "cached": 167421,
+      "output": 96,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 12597840,
+      "d": 81593,
+      "ttft": null,
+      "phase": 1,
+      "input": 143829,
+      "cached": 24579,
+      "output": 519,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12686839,
+      "d": 13489,
+      "ttft": null,
+      "phase": 1,
+      "input": 553,
+      "cached": 168403,
+      "output": 352,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12707512,
+      "d": 10098,
+      "ttft": null,
+      "phase": 1,
+      "input": 385,
+      "cached": 168951,
+      "output": 45,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 12717980,
+      "d": 74619,
+      "ttft": null,
+      "phase": 1,
+      "input": 144287,
+      "cached": 24579,
+      "output": 65,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 12793084,
+      "d": 91984,
+      "ttft": null,
+      "phase": 1,
+      "input": 143518,
+      "cached": 24579,
+      "output": 365,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12892625,
+      "d": 6528,
+      "ttft": null,
+      "phase": 1,
+      "input": 397,
+      "cached": 168092,
+      "output": 42,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 12899535,
+      "d": 84154,
+      "ttft": null,
+      "phase": 1,
+      "input": 144408,
+      "cached": 24579,
+      "output": 409,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 12990127,
+      "d": 5174,
+      "ttft": null,
+      "phase": 1,
+      "input": 441,
+      "cached": 168982,
+      "output": 44,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 12995559,
+      "d": 114055,
+      "ttft": null,
+      "phase": 1,
+      "input": 144528,
+      "cached": 24579,
+      "output": 1043,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13115143,
+      "d": 16335,
+      "ttft": null,
+      "phase": 1,
+      "input": 1112,
+      "cached": 169102,
+      "output": 711,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13131759,
+      "d": 49218,
+      "ttft": null,
+      "phase": 1,
+      "input": 740,
+      "cached": 170209,
+      "output": 228,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13203825,
+      "d": 9746,
+      "ttft": null,
+      "phase": 1,
+      "input": 506,
+      "cached": 170944,
+      "output": 162,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13213993,
+      "d": 41784,
+      "ttft": null,
+      "phase": 1,
+      "input": 342,
+      "cached": 171445,
+      "output": 563,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13264077,
+      "d": 157401,
+      "ttft": null,
+      "phase": 1,
+      "input": 930,
+      "cached": 171782,
+      "output": 1035,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 13421663,
+      "d": 31062,
+      "ttft": null,
+      "phase": 1,
+      "input": 1927,
+      "cached": 172707,
+      "output": 341,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 13452929,
+      "d": 49561,
+      "ttft": null,
+      "phase": 1,
+      "input": 864,
+      "cached": 174629,
+      "output": 119,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13525085,
+      "d": 10485,
+      "ttft": null,
+      "phase": 1,
+      "input": 407,
+      "cached": 175488,
+      "output": 572,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13542279,
+      "d": 51592,
+      "ttft": null,
+      "phase": 1,
+      "input": 929,
+      "cached": 175890,
+      "output": 723,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13598295,
+      "d": 78472,
+      "ttft": null,
+      "phase": 1,
+      "input": 1045,
+      "cached": 176814,
+      "output": 613,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 13676966,
+      "d": 17817,
+      "ttft": null,
+      "phase": 1,
+      "input": 1235,
+      "cached": 177854,
+      "output": 67,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13695225,
+      "d": 39128,
+      "ttft": null,
+      "phase": 1,
+      "input": 319,
+      "cached": 179084,
+      "output": 799,
+      "tools": [
+        "edit",
+        "edit"
+      ]
+    },
+    {
+      "t": 13734743,
+      "d": 20759,
+      "ttft": null,
+      "phase": 1,
+      "input": 1597,
+      "cached": 179398,
+      "output": 190,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 13755762,
+      "d": 12133,
+      "ttft": null,
+      "phase": 1,
+      "input": 435,
+      "cached": 180990,
+      "output": 119,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13790383,
+      "d": 6823,
+      "ttft": null,
+      "phase": 1,
+      "input": 408,
+      "cached": 181420,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13797523,
+      "d": 45218,
+      "ttft": null,
+      "phase": 1,
+      "input": 395,
+      "cached": 181823,
+      "output": 489,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 13846692,
+      "d": 30789,
+      "ttft": null,
+      "phase": 1,
+      "input": 708,
+      "cached": 182213,
+      "output": 770,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 13877723,
+      "d": 90443,
+      "ttft": null,
+      "phase": 1,
+      "input": 1398,
+      "cached": 182916,
+      "output": 763,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 13968342,
+      "d": 123363,
+      "ttft": null,
+      "phase": 1,
+      "input": 185674,
+      "cached": 0,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14114067,
+      "d": 5934,
+      "ttft": null,
+      "phase": 1,
+      "input": 375,
+      "cached": 185669,
+      "output": 131,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14120215,
+      "d": 14317,
+      "ttft": null,
+      "phase": 1,
+      "input": 220,
+      "cached": 186039,
+      "output": 55,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 14134987,
+      "d": 112500,
+      "ttft": null,
+      "phase": 1,
+      "input": 187297,
+      "cached": 0,
+      "output": 608,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14251495,
+      "d": 16321,
+      "ttft": null,
+      "phase": 1,
+      "input": 640,
+      "cached": 187292,
+      "output": 422,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14273343,
+      "d": 7623,
+      "ttft": null,
+      "phase": 1,
+      "input": 470,
+      "cached": 187927,
+      "output": 43,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 14281319,
+      "d": 199159,
+      "ttft": null,
+      "phase": 1,
+      "input": 188545,
+      "cached": 0,
+      "output": 404,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14480718,
+      "d": 67045,
+      "ttft": null,
+      "phase": 1,
+      "input": 736,
+      "cached": 188540,
+      "output": 65,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 14548234,
+      "d": 133802,
+      "ttft": null,
+      "phase": 1,
+      "input": 165355,
+      "cached": 24067,
+      "output": 1107,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14742303,
+      "d": 28774,
+      "ttft": null,
+      "phase": 1,
+      "input": 1154,
+      "cached": 189417,
+      "output": 853,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14771316,
+      "d": 45307,
+      "ttft": null,
+      "phase": 1,
+      "input": 1003,
+      "cached": 190566,
+      "output": 567,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14825918,
+      "d": 11585,
+      "ttft": null,
+      "phase": 1,
+      "input": 626,
+      "cached": 191564,
+      "output": 89,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14838008,
+      "d": 49038,
+      "ttft": null,
+      "phase": 1,
+      "input": 831,
+      "cached": 192185,
+      "output": 106,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14887469,
+      "d": 39997,
+      "ttft": null,
+      "phase": 1,
+      "input": 1786,
+      "cached": 193011,
+      "output": 399,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 14932560,
+      "d": 6919,
+      "ttft": null,
+      "phase": 1,
+      "input": 431,
+      "cached": 194792,
+      "output": 47,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 14940014,
+      "d": 155512,
+      "ttft": null,
+      "phase": 1,
+      "input": 170772,
+      "cached": 24579,
+      "output": 455,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15100848,
+      "d": 8610,
+      "ttft": null,
+      "phase": 1,
+      "input": 488,
+      "cached": 195346,
+      "output": 48,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 15109864,
+      "d": 170310,
+      "ttft": null,
+      "phase": 1,
+      "input": 171787,
+      "cached": 24579,
+      "output": 415,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15285520,
+      "d": 8843,
+      "ttft": null,
+      "phase": 1,
+      "input": 447,
+      "cached": 196361,
+      "output": 46,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 15294740,
+      "d": 138893,
+      "ttft": null,
+      "phase": 1,
+      "input": 171481,
+      "cached": 24579,
+      "output": 495,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15438260,
+      "d": 17113,
+      "ttft": null,
+      "phase": 1,
+      "input": 730,
+      "cached": 196055,
+      "output": 617,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15459476,
+      "d": 20369,
+      "ttft": null,
+      "phase": 1,
+      "input": 659,
+      "cached": 196780,
+      "output": 439,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15484089,
+      "d": 9038,
+      "ttft": null,
+      "phase": 1,
+      "input": 673,
+      "cached": 197434,
+      "output": 370,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15497658,
+      "d": 161,
+      "ttft": null,
+      "phase": 1,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 15503557,
+      "d": 162,
+      "ttft": null,
+      "phase": 1,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 15509468,
+      "d": 159,
+      "ttft": null,
+      "phase": 1,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 15517547,
+      "d": 161,
+      "ttft": null,
+      "phase": 1,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 15527245,
+      "d": 159,
+      "ttft": null,
+      "phase": 1,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 15540777,
+      "d": 160,
+      "ttft": null,
+      "phase": 1,
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "tools": []
+    },
+    {
+      "t": 15546577,
+      "d": 30004,
+      "ttft": null,
+      "phase": 1,
+      "input": 51225,
+      "cached": 0,
+      "output": 48,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 15576875,
+      "d": 65979,
+      "ttft": null,
+      "phase": 1,
+      "input": 51314,
+      "cached": 0,
+      "output": 144,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15643127,
+      "d": 53703,
+      "ttft": null,
+      "phase": 1,
+      "input": 1049,
+      "cached": 51309,
+      "output": 102,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15696933,
+      "d": 91511,
+      "ttft": null,
+      "phase": 1,
+      "input": 870,
+      "cached": 52353,
+      "output": 788,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15788810,
+      "d": 74312,
+      "ttft": null,
+      "phase": 1,
+      "input": 1152,
+      "cached": 53218,
+      "output": 828,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15863305,
+      "d": 95351,
+      "ttft": null,
+      "phase": 1,
+      "input": 1502,
+      "cached": 54365,
+      "output": 493,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 15958814,
+      "d": 84259,
+      "ttft": null,
+      "phase": 1,
+      "input": 943,
+      "cached": 55862,
+      "output": 175,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16043384,
+      "d": 17179,
+      "ttft": null,
+      "phase": 1,
+      "input": 244,
+      "cached": 56800,
+      "output": 84,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16060893,
+      "d": 63556,
+      "ttft": null,
+      "phase": 1,
+      "input": 1118,
+      "cached": 57039,
+      "output": 158,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16124737,
+      "d": 76842,
+      "ttft": null,
+      "phase": 1,
+      "input": 1085,
+      "cached": 58152,
+      "output": 176,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16201881,
+      "d": 44336,
+      "ttft": null,
+      "phase": 1,
+      "input": 782,
+      "cached": 59232,
+      "output": 486,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16246555,
+      "d": 22882,
+      "ttft": null,
+      "phase": 1,
+      "input": 930,
+      "cached": 60009,
+      "output": 68,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16269855,
+      "d": 65841,
+      "ttft": null,
+      "phase": 1,
+      "input": 1155,
+      "cached": 60934,
+      "output": 395,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 16335972,
+      "d": 24217,
+      "ttft": null,
+      "phase": 1,
+      "input": 711,
+      "cached": 62084,
+      "output": 145,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16385946,
+      "d": 7302,
+      "ttft": null,
+      "phase": 1,
+      "input": 429,
+      "cached": 62790,
+      "output": 186,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16393677,
+      "d": 5976,
+      "ttft": null,
+      "phase": 1,
+      "input": 328,
+      "cached": 63214,
+      "output": 58,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 16400044,
+      "d": 78602,
+      "ttft": null,
+      "phase": 1,
+      "input": 39989,
+      "cached": 24579,
+      "output": 177,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16478826,
+      "d": 21163,
+      "ttft": null,
+      "phase": 1,
+      "input": 720,
+      "cached": 64563,
+      "output": 95,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16500354,
+      "d": 45065,
+      "ttft": null,
+      "phase": 1,
+      "input": 1118,
+      "cached": 65278,
+      "output": 239,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 16545642,
+      "d": 13173,
+      "ttft": null,
+      "phase": 1,
+      "input": 412,
+      "cached": 66391,
+      "output": 185,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 16559176,
+      "d": 10030,
+      "ttft": null,
+      "phase": 1,
+      "input": 416,
+      "cached": 66798,
+      "output": 124,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16591736,
+      "d": 15919,
+      "ttft": null,
+      "phase": 1,
+      "input": 370,
+      "cached": 67209,
+      "output": 687,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16612684,
+      "d": 43293,
+      "ttft": null,
+      "phase": 1,
+      "input": 1015,
+      "cached": 67574,
+      "output": 137,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16656212,
+      "d": 9692,
+      "ttft": null,
+      "phase": 1,
+      "input": 845,
+      "cached": 68584,
+      "output": 77,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16666254,
+      "d": 45828,
+      "ttft": null,
+      "phase": 1,
+      "input": 1956,
+      "cached": 69424,
+      "output": 182,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16712445,
+      "d": 14548,
+      "ttft": null,
+      "phase": 1,
+      "input": 573,
+      "cached": 71375,
+      "output": 559,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16732287,
+      "d": 41318,
+      "ttft": null,
+      "phase": 1,
+      "input": 626,
+      "cached": 71943,
+      "output": 714,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16833819,
+      "d": 53580,
+      "ttft": null,
+      "phase": 1,
+      "input": 761,
+      "cached": 72564,
+      "output": 232,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 16887723,
+      "d": 16487,
+      "ttft": null,
+      "phase": 1,
+      "input": 405,
+      "cached": 73320,
+      "output": 66,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 16904579,
+      "d": 9174,
+      "ttft": null,
+      "phase": 1,
+      "input": 135,
+      "cached": 73720,
+      "output": 148,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16935928,
+      "d": 40638,
+      "ttft": null,
+      "phase": 1,
+      "input": 640,
+      "cached": 73850,
+      "output": 157,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 16976817,
+      "d": 63778,
+      "ttft": null,
+      "phase": 1,
+      "input": 471,
+      "cached": 74485,
+      "output": 202,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 17040913,
+      "d": 32495,
+      "ttft": null,
+      "phase": 1,
+      "input": 435,
+      "cached": 74951,
+      "output": 90,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17073567,
+      "d": 58189,
+      "ttft": null,
+      "phase": 1,
+      "input": 1043,
+      "cached": 75381,
+      "output": 485,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 17132078,
+      "d": 40386,
+      "ttft": null,
+      "phase": 1,
+      "input": 742,
+      "cached": 76419,
+      "output": 445,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 17172862,
+      "d": 8574,
+      "ttft": null,
+      "phase": 1,
+      "input": 702,
+      "cached": 77156,
+      "output": 90,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17181644,
+      "d": 8063,
+      "ttft": null,
+      "phase": 1,
+      "input": 119,
+      "cached": 77853,
+      "output": 78,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17190077,
+      "d": 18537,
+      "ttft": null,
+      "phase": 1,
+      "input": 141,
+      "cached": 77967,
+      "output": 174,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17208862,
+      "d": 9626,
+      "ttft": null,
+      "phase": 1,
+      "input": 203,
+      "cached": 78103,
+      "output": 103,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17218870,
+      "d": 10199,
+      "ttft": null,
+      "phase": 1,
+      "input": 438,
+      "cached": 78301,
+      "output": 98,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17229466,
+      "d": 15173,
+      "ttft": null,
+      "phase": 1,
+      "input": 184,
+      "cached": 78734,
+      "output": 139,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 17245070,
+      "d": 93340,
+      "ttft": null,
+      "phase": 1,
+      "input": 55397,
+      "cached": 24579,
+      "output": 314,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17343906,
+      "d": 30484,
+      "ttft": null,
+      "phase": 1,
+      "input": 346,
+      "cached": 79971,
+      "output": 334,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17379321,
+      "d": 10312,
+      "ttft": null,
+      "phase": 1,
+      "input": 366,
+      "cached": 80312,
+      "output": 66,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 17390220,
+      "d": 83968,
+      "ttft": null,
+      "phase": 1,
+      "input": 56206,
+      "cached": 24579,
+      "output": 164,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17474569,
+      "d": 18144,
+      "ttft": null,
+      "phase": 1,
+      "input": 578,
+      "cached": 80780,
+      "output": 91,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17493183,
+      "d": 23456,
+      "ttft": null,
+      "phase": 1,
+      "input": 759,
+      "cached": 81353,
+      "output": 358,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17522034,
+      "d": 9346,
+      "ttft": null,
+      "phase": 1,
+      "input": 390,
+      "cached": 82107,
+      "output": 45,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 17531585,
+      "d": 57058,
+      "ttft": null,
+      "phase": 1,
+      "input": 57233,
+      "cached": 24579,
+      "output": 110,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17589015,
+      "d": 31012,
+      "ttft": null,
+      "phase": 1,
+      "input": 1230,
+      "cached": 81807,
+      "output": 178,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17620241,
+      "d": 11719,
+      "ttft": null,
+      "phase": 1,
+      "input": 207,
+      "cached": 83032,
+      "output": 77,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17632245,
+      "d": 21154,
+      "ttft": null,
+      "phase": 1,
+      "input": 149,
+      "cached": 83234,
+      "output": 492,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 17653812,
+      "d": 11481,
+      "ttft": null,
+      "phase": 1,
+      "input": 950,
+      "cached": 83378,
+      "output": 153,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17688065,
+      "d": 10169,
+      "ttft": null,
+      "phase": 1,
+      "input": 395,
+      "cached": 84323,
+      "output": 275,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17703806,
+      "d": 9149,
+      "ttft": null,
+      "phase": 1,
+      "input": 307,
+      "cached": 84713,
+      "output": 45,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 17713356,
+      "d": 47204,
+      "ttft": null,
+      "phase": 1,
+      "input": 60527,
+      "cached": 24579,
+      "output": 147,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17760988,
+      "d": 10181,
+      "ttft": null,
+      "phase": 1,
+      "input": 189,
+      "cached": 85101,
+      "output": 93,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17771594,
+      "d": 14345,
+      "ttft": null,
+      "phase": 1,
+      "input": 307,
+      "cached": 85285,
+      "output": 135,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17786503,
+      "d": 15827,
+      "ttft": null,
+      "phase": 1,
+      "input": 2105,
+      "cached": 85587,
+      "output": 106,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17802823,
+      "d": 12950,
+      "ttft": null,
+      "phase": 1,
+      "input": 258,
+      "cached": 87687,
+      "output": 58,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 17816173,
+      "d": 92850,
+      "ttft": null,
+      "phase": 1,
+      "input": 62581,
+      "cached": 24579,
+      "output": 669,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 17909546,
+      "d": 20990,
+      "ttft": null,
+      "phase": 1,
+      "input": 1066,
+      "cached": 87155,
+      "output": 269,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17930827,
+      "d": 24248,
+      "ttft": null,
+      "phase": 1,
+      "input": 436,
+      "cached": 88216,
+      "output": 175,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 17977832,
+      "d": 7514,
+      "ttft": null,
+      "phase": 1,
+      "input": 452,
+      "cached": 88647,
+      "output": 56,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 17985758,
+      "d": 63421,
+      "ttft": null,
+      "phase": 1,
+      "input": 64660,
+      "cached": 24579,
+      "output": 603,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18050386,
+      "d": 7283,
+      "ttft": null,
+      "phase": 1,
+      "input": 625,
+      "cached": 89234,
+      "output": 84,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18058313,
+      "d": 7825,
+      "ttft": null,
+      "phase": 1,
+      "input": 208,
+      "cached": 89854,
+      "output": 50,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 18066703,
+      "d": 116069,
+      "ttft": null,
+      "phase": 1,
+      "input": 65432,
+      "cached": 24579,
+      "output": 349,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18192716,
+      "d": 6629,
+      "ttft": null,
+      "phase": 1,
+      "input": 381,
+      "cached": 90006,
+      "output": 45,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 18199677,
+      "d": 82036,
+      "ttft": null,
+      "phase": 1,
+      "input": 66704,
+      "cached": 24579,
+      "output": 152,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18282109,
+      "d": 46355,
+      "ttft": null,
+      "phase": 1,
+      "input": 216,
+      "cached": 91278,
+      "output": 480,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 18328683,
+      "d": 71742,
+      "ttft": null,
+      "phase": 1,
+      "input": 1090,
+      "cached": 91489,
+      "output": 542,
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "t": 18400783,
+      "d": 11012,
+      "ttft": null,
+      "phase": 1,
+      "input": 974,
+      "cached": 92574,
+      "output": 198,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18412252,
+      "d": 8500,
+      "ttft": null,
+      "phase": 1,
+      "input": 316,
+      "cached": 93543,
+      "output": 129,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18443609,
+      "d": 7857,
+      "ttft": null,
+      "phase": 1,
+      "input": 381,
+      "cached": 93854,
+      "output": 56,
+      "tools": [
+        "read"
+      ]
+    },
+    {
+      "t": 18451883,
+      "d": 90390,
+      "ttft": null,
+      "phase": 1,
+      "input": 70680,
+      "cached": 24579,
+      "output": 698,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18543360,
+      "d": 14317,
+      "ttft": null,
+      "phase": 1,
+      "input": 789,
+      "cached": 95254,
+      "output": 407,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18576757,
+      "d": 16487,
+      "ttft": null,
+      "phase": 1,
+      "input": 618,
+      "cached": 96038,
+      "output": 123,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18594082,
+      "d": 19877,
+      "ttft": null,
+      "phase": 1,
+      "input": 147,
+      "cached": 96651,
+      "output": 70,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18614522,
+      "d": 18533,
+      "ttft": null,
+      "phase": 1,
+      "input": 157,
+      "cached": 96793,
+      "output": 50,
+      "tools": [
+        "bash"
+      ]
+    },
+    {
+      "t": 18633557,
+      "d": 25422,
+      "ttft": null,
+      "phase": 1,
+      "input": 70,
+      "cached": 96945,
+      "output": 796,
+      "tools": []
+    },
+    {
+      "t": 18899300,
+      "d": 43797,
+      "ttft": null,
+      "phase": 1,
+      "input": 73392,
+      "cached": 24579,
+      "output": 55,
+      "tools": []
+    }
   ]
 }

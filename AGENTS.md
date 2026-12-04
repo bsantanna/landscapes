@@ -72,7 +72,7 @@ In place today:
   - `frontend/content/scenes.json` and `models.json`: curated; a scene is identified by the fingerprint of its skill and prompt.
   - `frontend/content/worlds/<sessionId>.json`: written by `npm run content:sync -- <sessionId…>` from Langfuse (project llm-gw-eu, key from `~/.omp/agent/.env`). Every published text passes through `scripts/lib/clean.ts` (home paths, local servers, internal hosts, PIDs, secrets, e-mails), and the sync fails if `findLeaks` still finds anything.
   - `frontend/public/worlds/<sessionId>/`: the world, stills, poster and video, copied from a run directory by `npm run add-world`.
-  - `npm run content:build` joins them into `frontend/generated/catalog.json` (git-ignored); `build:site` runs it first.
+  - `npm run content:build` joins them into `frontend/generated/catalog.json` plus per-world `generated/timelines/*.json` (git-ignored); `build:site` runs it first.
   The intake steps are in `frontend/README.md`.
 
 Planned, not yet in the repository: cookie consent and further locales. The static site copies the setup of the sibling Agent-Lab Platform project as a pattern, but Landscapes is its own product: do not carry over that project's content, docs sync, search, terms copy, or branding.

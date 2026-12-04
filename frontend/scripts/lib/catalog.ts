@@ -82,7 +82,7 @@ export function buildCatalog(input: {
     const worlds = records.map((record, index): CatalogWorld => {
       const media = input.media.get(record.sessionId)!;
       const base = `/worlds/${record.sessionId}`;
-      const { reportMarkdown, adjustments, ...rest } = record;
+      const { reportMarkdown, adjustments, timeline: _timeline, ...rest } = record;
       return {
         ...rest,
         title: media.title,
@@ -94,6 +94,7 @@ export function buildCatalog(input: {
           world: `${base}/world/index.html`,
           video: `${base}/video.mp4`,
           poster: `${base}/poster.webp`,
+          timeline: `/timelines/${record.sessionId}.json`,
           stills: Object.fromEntries(media.cameras.map((c) => [c, `${base}/stills/${c}.webp`])),
         },
         isNew: index === 0,

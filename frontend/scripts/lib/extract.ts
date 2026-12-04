@@ -1,7 +1,7 @@
 // Extraction rules: turn a reduced Langfuse session into the WorldRecord the pages show.
 // Texts come out uncleaned; content:sync cleans them before writing.
 import { createHash } from 'node:crypto';
-import type { Figures, WorldRecord } from '../../src/app/content/types.ts';
+import type { Figures, TimelineCall, WorldRecord } from '../../src/app/content/types.ts';
 import type { ReducedGeneration, ReducedSession } from './reduce.ts';
 
 /** A `WORLD:` line through the next line-leading `DIALS:` line. */
@@ -129,6 +129,26 @@ function lastReportIndex(gens: ReducedGeneration[], from: number, to: number): n
   return -1;
 }
 
+/** Each call's place on the session clock, tagged with its phase: 0 before the first human arrival, then k. */
+export function timelineFor(gens: ReducedGeneration[], arrivals: number[]): TimelineCall[] {
+  const origin = Date.parse(gens[0].startTime);
+  let phase = 0;
+  return gens.map((g, i) => {
+    while (phase < arrivals.length && arrivals[phase] <= i) phase++;
+    const start = Date.parse(g.startTime);
+    return {
+      t: start - origin,
+      d: Math.max(0, Date.parse(g.endTime) - start),
+      ttft: g.ttftMs,
+      phase,
+      input: g.usage.input,
+      cached: g.usage.cached,
+      output: g.usage.output,
+      tools: g.output.tools,
+    };
+  });
+}
+
 export function extractWorld(session: ReducedSession): WorldRecord {
   const { sessionId } = session;
   const gens = session.generations.filter((gen) => !isSideCall(gen));
@@ -162,5 +182,6 @@ export function extractWorld(session: ReducedSession): WorldRecord {
     reportMarkdown: summary.output.text,
     figures: figuresFor(gens.slice(0, summaryIndex + 1)),
     adjustments,
+    timeline: timelineFor(gens, arrivals),
   };
 }

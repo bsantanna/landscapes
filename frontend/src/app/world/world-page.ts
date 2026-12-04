@@ -6,11 +6,12 @@ import { cachedShare, formatDate, formatDuration, formatTokens, totalTokens } fr
 import { ModelAvatar } from '../shared/model-avatar';
 import { Seo } from '../seo/seo';
 import { HARNESS } from '../site-config';
+import { SessionTimeline } from './session-timeline';
 import { WEBGPU_CHECK } from './webgpu';
 
 @Component({
   selector: 'app-world-page',
-  imports: [RouterLink, ModelAvatar],
+  imports: [RouterLink, ModelAvatar, SessionTimeline],
   templateUrl: './world-page.html',
   host: { '(document:keydown)': 'onKey($event)' },
 })

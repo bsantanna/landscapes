@@ -28,12 +28,17 @@ describe('build output', () => {
   it('prerenders the About page with its sections and credits', () => {
     const html = read('about/index.html');
     expect(html).toContain('Lab environment');
-    expect(html).toContain('1× NVIDIA DGX Spark');
+    expect(html).toContain('Model runtime:');
+    expect(html).toContain('href="https://github.com/btech-software/agent-lab"');
+    expect(html).toContain('Recipe');
+    expect(html).toContain('href="https://github.com/ashhart/TensorFold"');
     expect(html).toContain('href="https://github.com/MiaAI-Lab"');
     expect(html).toContain('href="https://github.com/StarKnightt/world-taste"');
     expect(html).toContain('href="https://omp.sh"');
     expect(html).toContain('href="https://github.com/bsantanna"');
     expect(html).toContain('href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next"');
+    expect(html).toContain('href="https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold"');
+    expect(html).toContain('href="https://thinkingmachines.ai/?ref=https%3A%2F%2Flandscapes.btech.software%2Fabout%2F"');
     expect(html).toContain('href="https://x.com/brnsantanna"');
   });
 
@@ -51,6 +56,10 @@ describe('build output', () => {
     expect(textOf(html)).toContain(firstWords(world.reportHtml));
     expect(existsSync(join(DIST, world.media.world))).toBe(true);
     expect(existsSync(join(DIST, world.media.video))).toBe(true);
+    expect(html).toContain('data-testid="timeline"');
+    const calls = JSON.parse(read(world.media.timeline)) as { t: number; d: number; phase: number }[];
+    expect(calls.length).toBeGreaterThanOrEqual(world.figures.turns);
+    expect(new Set(calls.map((c) => c.phase)).size).toBe(world.adjustments.length + 1);
   });
 
   it('is an English page titled landscapes', () => {

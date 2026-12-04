@@ -1,0 +1,102 @@
+<details class="rounded-2xl bg-[#181818]" data-testid="timeline" (toggle)="onToggle($event)">
+  <summary class="cursor-pointer px-4 py-3 font-semibold" i18n>Timeline <span class="ml-1 text-xs font-normal text-neutral-500">every model call on the session clock</span></summary>
+  <div class="px-4 pb-4">
+    @if (calls(); as list) {
+      @let end = total();
+      <div class="relative h-9 overflow-hidden rounded-md bg-white/[0.06]" role="img"
+        [attr.aria-label]="list.length + ' model calls over ' + clock(end) + '; the model was generating for ' + clock(generatingMs()) + '.'">
+        @for (w of waits(); track w.phase) {
+          <div class="wait absolute inset-y-0" [style.left]="place(w.from, w.to, end).left" [style.width]="place(w.from, w.to, end).width" [title]="'Waiting for input · ' + clock(w.to - w.from)"></div>
+        }
+        @for (c of list; track $index) {
+          <div class="absolute inset-y-1.5 bg-[#7cf0b0]" [style.left]="place(c.t, c.t + c.d, end).left" [style.width]="place(c.t, c.t + c.d, end).width" [title]="tip(c, $index + 1)"></div>
+        }
+        @for (w of waits(); track w.phase) {
+          <div class="absolute inset-y-0 w-0.5 bg-amber-300" [style.left]="place(w.to, w.to, end, 0).left"></div>
+        }
+      </div>
+      <div class="relative mt-1 h-4 text-[10px] text-neutral-500" aria-hidden="true">
+        @for (t of ticks(); track t) {
+          <span class="absolute -translate-x-1/2 first:translate-x-0" [style.left]="place(t, t, end, 0).left">{{ clock(t) }}</span>
+        }
+        @for (w of waits(); track w.phase) {
+          <span class="absolute top-4 -translate-x-1/2 text-amber-300" [style.left]="place(w.to, w.to, end, 0).left">✎{{ w.phase }}</span>
+        }
+      </div>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-400">
+        <ul class="flex flex-wrap gap-x-4 gap-y-1">
+          <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-[#7cf0b0]"></span><span i18n>model generating · {{ clock(generatingMs()) }}</span></li>
+          <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-white/[0.12]"></span><span i18n>tools and harness</span></li>
+          @if (waits().length) {
+            <li class="flex items-center gap-1.5"><span class="wait h-2.5 w-2.5 rounded-sm"></span><span i18n>waiting for input · {{ clock(waitingMs()) }}</span></li>
+          }
+        </ul>
+        <button type="button" class="rounded-full bg-white/10 px-3 py-1.5 font-medium text-neutral-100 hover:bg-white/20" (click)="showRows()" i18n>
+          All {{ list.length }} calls ↗
+        </button>
+      </div>
+    } @else if (failed()) {
+      <p class="text-sm text-neutral-400" i18n>The timeline could not be loaded.</p>
+    } @else {
+      <div class="h-9 animate-pulse rounded-md bg-white/[0.06]" aria-label="Loading the timeline" i18n-aria-label></div>
+    }
+  </div>
+</details>
+
+<dialog #rows class="m-auto h-[min(88vh,900px)] w-[min(96vw,1200px)] max-w-none overflow-hidden rounded-2xl bg-[#141414] p-0 text-neutral-100 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+  aria-labelledby="timeline-title" (click)="onDialogClick($event)">
+  @if (calls(); as list) {
+    @let end = total();
+    <div class="flex h-full flex-col">
+      <header class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
+        <div>
+          <h2 id="timeline-title" class="font-semibold" i18n>{{ world().model.name }} · {{ list.length }} model calls</h2>
+          <p class="text-xs text-neutral-500" i18n>Bars share one clock. Gaps between calls are tools running in the harness; the lighter start of a bar is the wait for the first token.</p>
+        </div>
+        <button type="button" class="rounded-full bg-white/10 px-3 py-1.5 text-sm hover:bg-white/20" (click)="closeRows()" i18n>Close</button>
+      </header>
+
+      <div class="min-h-0 flex-1 overflow-auto">
+        <div class="sticky top-0 z-10 grid grid-cols-[13rem_1fr_4.5rem] border-b border-white/10 bg-[#141414] text-[10px] text-neutral-500">
+          <span class="px-3 py-1.5" i18n>call</span>
+          <div class="relative h-full">
+            @for (t of ticks(); track t) {
+              <span class="absolute top-1.5 border-l border-white/15 pl-1" [style.left]="place(t, t, end, 0).left">{{ clock(t) }}</span>
+            }
+          </div>
+          <span class="px-3 py-1.5 text-right" i18n>duration</span>
+        </div>
+
+        @for (p of phases(); track p.phase) {
+          <details open class="group/phase">
+            <summary class="no-marker sticky top-7 z-[5] flex cursor-pointer items-center gap-2 border-b border-white/5 bg-[#1b1b1b] px-3 py-1.5 text-xs">
+              <span class="text-neutral-500 transition-transform group-open/phase:rotate-90">▸</span>
+              @if (p.phase === 0) {
+                <span class="font-semibold" i18n>Initial build</span>
+              } @else {
+                <span class="font-semibold text-amber-300">✎ <span i18n>Adjustment {{ p.phase }}</span></span>
+                <span class="min-w-0 truncate text-neutral-400">“{{ messages()[p.phase - 1] }}”</span>
+              }
+              <span class="ml-auto shrink-0 text-neutral-500">{{ p.calls.length }} calls · {{ clock(p.end - p.start) }}</span>
+            </summary>
+            @for (c of p.calls; track $index) {
+              @let n = p.first + $index + 1;
+              <div class="grid grid-cols-[13rem_1fr_4.5rem] items-center text-xs hover:bg-white/[0.04]" [title]="tip(c, n)">
+                <span class="flex min-w-0 gap-2 px-3 py-1">
+                  <span class="w-8 shrink-0 text-right font-mono text-neutral-600">{{ n }}</span>
+                  <span class="truncate font-mono" [class]="c.tools.length ? 'text-neutral-300' : 'text-[#7cf0b0]'">{{ label(c) }}</span>
+                </span>
+                <div class="relative h-full min-h-5">
+                  <div class="absolute inset-y-1 flex overflow-hidden rounded-sm bg-[#7cf0b0]" [style.left]="place(c.t, c.t + c.d, end, 0.15).left" [style.width]="place(c.t, c.t + c.d, end, 0.15).width">
+                    <span class="h-full bg-white/50" [style.width]="ttftWidth(c)"></span>
+                  </div>
+                </div>
+                <span class="px-3 text-right font-mono text-neutral-400">{{ seconds(c.d) }}</span>
+              </div>
+            }
+          </details>
+        }
+      </div>
+    </div>
+  }
+</dialog>

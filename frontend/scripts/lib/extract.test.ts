@@ -267,6 +267,22 @@ describe('extractWorld', () => {
     ]);
   });
 
+  it('puts every call on the session clock, phased by human arrivals', () => {
+    const gens = [
+      gen(),
+      gen({ output: { text: REPORT, tools: [] } }),
+      gen({ newUser: ['fix the seam'] }), // 2: arrival → phase 1
+      gen({ newUser: [] }),
+      gen({ newUser: ['now the hills'], ttftMs: null }), // 4: arrival → phase 2
+    ];
+    const { timeline } = extractWorld(session(gens));
+    expect(timeline.map((c) => c.phase)).toEqual([0, 0, 1, 1, 2]);
+    expect(timeline.map((c) => c.t)).toEqual([0, 10000, 20000, 30000, 40000]);
+    expect(timeline[0]).toEqual({ t: 0, d: 2000, ttft: 100, phase: 0, input: 1000, cached: 500, output: 100, tools: ['bash'] });
+    expect(timeline[1].tools).toEqual([]);
+    expect(timeline[4].ttft).toBeNull();
+  });
+
   it('counts a repeated human text again, and never treats generation 0 (the start prompt) as an arrival', () => {
     const gens = [
       gen({ newUser: ['build it'], output: { text: REPORT, tools: [] } }),

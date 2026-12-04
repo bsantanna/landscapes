@@ -1,23 +1,47 @@
 <article class="mx-auto max-w-3xl px-4 pt-10 pb-20 sm:px-6">
   <p class="text-xs font-semibold tracking-[0.2em] text-[#7cf0b0] uppercase" i18n>About</p>
   <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" i18n>How the worlds are made</h1>
-  <p class="mt-4 leading-relaxed text-neutral-300" i18n>
-    Every model in a scene gets the same prompt, runs in the same agent harness ({{ harness }}) and follows the same skill.
-    The models run locally, in our lab, and each page shows what the run cost in time and tokens.
+  <p class="mt-4 text-lg leading-relaxed text-neutral-200" i18n>
+    landscapes is a benchmark you can walk through. Instead of a score on a leaderboard, each open model gets a real job,
+    building a three.js world, and what it delivers is the result.
   </p>
+  <ul class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+    <li>
+      <p class="text-sm font-semibold text-[#7cf0b0]" i18n>An outcome, not a number</p>
+      <p class="mt-1 text-sm leading-relaxed text-neutral-400" i18n>
+        Every run ends in something you can open and explore, with the session behind it: time, tokens and every adjustment it needed.
+      </p>
+    </li>
+    <li>
+      <p class="text-sm font-semibold text-[#7cf0b0]" i18n>A model with a skill</p>
+      <p class="mt-1 text-sm leading-relaxed text-neutral-400" i18n>
+        Agents rarely work from a bare prompt. Each model follows the world-taste skill, so the test is how well it turns guidance into craft.
+      </p>
+    </li>
+    <li>
+      <p class="text-sm font-semibold text-[#7cf0b0]" i18n>Same input, every model</p>
+      <p class="mt-1 text-sm leading-relaxed text-neutral-400" i18n>
+        One prompt per scene, the same harness ({{ harness }}) and the same skill. The model is the only thing that changes.
+      </p>
+    </li>
+    <li>
+      <p class="text-sm font-semibold text-[#7cf0b0]" i18n>Where local models stand</p>
+      <p class="mt-1 text-sm leading-relaxed text-neutral-400" i18n>
+        Everything runs on hardware you can own, with open weights and no cloud API: a snapshot of what open source can build today.
+      </p>
+    </li>
+  </ul>
 
   <section class="mt-12" aria-labelledby="lab">
     <h2 id="lab" class="text-xl font-semibold" i18n>Lab environment</h2>
-    <p class="mt-2 text-sm leading-relaxed text-neutral-400" i18n>
-      All inference is local, on NVIDIA DGX Spark machines. Every model ran on two Sparks except Qwen, which ran on one.
-    </p>
-    <div class="mt-4 overflow-hidden rounded-2xl bg-[#181818]">
+    <h3 class="mt-4 text-sm font-semibold text-neutral-200" i18n>Model runtime:</h3>
+    <div class="mt-4 overflow-x-auto rounded-2xl bg-[#181818]">
       <table class="w-full text-left text-sm">
         <thead class="text-xs text-neutral-400">
           <tr class="border-b border-white/10">
             <th scope="col" class="px-4 py-3 font-medium" i18n>Model</th>
             <th scope="col" class="px-4 py-3 font-medium" i18n>Maker</th>
-            <th scope="col" class="px-4 py-3 font-medium" i18n>Hardware</th>
+            <th scope="col" class="px-4 py-3 font-medium" i18n>Recipe</th>
           </tr>
         </thead>
         <tbody>
@@ -26,21 +50,40 @@
               <td class="px-4 py-3">
                 <span class="flex items-center gap-2.5">
                   <app-model-avatar [model]="model" [size]="26" />
-                  <a [href]="model.huggingface" target="_blank" rel="noopener" class="font-medium underline decoration-white/25 underline-offset-4 hover:text-[#7cf0b0] hover:decoration-[#7cf0b0]" [attr.title]="model.name + ' on Hugging Face'">{{ model.name }}</a>
+                  <a [href]="model.huggingface" target="_blank" rel="noopener" class="whitespace-nowrap font-medium underline decoration-white/25 underline-offset-4 hover:text-[#7cf0b0] hover:decoration-[#7cf0b0]" [attr.title]="model.name + ' on Hugging Face'">{{ model.name }}</a>
                 </span>
               </td>
-              <td class="px-4 py-3 text-neutral-400">{{ model.maker }}</td>
-              <td class="px-4 py-3">{{ model.hardware }}</td>
+              <td class="whitespace-nowrap px-4 py-3 text-neutral-400">
+                <a [href]="makerHref(model)" target="_blank" rel="noopener" class="underline decoration-white/20 underline-offset-4 hover:text-[#7cf0b0] hover:decoration-[#7cf0b0]" [attr.title]="model.maker + ' website'">{{ model.maker }}</a>
+              </td>
+              <td class="px-4 py-3">
+                <a [href]="model.recipe" target="_blank" rel="noopener" class="font-mono text-xs text-neutral-300 underline decoration-white/20 underline-offset-4 hover:text-[#7cf0b0] hover:decoration-[#7cf0b0]" [attr.title]="model.name + ' recipe on GitHub'">{{ recipeName(model) }} <span aria-hidden="true">↗</span></a>
+              </td>
             </tr>
           }
         </tbody>
       </table>
     </div>
+    <h3 class="mt-8 text-sm font-semibold text-neutral-200" i18n>Self-hosted:</h3>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-3">
+      @for (service of cloud; track service.name) {
+        <li>
+          <a [href]="service.url" target="_blank" rel="noopener" class="group block h-full rounded-2xl bg-[#181818] p-4 transition-colors hover:bg-[#222]">
+            <p class="font-semibold group-hover:text-[#7cf0b0]">{{ service.name }} ↗</p>
+            <p class="mt-1 text-sm leading-relaxed text-neutral-400">{{ service.role }}</p>
+          </a>
+        </li>
+      }
+    </ul>
+    <p class="mt-3 text-sm text-neutral-400">
+      <span i18n>The setup lives in the research repository:</span>
+      <a [href]="agentLabUrl" target="_blank" rel="noopener" class="ml-1.5 font-mono text-xs text-neutral-300 underline decoration-white/20 underline-offset-4 hover:text-[#7cf0b0] hover:decoration-[#7cf0b0]">btech-software/agent-lab ↗</a>
+    </p>
   </section>
 
   <section class="mt-12" aria-labelledby="acknowledgements">
     <h2 id="acknowledgements" class="text-xl font-semibold" i18n>Acknowledgements</h2>
-    <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
       <li>
         <a [href]="recipesUrl" target="_blank" rel="noopener" class="group block h-full rounded-2xl bg-[#181818] p-4 transition-colors hover:bg-[#222]">
           <p class="text-xs text-neutral-500" i18n>Inference recipes</p>
@@ -49,6 +92,16 @@
             The serving recipes that run these models on DGX Spark machines.
           </p>
           <p class="mt-3 font-mono text-xs text-neutral-500">github.com/MiaAI-Lab</p>
+        </a>
+      </li>
+      <li>
+        <a [href]="tensorfoldUrl" target="_blank" rel="noopener" class="group block h-full rounded-2xl bg-[#181818] p-4 transition-colors hover:bg-[#222]">
+          <p class="text-xs text-neutral-500" i18n>Inference engine</p>
+          <p class="mt-1 font-semibold group-hover:text-[#7cf0b0]">TensorFold ↗</p>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-400" i18n>
+            The inference engine behind every recipe here: it serves each model on the DGX Sparks.
+          </p>
+          <p class="mt-3 font-mono text-xs text-neutral-500">github.com/ashhart/TensorFold</p>
         </a>
       </li>
       <li>

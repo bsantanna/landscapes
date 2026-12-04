@@ -7,12 +7,13 @@ const figures: Figures = {
 };
 const scenes: SceneInfo[] = [{ fingerprint: 'fp1', slug: 'lake', title: 'Lake', description: 'd', tags: [], cover: 's1' }];
 const models: ModelInfo[] = [
-  { id: 'm1', slug: 'm-one', name: 'M1', family: 'M', color: '#fff', logo: '/models/a.svg', maker: 'A', hardware: 'h', huggingface: 'https://huggingface.co/x' },
-  { id: 'm2', slug: 'm-two', name: 'M2', family: 'M', color: '#000', logo: '/models/b.svg', maker: 'B', hardware: 'h', huggingface: 'https://huggingface.co/x' },
+  { id: 'm1', slug: 'm-one', name: 'M1', family: 'M', color: '#fff', logo: '/models/a.svg', maker: 'A', makerUrl: 'https://a.example/', hardware: 'h', recipe: 'https://github.com/x/r', huggingface: 'https://huggingface.co/x' },
+  { id: 'm2', slug: 'm-two', name: 'M2', family: 'M', color: '#000', logo: '/models/b.svg', maker: 'B', makerUrl: 'https://b.example/', hardware: 'h', recipe: 'https://github.com/x/r', huggingface: 'https://huggingface.co/x' },
 ];
 const record = (sessionId: string, over: Partial<WorldRecord> = {}): WorldRecord => ({
   sessionId, fingerprint: 'fp1', skill: 'world-taste', prompt: 'WORLD: lake', dials: null, modelId: 'm1', thinking: null,
-  startedAt: '2026-12-01T10:00:00Z', summaryAt: '2026-12-01T11:00:00Z', reportMarkdown: '## Done', figures, adjustments: [], ...over,
+  startedAt: '2026-12-01T10:00:00Z', summaryAt: '2026-12-01T11:00:00Z', reportMarkdown: '## Done', figures, adjustments: [],
+  timeline: [{ t: 0, d: 1000, ttft: 50, phase: 0, input: 10, cached: 0, output: 5, tools: ['bash'] }], ...over,
 });
 const okMedia = (over: Partial<WorldMedia> = {}): WorldMedia => ({
   title: 'T', cameras: ['hero', 'wide'], hasVideo: true, hasPoster: true, hasWorld: true, ...over,
@@ -27,6 +28,13 @@ describe('buildCatalog', () => {
     });
     expect(catalog.scenes[0].worlds.map((w) => w.sessionId)).toEqual(['s1']);
     expect(catalog.scenes[0].worlds[0].media.stills).toEqual({ hero: '/worlds/s1/stills/hero.webp', wide: '/worlds/s1/stills/wide.webp' });
+  });
+
+  it('links the timeline as its own file and keeps the calls out of the catalog', () => {
+    const { catalog } = buildCatalog({ scenes, models, records: [record('s1')], media: new Map([['s1', okMedia()]]) });
+    const world = catalog.scenes[0].worlds[0];
+    expect(world.media.timeline).toBe('/timelines/s1.json');
+    expect('timeline' in world).toBe(false);
   });
 
   it.each([

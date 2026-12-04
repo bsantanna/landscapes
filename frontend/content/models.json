@@ -8,7 +8,9 @@
     "logo": "/models/deepseek.svg",
     "maker": "DeepSeek",
     "hardware": "2\u00d7 NVIDIA DGX Spark",
-    "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "makerUrl": "https://www.deepseek.com/",
+    "recipe": "https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks"
   },
   {
     "id": "Inkling-2-Small-DERISKED",
@@ -19,7 +21,9 @@
     "logo": "/models/thinking-machines.svg",
     "maker": "Thinking Machines",
     "hardware": "2\u00d7 NVIDIA DGX Spark",
-    "huggingface": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+    "huggingface": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+    "makerUrl": "https://thinkingmachines.ai/",
+    "recipe": "https://github.com/MiaAI-Lab/Inkling-2-Small-DGX-Sparks"
   },
   {
     "id": "Qwen3.8-Flash-Next",
@@ -30,7 +34,9 @@
     "logo": "/models/qwen.svg",
     "maker": "Alibaba Qwen",
     "hardware": "1\u00d7 NVIDIA DGX Spark",
-    "huggingface": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    "huggingface": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "makerUrl": "https://qwen.ai/",
+    "recipe": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold"
   },
   {
     "id": "GLM-5.3-Flash-EXL3",
@@ -41,6 +47,8 @@
     "logo": "/models/zai.svg",
     "maker": "Z.ai",
     "hardware": "2\u00d7 NVIDIA DGX Spark",
-    "huggingface": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    "huggingface": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "makerUrl": "https://z.ai/",
+    "recipe": "https://github.com/MiaAI-Lab/GLM-5.3-Flash-DGX-Sparks-1104"
   }
 ]

@@ -1,5 +1,5 @@
 // content:build — joins content/ and public/worlds/ into generated/catalog.json.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ModelInfo, SceneInfo, WorldRecord } from '../src/app/content/types.ts';
 import { buildCatalog, type WorldMedia } from './lib/catalog.ts';
@@ -43,6 +43,14 @@ try {
   warnings.forEach((w) => console.warn(`warning: ${w}`));
   mkdirSync(join(ROOT, 'generated'), { recursive: true });
   writeFileSync(join(ROOT, 'generated', 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
+  // Timelines stay out of the page bundle: one file per listed world, served as /timelines/<id>.json.
+  const timelines = join(ROOT, 'generated', 'timelines');
+  rmSync(timelines, { recursive: true, force: true });
+  mkdirSync(timelines, { recursive: true });
+  const listed = new Set(catalog.scenes.flatMap((s) => s.worlds.map((w) => w.sessionId)));
+  for (const record of records.filter((r) => listed.has(r.sessionId))) {
+    writeFileSync(join(timelines, `${record.sessionId}.json`), JSON.stringify(record.timeline ?? []));
+  }
   const worlds = catalog.scenes.reduce((n, s) => n + s.worlds.length, 0);
   console.log(`generated/catalog.json: ${catalog.scenes.length} scene(s), ${worlds} world(s)`);
 } catch (error) {

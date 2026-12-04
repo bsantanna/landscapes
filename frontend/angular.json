@@ -22,6 +22,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*.json",
+                "input": "generated/timelines",
+                "output": "timelines"
               }
             ],
             "styles": ["src/styles.css"],

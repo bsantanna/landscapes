@@ -56,3 +56,8 @@ details[open] > summary::before { transform: rotate(90deg); }
     animation: none !important;
   }
 }
+
+/* Session timeline: time the run spent waiting on a human message. */
+.wait {
+  background: repeating-linear-gradient(135deg, rgb(252 211 77 / 0.28) 0 4px, rgb(252 211 77 / 0.08) 4px 8px);
+}

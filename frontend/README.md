@@ -12,7 +12,7 @@ The gallery: local LLMs build three.js worlds from one shared prompt (same harne
 | `npm run test:scripts` | Content-script tests (and build-output checks, after a build). |
 | `npm run content:sync -- <sessionId…>` | Reads sessions from Langfuse into `content/worlds/`. No IDs: re-syncs every world. |
 | `npm run add-world -- --dir <run> --session <id>` | Copies a run's world, stills, poster and video into `public/worlds/<id>/`. |
-| `npm run content:build` | Builds `generated/catalog.json`; fails on missing media or unknown models/scenes. |
+| `npm run content:build` | Builds `generated/catalog.json` and one `generated/timelines/<sessionId>.json` per world (served at `/timelines/`, loaded when the Timeline panel opens); fails on missing media or unknown models/scenes. |
 
 ## Adding a run
 
