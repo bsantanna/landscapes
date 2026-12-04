@@ -1,11 +1,18 @@
 @import 'tailwindcss';
 
+/* Brand colours (btech.software): teal is the primary accent, lime the secondary. */
+@theme {
+  --color-brand: #31bbac;
+  --color-brand-lime: #bdd646;
+  --color-brand-soft: #d9f2ee;
+}
+
 @layer base {
   body {
     @apply bg-[#0f0f10] text-neutral-100 antialiased;
   }
   ::selection {
-    @apply bg-[#7cf0b0] text-[#0f0f10];
+    @apply bg-brand text-[#0f0f10];
   }
 }
 
@@ -21,9 +28,9 @@
 .report h3, .report h4 { @apply text-base; }
 .report ul { @apply list-disc space-y-1 pl-5; }
 .report ol { @apply list-decimal space-y-1 pl-5; }
-.report a { @apply text-[#7cf0b0] underline underline-offset-2; }
+.report a { @apply text-brand underline underline-offset-2; }
 .report strong { @apply font-semibold text-neutral-50; }
-.report code { @apply rounded bg-white/10 px-1 py-0.5 font-mono text-[0.85em] text-[#dfe]; }
+.report code { @apply rounded bg-white/10 px-1 py-0.5 font-mono text-[0.85em] text-brand-soft; }
 .report pre { @apply overflow-auto rounded-lg bg-black/50 p-3 text-xs; }
 .report pre code { @apply bg-transparent p-0; }
 .report blockquote { @apply border-l-2 border-white/20 pl-3 text-neutral-400; }
@@ -38,7 +45,7 @@ details > summary:not(.no-marker)::before {
   content: '▸';
   display: inline-block;
   margin-right: 0.5rem;
-  color: #7cf0b0;
+  color: var(--color-brand);
   transition: transform 150ms;
 }
 details[open] > summary::before { transform: rotate(90deg); }
@@ -69,5 +76,5 @@ details[open] > summary::before { transform: rotate(90deg); }
   .legal h2 { @apply mt-10 text-xl font-semibold text-neutral-50; }
   .legal ul { @apply mt-4 list-disc space-y-2 pl-5; }
   .legal strong { @apply font-semibold text-neutral-100; }
-  .legal a { @apply text-[#7cf0b0] underline underline-offset-4 hover:text-[#9df5c6]; }
+  .legal a { @apply text-brand underline underline-offset-4 hover:text-brand-lime; }
 }

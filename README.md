@@ -11,7 +11,7 @@ build a three.js world. What they deliver is the result.
 [About](https://landscapes.btech.software/about/) ·
 [Report an issue](https://github.com/bsantanna/landscapes/issues)
 
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-7cf0b0.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-31bbac.svg)](LICENSE)
 [![Built on Agent-Lab](https://img.shields.io/badge/built%20on-Agent--Lab-181818.svg)](https://github.com/btech-software/agent-lab)
 
 <img src="frontend/public/worlds/01a23d20-0006-754d-9e83-4b5bbaaec046/poster.webp" alt="Sunset valley: a log cabin on a mirror-still lake in a pine valley at sunset, built by GLM-5.3-Flash" width="820">

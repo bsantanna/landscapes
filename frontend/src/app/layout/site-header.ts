@@ -9,10 +9,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       <div class="mx-auto flex max-w-[1600px] items-center gap-6 px-4 py-3 sm:px-6">
         <a routerLink="/" class="flex items-center gap-2 text-xl font-extrabold tracking-tight" aria-label="landscapes, home">
           <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true">
-            <path d="M2 19 9 8l4 6 3-4 6 9z" fill="#7cf0b0" />
-            <circle cx="17" cy="6" r="2.2" fill="#f1f1f1" />
+            <path d="M2 19 9 8l4 6 3-4 6 9z" fill="#31bbac" />
+            <circle cx="17" cy="6" r="2.2" fill="#bdd646" />
           </svg>
-          <span>land<span class="text-[#7cf0b0]">scapes</span></span>
+          <span>land<span class="text-brand">scapes</span></span>
         </a>
         <nav class="flex gap-5 text-sm">
           <a routerLink="/" routerLinkActive="text-neutral-50" [routerLinkActiveOptions]="{ exact: true }" class="text-neutral-400 hover:text-neutral-100" i18n>Scenes</a>

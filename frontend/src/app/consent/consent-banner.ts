@@ -31,7 +31,7 @@ import { type ConsentChoice, CookieConsent } from './cookie-consent';
           >Reject all</button>
           <button
             type="button"
-            class="min-h-11 flex-1 cursor-pointer rounded-full bg-[#7cf0b0] px-5 font-semibold text-neutral-950 hover:bg-[#9df5c6] sm:flex-none"
+            class="min-h-11 flex-1 cursor-pointer rounded-full bg-brand px-5 font-semibold text-neutral-950 hover:bg-brand-lime sm:flex-none"
             (click)="decide('accepted')"
             i18n
           >Accept</button>

@@ -14,7 +14,7 @@ import { stillFor } from './scene-filters';
     @let w = world();
     <a
       [routerLink]="link()"
-      class="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7cf0b0]"
+      class="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
       (pointerenter)="video.play()"
       (pointerleave)="video.stop()"
     >
@@ -32,7 +32,7 @@ import { stillFor } from './scene-filters';
           aria-hidden="true"
         ></video>
         @if (w.isNew) {
-          <span class="absolute top-2 left-2 rounded-md bg-[#7cf0b0] px-1.5 py-0.5 text-[11px] font-bold text-[#0f0f10]" i18n>NEW</span>
+          <span class="absolute top-2 left-2 rounded-md bg-brand-lime px-1.5 py-0.5 text-[11px] font-bold text-[#0f0f10]" i18n>NEW</span>
         }
         <span class="absolute right-2 bottom-2 rounded-md bg-black/75 px-1.5 py-0.5 text-xs font-medium">{{ duration() }}</span>
       </div>

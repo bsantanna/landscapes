@@ -9,7 +9,7 @@
           <div class="wait absolute inset-y-0" [style.left]="place(w.from, w.to, end).left" [style.width]="place(w.from, w.to, end).width" [title]="'Waiting for input · ' + clock(w.to - w.from)"></div>
         }
         @for (c of list; track $index) {
-          <div class="absolute inset-y-1.5 bg-[#7cf0b0]" [style.left]="place(c.t, c.t + c.d, end).left" [style.width]="place(c.t, c.t + c.d, end).width" [title]="tip(c, $index + 1)"></div>
+          <div class="absolute inset-y-1.5 bg-brand" [style.left]="place(c.t, c.t + c.d, end).left" [style.width]="place(c.t, c.t + c.d, end).width" [title]="tip(c, $index + 1)"></div>
         }
         @for (w of waits(); track w.phase) {
           <div class="absolute inset-y-0 w-0.5 bg-amber-300" [style.left]="place(w.to, w.to, end, 0).left"></div>
@@ -25,7 +25,7 @@
       </div>
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-400">
         <ul class="flex flex-wrap gap-x-4 gap-y-1">
-          <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-[#7cf0b0]"></span><span i18n>model generating · {{ clock(generatingMs()) }}</span></li>
+          <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-brand"></span><span i18n>model generating · {{ clock(generatingMs()) }}</span></li>
           <li class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-white/[0.12]"></span><span i18n>tools and harness</span></li>
           @if (waits().length) {
             <li class="flex items-center gap-1.5"><span class="wait h-2.5 w-2.5 rounded-sm"></span><span i18n>waiting for input · {{ clock(waitingMs()) }}</span></li>
@@ -84,10 +84,10 @@
               <div class="grid grid-cols-[13rem_1fr_4.5rem] items-center text-xs hover:bg-white/[0.04]" [title]="tip(c, n)">
                 <span class="flex min-w-0 gap-2 px-3 py-1">
                   <span class="w-8 shrink-0 text-right font-mono text-neutral-600">{{ n }}</span>
-                  <span class="truncate font-mono" [class]="c.tools.length ? 'text-neutral-300' : 'text-[#7cf0b0]'">{{ label(c) }}</span>
+                  <span class="truncate font-mono" [class]="c.tools.length ? 'text-neutral-300' : 'text-brand'">{{ label(c) }}</span>
                 </span>
                 <div class="relative h-full min-h-5">
-                  <div class="absolute inset-y-1 flex overflow-hidden rounded-sm bg-[#7cf0b0]" [style.left]="place(c.t, c.t + c.d, end, 0.15).left" [style.width]="place(c.t, c.t + c.d, end, 0.15).width">
+                  <div class="absolute inset-y-1 flex overflow-hidden rounded-sm bg-brand" [style.left]="place(c.t, c.t + c.d, end, 0.15).left" [style.width]="place(c.t, c.t + c.d, end, 0.15).width">
                     <span class="h-full bg-white/50" [style.width]="ttftWidth(c)"></span>
                   </div>
                 </div>

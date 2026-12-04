@@ -11,9 +11,9 @@
         }
       </div>
       <div class="mt-2 flex gap-1.5 overflow-x-auto text-xs" role="tablist" aria-label="Video and camera stills" i18n-aria-label>
-        <button type="button" role="tab" [attr.aria-selected]="tab() === 'video'" class="shrink-0 rounded-full border px-2.5 py-1" [class]="tab() === 'video' ? 'border-[#7cf0b0] text-[#7cf0b0]' : 'border-white/15 text-neutral-300 hover:border-white/40'" (click)="tab.set('video')" i18n>▶ Video</button>
+        <button type="button" role="tab" [attr.aria-selected]="tab() === 'video'" class="shrink-0 rounded-full border px-2.5 py-1" [class]="tab() === 'video' ? 'border-brand text-brand' : 'border-white/15 text-neutral-300 hover:border-white/40'" (click)="tab.set('video')" i18n>▶ Video</button>
         @for (c of cameras(w); track c) {
-          <button type="button" role="tab" [attr.aria-selected]="tab() === c" class="shrink-0 rounded-full border px-2.5 py-1" [class]="tab() === c ? 'border-[#7cf0b0] text-[#7cf0b0]' : 'border-white/15 text-neutral-300 hover:border-white/40'" (click)="tab.set(c)">{{ c }}</button>
+          <button type="button" role="tab" [attr.aria-selected]="tab() === c" class="shrink-0 rounded-full border px-2.5 py-1" [class]="tab() === c ? 'border-brand text-brand' : 'border-white/15 text-neutral-300 hover:border-white/40'" (click)="tab.set(c)">{{ c }}</button>
         }
       </div>
 
@@ -45,7 +45,7 @@
           @if (near().next; as n) {
             <a [routerLink]="link(n)" class="rounded-full bg-[#272727] px-3 py-2 text-sm hover:bg-[#3a3a3a]" [attr.title]="n.model.name + ' (→)'" i18n>next ▶</a>
           }
-          <a [href]="w.media.world" target="_blank" rel="noopener" data-testid="enter-world" class="rounded-full bg-[#7cf0b0] px-4 py-2 text-sm font-bold text-[#0f0f10] hover:bg-[#9af5c5]" i18n>Enter world ↗</a>
+          <a [href]="w.media.world" target="_blank" rel="noopener" data-testid="enter-world" class="rounded-full bg-brand px-4 py-2 text-sm font-bold text-[#0f0f10] hover:bg-[#9af5c5]" i18n>Enter world ↗</a>
         </div>
       </div>
 
@@ -66,7 +66,7 @@
             <span class="rounded-md bg-white/10 px-2 py-0.5">skill · {{ w.skill }}</span>
             <span class="rounded-md bg-white/10 px-2 py-0.5">harness · {{ harness }}</span>
           </div>
-          <pre class="mx-4 mb-4 overflow-auto rounded-lg bg-black/50 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[#dfe]">{{ w.prompt }}</pre>
+          <pre class="mx-4 mb-4 overflow-auto rounded-lg bg-black/50 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-brand-soft">{{ w.prompt }}</pre>
         </details>
 
         <details open class="rounded-2xl bg-[#181818]">
@@ -80,7 +80,7 @@
             <p class="text-neutral-400" i18n>{{ w.figures.turns }} model turns. Tool calls:</p>
             <ul class="mt-2 flex flex-wrap gap-1.5">
               @for (t of f.tools(w.figures); track t[0]) {
-                <li class="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs">{{ t[0] }} <b class="text-[#7cf0b0]">{{ t[1] }}</b></li>
+                <li class="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs">{{ t[0] }} <b class="text-brand">{{ t[1] }}</b></li>
               }
             </ul>
           </div>
