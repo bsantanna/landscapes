@@ -13,4 +13,4 @@ resources:
 # (see version_variables in pyproject.toml)
 images:
   - name: ghcr.io/bsantanna/landscapes
-    newTag: "0.1.0"
+    newTag: "1.0.0"
