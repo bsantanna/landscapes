@@ -24,6 +24,7 @@ async function render(modelSlug: string) {
 describe('WorldPage', () => {
   beforeEach(() => {
     gpu = true;
+    localStorage.clear();
     TestBed.configureTestingModule({
       imports: [WorldPage],
       providers: [provideRouter([]), { provide: WEBGPU_CHECK, useValue: () => gpu }],
@@ -58,11 +59,49 @@ describe('WorldPage', () => {
     expect(navigate).toHaveBeenCalledWith(['/scenes', scene.slug, next.model.slug]);
   });
 
-  it('opens the live world in a new tab', async () => {
+  it('asks for confirmation with usage instructions before entering the world', async () => {
     const el: HTMLElement = (await render(plain.model.slug)).nativeElement;
-    const enter = el.querySelector<HTMLAnchorElement>('[data-testid="enter-world"]')!;
+    const dialog = el.querySelector<HTMLDialogElement>('[data-testid="enter-world-dialog"]')!;
+    dialog.showModal = vi.fn(function (this: HTMLDialogElement) { this.setAttribute('open', ''); });
+    el.querySelector<HTMLButtonElement>('[data-testid="enter-world"]')!.click();
+    expect(dialog.showModal).toHaveBeenCalled();
+    const text = dialog.textContent!;
+    expect(text).toContain('1–5');
+    expect(text).toContain('drag with');
+    expect(text).toContain('Sound');
+  });
+
+  it('opens the live world in a new tab once confirmed', async () => {
+    const el: HTMLElement = (await render(plain.model.slug)).nativeElement;
+    const enter = el.querySelector<HTMLAnchorElement>('[data-testid="enter-world-go"]')!;
     expect(enter.getAttribute('target')).toBe('_blank');
     expect(enter.getAttribute('rel')).toBe('noopener');
     expect(enter.getAttribute('href')).toBe(plain.media.world);
+  });
+
+  it('remembers "do not show again" and then opens the world directly', async () => {
+    const el: HTMLElement = (await render(plain.model.slug)).nativeElement;
+    const dialog = el.querySelector<HTMLDialogElement>('[data-testid="enter-world-dialog"]')!;
+    dialog.showModal = vi.fn();
+    dialog.close = vi.fn();
+    const box = el.querySelector<HTMLInputElement>('[data-testid="enter-world-skip"]')!;
+    box.click();
+    const go = el.querySelector<HTMLAnchorElement>('[data-testid="enter-world-go"]')!;
+    go.addEventListener('click', (e) => e.preventDefault());
+    go.click();
+    expect(localStorage.getItem('landscapes.skipEnterInfo')).toBe('1');
+
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    el.querySelector<HTMLButtonElement>('[data-testid="enter-world"]')!.click();
+    expect(open).toHaveBeenCalledWith(plain.media.world, '_blank', 'noopener');
+    expect(dialog.showModal).not.toHaveBeenCalled();
+  });
+
+  it('does not remember the choice when the dialog is cancelled', async () => {
+    const el: HTMLElement = (await render(plain.model.slug)).nativeElement;
+    el.querySelector<HTMLDialogElement>('[data-testid="enter-world-dialog"]')!.close = vi.fn();
+    el.querySelector<HTMLInputElement>('[data-testid="enter-world-skip"]')!.click();
+    el.querySelector<HTMLButtonElement>('[data-testid="enter-world-cancel"]')!.click();
+    expect(localStorage.getItem('landscapes.skipEnterInfo')).toBeNull();
   });
 });

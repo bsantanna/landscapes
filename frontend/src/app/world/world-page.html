@@ -45,9 +45,29 @@
           @if (near().next; as n) {
             <a [routerLink]="link(n)" class="rounded-full bg-[#272727] px-3 py-2 text-sm hover:bg-[#3a3a3a]" [attr.title]="n.model.name + ' (→)'" i18n>next ▶</a>
           }
-          <a [href]="w.media.world" target="_blank" rel="noopener" data-testid="enter-world" class="rounded-full bg-brand px-4 py-2 text-sm font-bold text-[#0f0f10] hover:bg-[#9af5c5]" i18n>Enter world ↗</a>
+          <button type="button" data-testid="enter-world" class="rounded-full bg-brand px-4 py-2 text-sm font-bold text-[#0f0f10] hover:bg-[#9af5c5]" (click)="showEnter(w.media.world)" i18n>Enter world ↗</button>
         </div>
       </div>
+
+      <dialog #enter data-testid="enter-world-dialog" class="m-auto w-[min(92vw,28rem)] rounded-2xl bg-[#141414] p-0 text-neutral-100 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+        aria-labelledby="enter-title" (click)="onEnterClick($event)">
+        <div class="p-5">
+          <h2 id="enter-title" class="text-lg font-semibold" i18n>Useful Information</h2>
+          <ul class="mt-3 space-y-2 text-sm text-neutral-300">
+            <li i18n><b class="text-neutral-100">Switch camera:</b> press keys 1–5.</li>
+            <li i18n><b class="text-neutral-100">Move the camera:</b> drag with the mouse or a finger.</li>
+            <li i18n><b class="text-neutral-100">Sound</b> starts on your first click or tap.</li>
+          </ul>
+          <label class="mt-4 flex items-center gap-2 text-sm text-neutral-400">
+            <input type="checkbox" data-testid="enter-world-skip" class="accent-brand" [checked]="skipEnter()" (change)="skipEnter.set($any($event.target).checked)" />
+            <span i18n>Do not show again</span>
+          </label>
+          <div class="mt-5 flex justify-end gap-2">
+            <button type="button" data-testid="enter-world-cancel" class="rounded-full bg-white/10 px-4 py-2 text-sm hover:bg-white/20" (click)="closeEnter()" i18n>Cancel</button>
+            <a [href]="w.media.world" target="_blank" rel="noopener" data-testid="enter-world-go" class="rounded-full bg-brand px-4 py-2 text-sm font-bold text-[#0f0f10] hover:bg-[#9af5c5]" (click)="confirmEnter()" i18n>Enter world ↗</a>
+          </div>
+        </div>
+      </dialog>
 
       <!-- Figures -->
       <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">

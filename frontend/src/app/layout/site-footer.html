@@ -8,29 +8,29 @@
         </svg>
         <span>land<span class="text-brand">scapes</span></span>
       </a>
-      <p class="mt-3 text-xs whitespace-nowrap text-neutral-500" i18n>local ai models · making worlds</p>
+      <p class="mt-3 text-xs whitespace-nowrap text-white" i18n><span class="text-brand">Local </span><span class="text-brand-lime">AI</span> models · making worlds</p>
     </div>
     <nav aria-labelledby="footer-explore">
-      <h2 id="footer-explore" class="mb-3 text-xs font-semibold tracking-[0.14em] text-neutral-200 uppercase" i18n>Explore</h2>
+      <h2 id="footer-explore" class="mb-3 text-xs font-semibold tracking-[0.14em] text-brand uppercase" i18n>Explore</h2>
       <ul class="flex flex-col gap-2">
-        <li><a routerLink="/" class="hover:text-neutral-100" i18n>Scenes</a></li>
-        <li><a routerLink="/about" class="hover:text-neutral-100" i18n>About</a></li>
+        <li><a routerLink="/" class="text-white hover:text-brand-lime" i18n>Scenes</a></li>
+        <li><a routerLink="/about" class="text-white hover:text-brand-lime" i18n>About</a></li>
       </ul>
     </nav>
     <nav aria-labelledby="footer-project">
-      <h2 id="footer-project" class="mb-3 text-xs font-semibold tracking-[0.14em] text-neutral-200 uppercase" i18n>Project</h2>
+      <h2 id="footer-project" class="mb-3 text-xs font-semibold tracking-[0.14em] text-brand uppercase" i18n>Project</h2>
       <ul class="flex flex-col gap-2">
-        <li><a [href]="repoUrl" target="_blank" rel="noopener" class="hover:text-neutral-100">GitHub ↗</a></li>
-        <li><a [href]="agentLabUrl" target="_blank" rel="noopener" class="hover:text-neutral-100">agent-lab ↗</a></li>
-        <li><a [href]="issuesUrl" target="_blank" rel="noopener" class="hover:text-neutral-100" i18n>Report an issue ↗</a></li>
+        <li><a [href]="repoUrl" target="_blank" rel="noopener" class="text-white hover:text-brand-lime">GitHub ↗</a></li>
+        <li><a [href]="agentLabUrl" target="_blank" rel="noopener" class="text-white hover:text-brand-lime">agent-lab ↗</a></li>
+        <li><a [href]="issuesUrl" target="_blank" rel="noopener" class="text-white hover:text-brand-lime" i18n>Report an issue ↗</a></li>
       </ul>
     </nav>
     <nav aria-labelledby="footer-legal">
-      <h2 id="footer-legal" class="mb-3 text-xs font-semibold tracking-[0.14em] text-neutral-200 uppercase" i18n>Legal</h2>
+      <h2 id="footer-legal" class="mb-3 text-xs font-semibold tracking-[0.14em] text-brand uppercase" i18n>Legal</h2>
       <ul class="flex flex-col gap-2">
-        <li><a routerLink="/privacy" class="hover:text-neutral-100" i18n>Privacy Policy</a></li>
-        <li><a routerLink="/terms" class="hover:text-neutral-100" i18n>Terms of Use</a></li>
-        <li><button type="button" class="cursor-pointer text-left hover:text-neutral-100" (click)="consent.reopen()" i18n>Cookie settings</button></li>
+        <li><a routerLink="/privacy" class="text-white hover:text-brand-lime" i18n>Privacy Policy</a></li>
+        <li><a routerLink="/terms" class="text-white hover:text-brand-lime" i18n>Terms of Use</a></li>
+        <li><button type="button" class="cursor-pointer text-left text-white hover:text-brand-lime" (click)="consent.reopen()" i18n>Cookie settings</button></li>
       </ul>
     </nav>
   </div>
@@ -38,9 +38,9 @@
     <p class="flex flex-wrap items-center gap-2">
       <span>© 2026 Bruno Sant'Anna</span>
       <span aria-hidden="true">+</span>
-      <a [href]="companyUrl" target="_blank" rel="noopener" class="font-semibold text-neutral-300 hover:text-neutral-100">btech.software</a>
+      <a [href]="companyUrl" target="_blank" rel="noopener" class="font-semibold text-white hover:text-brand-lime">btech.software</a>
       <span aria-hidden="true">·</span>
-      <a [href]="licenseUrl" target="_blank" rel="noopener" class="hover:text-neutral-100" i18n>Apache 2.0 License</a>
+      <a [href]="licenseUrl" target="_blank" rel="noopener" class="text-white hover:text-brand-lime" i18n>Apache 2.0 License</a>
     </p>
     <p i18n>Not affiliated with any model maker or other third-party company shown.</p>
   </div>

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { neighbours, sceneBySlug, worldBySlugs, worldLink } from '../content/catalog';
 import type { CatalogWorld, Figures } from '../content/types';
@@ -8,6 +8,8 @@ import { Seo } from '../seo/seo';
 import { HARNESS } from '../site-config';
 import { SessionTimeline } from './session-timeline';
 import { WEBGPU_CHECK } from './webgpu';
+
+const SKIP_ENTER_KEY = 'landscapes.skipEnterInfo';
 
 @Component({
   selector: 'app-world-page',
@@ -21,6 +23,8 @@ export class WorldPage {
   readonly model = input.required<string>();
   private readonly router = inject(Router);
   private readonly seo = inject(Seo);
+  private readonly enterDialog = viewChild<ElementRef<HTMLDialogElement>>('enter');
+  protected readonly skipEnter = signal(false);
 
   protected readonly sceneData = computed(() => sceneBySlug(this.scene()));
   protected readonly world = computed(() => worldBySlugs(this.scene(), this.model()));
@@ -58,6 +62,38 @@ export class WorldPage {
         path: `/scenes/${scene.slug}/${world.model.slug}/`,
       });
     });
+  }
+
+  /** Opens the usage notes, or the world itself once the visitor chose "Do not show again". */
+  protected showEnter(url: string): void {
+    let skip = false;
+    try {
+      skip = localStorage.getItem(SKIP_ENTER_KEY) === '1';
+    } catch {
+      // Storage blocked: the notes show every time.
+    }
+    if (skip) window.open(url, '_blank', 'noopener');
+    else this.enterDialog()?.nativeElement.showModal();
+  }
+
+  protected confirmEnter(): void {
+    if (this.skipEnter()) {
+      try {
+        localStorage.setItem(SKIP_ENTER_KEY, '1');
+      } catch {
+        // Storage blocked: the notes show again next time.
+      }
+    }
+    this.closeEnter();
+  }
+
+  protected closeEnter(): void {
+    this.enterDialog()?.nativeElement.close();
+  }
+
+  /** A click on the backdrop (the dialog element itself, outside its panel) closes it. */
+  protected onEnterClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.closeEnter();
   }
 
   protected cameras(world: CatalogWorld): string[] {

@@ -15,10 +15,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <span>land<span class="text-brand">scapes</span></span>
         </a>
         <nav class="flex gap-5 text-sm">
-          <a routerLink="/" routerLinkActive="text-neutral-50" [routerLinkActiveOptions]="{ exact: true }" class="text-neutral-400 hover:text-neutral-100" i18n>Scenes</a>
-          <a routerLink="/about" routerLinkActive="text-neutral-50" class="text-neutral-400 hover:text-neutral-100" i18n>About</a>
+          <a routerLink="/" routerLinkActive="text-neutral-50" [routerLinkActiveOptions]="{ exact: true }" class="text-white hover:text-brand-lime" i18n>Scenes</a>
+          <a routerLink="/about" routerLinkActive="text-neutral-50" class="text-white hover:text-brand-lime" i18n>About</a>
         </nav>
-        <p class="ml-auto hidden text-xs text-neutral-500 sm:block" i18n>local ai models · making worlds</p>
+        <p class="ml-auto hidden text-xs text-white sm:block" i18n><span class="text-brand">Local </span><span class="text-brand-lime">AI</span> models · making worlds</p>
       </div>
     </header>
   `,
