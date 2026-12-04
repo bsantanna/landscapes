@@ -18,6 +18,9 @@ def client(tmp_path):
         "de/404.html": "nicht gefunden",
         "de/guide/tutorial/index.html": "Tutorial (de)",
         "main-ABCD1234.js": "",
+        "worlds/w1/poster.webp": "image",
+        "worlds/w1/world.json": "{}",
+        "worlds/w1/world/index.html": "live world",
     }.items():
         (tmp_path / page).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / page).write_text(text)
@@ -57,6 +60,28 @@ def test_api_clients_get_json_404s(client):
 def test_hashed_build_files_are_cached_for_a_year(client):
     response = client.get("/main-ABCD1234.js")
     assert response.headers["cache-control"] == "public, max-age=31536000, immutable"
+
+
+def test_other_static_assets_are_cached_for_a_day(client):
+    for path in ["/worlds/w1/poster.webp", "/worlds/w1/world.json"]:
+        response = client.get(path)
+        assert response.status_code == 200, path
+        assert response.headers["cache-control"] == "public, max-age=86400", path
+
+
+def test_html_pages_are_never_cached_for_a_day(client):
+    for path in ["/", "/worlds/w1/world/", "/worlds/w1/world/index.html"]:
+        response = client.get(path, headers=HTML)
+        assert response.status_code == 200, path
+        assert response.headers["cache-control"] == "no-cache", path
+
+
+def test_redirects_and_not_found_pages_are_not_cached(client):
+    assert (
+        client.get("/guide/tutorial", headers=HTML).headers["cache-control"]
+        == "no-cache"
+    )
+    assert client.get("/nope/", headers=HTML).headers["cache-control"] == "no-cache"
 
 
 def test_api_routes_take_precedence(client):

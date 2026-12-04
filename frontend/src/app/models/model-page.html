@@ -1,0 +1,46 @@
+@if (summary(); as s) {
+  @let m = s.model;
+  <article class="mx-auto max-w-[1600px] px-4 pt-8 pb-20 sm:px-6">
+    <nav class="text-xs text-neutral-400" aria-label="Breadcrumb" i18n-aria-label>
+      <a routerLink="/models" class="hover:text-neutral-100" i18n>Models</a> <span aria-hidden="true"> › </span>
+      <span class="text-neutral-200">{{ m.name }}</span>
+    </nav>
+    <div class="mt-3 flex items-center gap-4">
+      <app-model-avatar [model]="m" [size]="56" />
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl" i18n>{{ m.name }} for 3D coding</h1>
+        <p class="mt-1 text-sm text-neutral-400" i18n>by {{ m.maker }} · local LLM · ran on {{ m.hardware }}</p>
+      </div>
+    </div>
+    <p class="mt-5 max-w-3xl leading-relaxed text-neutral-300" i18n>
+      {{ m.name }} ran locally with open weights and coded {s.worlds.length, plural, =1 {one three.js world} other {{{ s.worlds.length }} three.js worlds}}
+      from the same prompt, harness and skill as every other model here. Its median run took {{ f.duration(s.medianWallMs) }}
+      and {{ f.tokens(s.medianTokens) }} tokens, writing {{ f.tps(s.medianTps) }} tokens per second, and needed
+      {s.adjustments, plural, =0 {no human fixes} =1 {one human fix} other {{{ s.adjustments }} human fixes}}.
+    </p>
+
+    <dl class="mt-6 grid max-w-4xl grid-cols-2 gap-2 sm:grid-cols-5">
+      <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ s.worlds.length }}</dd><dt class="text-xs text-neutral-400" i18n>worlds</dt></div>
+      <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ f.duration(s.medianWallMs) }}</dd><dt class="text-xs text-neutral-400" i18n>median time</dt></div>
+      <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ f.tokens(s.medianTokens) }}</dd><dt class="text-xs text-neutral-400" i18n>median tokens</dt></div>
+      <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ f.tps(s.medianTps) }}</dd><dt class="text-xs text-neutral-400" i18n>output tok/s</dt></div>
+      <div class="rounded-xl bg-[#181818] px-3 py-2"><dd class="text-lg font-bold">{{ s.adjustments }}</dd><dt class="text-xs text-neutral-400" i18n>human fixes</dt></div>
+    </dl>
+
+    <div class="mt-4 flex flex-wrap gap-2 text-sm">
+      <a [href]="m.huggingface" target="_blank" rel="noopener" class="rounded-full bg-[#272727] px-3 py-1.5 hover:bg-[#3a3a3a]" i18n>Model card on Hugging Face ↗</a>
+      <a [href]="m.recipe" target="_blank" rel="noopener" class="rounded-full bg-[#272727] px-3 py-1.5 hover:bg-[#3a3a3a]" i18n>Serving recipe ↗</a>
+      <a routerLink="/models" class="rounded-full bg-[#272727] px-3 py-1.5 hover:bg-[#3a3a3a]" i18n>Compare all models</a>
+    </div>
+
+    <h2 class="mt-10 text-xl font-semibold" i18n>Worlds {{ m.name }} coded</h2>
+    <section class="mt-4 grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      @for (w of s.worlds; track w.sessionId) {
+        <div>
+          <p class="mb-1.5 text-xs text-neutral-500"><a [routerLink]="['/scenes', w.sceneSlug]" class="hover:text-neutral-100">{{ sceneTitle(w.sceneSlug) }}</a></p>
+          <app-world-card [world]="w" />
+        </div>
+      }
+    </section>
+  </article>
+}

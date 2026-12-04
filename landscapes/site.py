@@ -46,10 +46,20 @@ class SiteFiles(StaticFiles):
                 response = FileResponse(
                     os.path.join(self.directory, locale, "404.html"), status_code=404
                 )
-        response.headers["Cache-Control"] = (
-            "public, max-age=31536000, immutable" if HASHED.search(path) else "no-cache"
-        )
+        response.headers["Cache-Control"] = cache_control(path, response)
         return response
+
+
+def cache_control(path: str, response: Response) -> str:
+    if HASHED.search(path):
+        return "public, max-age=31536000, immutable"
+    html = response.headers.get("content-type", "").startswith("text/html")
+    if response.status_code < 300 and not html:
+        # Images, videos, world.json: cached for a day to save bandwidth.
+        return "public, max-age=86400"
+    # Pages revalidate on every visit, so a deploy never leaves them pointing at
+    # build files it removed; redirects and errors are not kept either.
+    return "no-cache"
 
 
 def public_site_mount(directory: str) -> RouterMount:

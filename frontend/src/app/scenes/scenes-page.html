@@ -9,51 +9,64 @@
   </p>
 </section>
 
-<section class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-4 gap-y-8 px-4 pt-6 pb-16 sm:grid-cols-2 sm:px-6 xl:grid-cols-3">
-  @for (scene of scenes; track scene.slug) {
-    @let world = cover(scene);
-    <a
-      [routerLink]="['/scenes', scene.slug]"
-      class="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-      (pointerenter)="video.play()"
-      (pointerleave)="video.stop()"
-    >
-      <div
-        class="relative aspect-video overflow-hidden rounded-2xl bg-[#181818]"
-        [style.view-transition-name]="'scene-' + scene.slug"
-      >
-        <img [src]="world.media.poster" [alt]="scene.title" class="absolute inset-0 h-full w-full object-cover" />
-        <video
-          #video="appHoverVideo"
-          appHoverVideo
-          [src]="world.media.video"
-          [poster]="world.media.poster"
-          muted
-          loop
-          playsinline
-          preload="none"
-          class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          aria-hidden="true"
-        ></video>
-        @if ($first && scenes.length > 1) {
-          <span class="absolute top-2 left-2 rounded-md bg-brand-lime px-1.5 py-0.5 text-[11px] font-bold text-[#0f0f10]" i18n>NEW</span>
-        }
-        <span class="absolute right-2 bottom-2 rounded-md bg-black/75 px-2 py-0.5 text-xs font-medium" i18n>
-          {{ scene.worlds.length }} models
-        </span>
-      </div>
-      <div class="flex gap-3 pt-3">
-        <div class="flex pt-0.5">
-          @for (model of models(scene).slice(0, 4); track model.id; let i = $index) {
-            <app-model-avatar [model]="model" [size]="26" [class.-ml-1]="i > 0" />
-          }
+@for (month of months; track month.label) {
+  <section class="mx-auto max-w-[1600px] px-4 pt-6 pb-10 sm:px-6" [attr.aria-labelledby]="'month-' + $index">
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <h2 [id]="'month-' + $index" class="text-lg font-semibold">{{ month.label }}</h2>
+      @if (month.scenes.length > 1) {
+        <div class="flex gap-2">
+          <button type="button" class="grid h-8 w-8 place-items-center rounded-full bg-[#272727] hover:bg-[#3a3a3a]" (click)="row.scrollBy({ left: -row.clientWidth, behavior: 'smooth' })" aria-label="Previous scenes" i18n-aria-label>‹</button>
+          <button type="button" class="grid h-8 w-8 place-items-center rounded-full bg-[#272727] hover:bg-[#3a3a3a]" (click)="row.scrollBy({ left: row.clientWidth, behavior: 'smooth' })" aria-label="Next scenes" i18n-aria-label>›</button>
         </div>
-        <div class="min-w-0">
-          <h2 class="line-clamp-2 text-base leading-snug font-semibold group-hover:text-white">{{ scene.title }}</h2>
-          <p class="mt-1 line-clamp-2 text-sm text-neutral-400">{{ scene.description }}</p>
-          <p class="mt-1 text-xs text-neutral-500">{{ scene.skill }} · <span i18n>updated</span> {{ formatDate(scene.updatedAt) }}</p>
-        </div>
-      </div>
-    </a>
-  }
-</section>
+      }
+    </div>
+    <div #row class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2" data-testid="scene-carousel">
+      @for (scene of month.scenes; track scene.slug) {
+        @let world = cover(scene);
+        <a
+          [routerLink]="['/scenes', scene.slug]"
+          class="group block w-[85%] shrink-0 snap-start rounded-2xl sm:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          (pointerenter)="video.play()"
+          (pointerleave)="video.stop()"
+        >
+          <div
+            class="relative aspect-video overflow-hidden rounded-2xl bg-[#181818]"
+            [style.view-transition-name]="'scene-' + scene.slug"
+          >
+            <img [src]="world.media.poster" [alt]="scene.title" class="absolute inset-0 h-full w-full object-cover" />
+            <video
+              #video="appHoverVideo"
+              appHoverVideo
+              [src]="world.media.video"
+              [poster]="world.media.poster"
+              muted
+              loop
+              playsinline
+              preload="none"
+              class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              aria-hidden="true"
+            ></video>
+            @if (scene === scenes[0] && scenes.length > 1) {
+              <span class="absolute top-2 left-2 rounded-md bg-brand-lime px-1.5 py-0.5 text-[11px] font-bold text-[#0f0f10]" i18n>NEW</span>
+            }
+            <span class="absolute right-2 bottom-2 rounded-md bg-black/75 px-2 py-0.5 text-xs font-medium" i18n>
+              {{ scene.worlds.length }} models
+            </span>
+          </div>
+          <div class="flex gap-3 pt-3">
+            <div class="flex pt-0.5">
+              @for (model of models(scene).slice(0, 4); track model.id; let i = $index) {
+                <app-model-avatar [model]="model" [size]="26" [class.-ml-1]="i > 0" />
+              }
+            </div>
+            <div class="min-w-0">
+              <h3 class="line-clamp-2 text-base leading-snug font-semibold group-hover:text-white">{{ scene.title }}</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-neutral-400">{{ scene.description }}</p>
+              <p class="mt-1 text-xs text-neutral-500">{{ scene.skill }} · <span i18n>updated</span> {{ formatDate(scene.updatedAt) }}</p>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+}

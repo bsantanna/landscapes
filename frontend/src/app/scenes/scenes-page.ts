@@ -6,6 +6,9 @@ import { formatDate } from '../shared/format';
 import { HoverVideo } from '../shared/hover-video';
 import { ModelAvatar } from '../shared/model-avatar';
 import { Seo } from '../seo/seo';
+import { homeText } from '../seo/seo-text';
+import { sceneMonths } from './scene-months';
+import { itemList, website } from '../seo/structured-data';
 
 @Component({
   selector: 'app-scenes-page',
@@ -15,17 +18,19 @@ import { Seo } from '../seo/seo';
 export class ScenesPage {
   /** Newest first (content:build sorts them). */
   protected readonly scenes = CATALOG.scenes;
+  /** One carousel per month, newest month first. */
+  protected readonly months = sceneMonths(CATALOG.scenes);
   protected readonly cover = coverWorld;
   protected readonly formatDate = formatDate;
 
   constructor() {
     const first = CATALOG.scenes[0];
+    const text = homeText(CATALOG.scenes);
     inject(Seo).setPageMeta({
-      title: 'landscapes',
-      description:
-        'Local LLMs build three.js worlds from the same prompt, with the same harness and skill. Watch each result, then enter the world.',
+      ...text,
       image: first ? coverWorld(first).media.poster : '/favicon.ico',
       path: '/',
+      jsonLd: [website(text.description), itemList(CATALOG.scenes.map((s) => [s.title, `/scenes/${s.slug}/`]))],
     });
   }
 

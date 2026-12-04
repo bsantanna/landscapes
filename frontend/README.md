@@ -34,3 +34,8 @@ The maintainer shares each finished run as a raw project directory (one with `di
    Without a video in the run, one is recorded in Chromium with WebGPU; recording fails if the first frame is black.
 4. **Build and check:** `npm run build:site && npm run test:scripts && npm test -- --watch=false`, then look at the pages (`uv run uvicorn landscapes.main:app` from the repo root, with `SITE_DIRECTORY=frontend/dist/frontend/browser DEVELOPING=1`).
 5. **Review and commit** `content/` and `public/worlds/<sessionId>/` (agents do not commit).
+
+Search pages need no extra step: the leaderboard (`/models/`), each model's page, every page's title, description and
+structured data (`src/app/seo/seo-text.ts`, `src/app/seo/structured-data.ts`), and `sitemap.xml` / `robots.txt`
+(`scripts/postbuild.ts`) all follow from the catalog. To change the wording for every scene and model at once, edit
+`seo-text.ts`.

@@ -16,6 +16,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         </a>
         <nav class="flex gap-5 text-sm">
           <a routerLink="/" routerLinkActive="text-neutral-50" [routerLinkActiveOptions]="{ exact: true }" class="text-white hover:text-brand-lime" i18n>Scenes</a>
+          <a routerLink="/models" routerLinkActive="text-neutral-50" class="text-white hover:text-brand-lime" i18n>Models</a>
           <a routerLink="/about" routerLinkActive="text-neutral-50" class="text-white hover:text-brand-lime" i18n>About</a>
         </nav>
         <p class="ml-auto hidden text-xs text-white sm:block" i18n><span class="text-brand">Local </span><span class="text-brand-lime">AI</span> models · making worlds</p>

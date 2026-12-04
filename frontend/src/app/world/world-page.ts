@@ -1,10 +1,12 @@
 import { Component, computed, effect, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { neighbours, sceneBySlug, worldBySlugs, worldLink } from '../content/catalog';
+import { modelLink, neighbours, sceneBySlug, worldBySlugs, worldLink } from '../content/catalog';
 import type { CatalogWorld, Figures } from '../content/types';
 import { cachedShare, formatDate, formatDuration, formatTokens, totalTokens } from '../shared/format';
 import { ModelAvatar } from '../shared/model-avatar';
 import { Seo } from '../seo/seo';
+import { worldText } from '../seo/seo-text';
+import { breadcrumbs, video } from '../seo/structured-data';
 import { HARNESS } from '../site-config';
 import { SessionTimeline } from './session-timeline';
 import { WEBGPU_CHECK } from './webgpu';
@@ -34,6 +36,7 @@ export class WorldPage {
   protected readonly tab = signal('video');
   protected readonly webgpu = signal(inject(WEBGPU_CHECK)());
   protected readonly link = worldLink;
+  protected readonly modelLink = modelLink;
   protected readonly harness = HARNESS;
   protected readonly f = {
     duration: formatDuration,
@@ -55,11 +58,16 @@ export class WorldPage {
         return;
       }
       this.tab.set('video');
+      const text = worldText(world, scene);
+      const path = `/scenes/${scene.slug}/${world.model.slug}/`;
       this.seo.setPageMeta({
-        title: `${world.model.name} built ${scene.title}`,
-        description: `${world.title}: ${formatDuration(world.figures.wallMs)}, ${formatTokens(totalTokens(world.figures))} tokens, ${world.adjustments.length} human adjustment(s). Watch it, then enter the live three.js world.`,
+        ...text,
         image: world.media.poster,
-        path: `/scenes/${scene.slug}/${world.model.slug}/`,
+        path,
+        jsonLd: [
+          video(world, scene, text.description),
+          breadcrumbs([['Scenes', '/'], [scene.title, `/scenes/${scene.slug}/`], [world.model.name, path]]),
+        ],
       });
     });
   }

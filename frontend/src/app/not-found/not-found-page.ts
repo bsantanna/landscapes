@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Seo } from '../seo/seo';
 
 @Component({
   selector: 'app-not-found-page',
@@ -13,4 +14,14 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
 })
-export class NotFoundPage {}
+export class NotFoundPage {
+  constructor() {
+    inject(Seo).setPageMeta({
+      title: 'Page not found',
+      description: 'This page does not exist. Browse the scenes to compare local LLMs coding three.js worlds.',
+      image: '/apple-touch-icon.png',
+      path: '/404/',
+      noindex: true,
+    });
+  }
+}

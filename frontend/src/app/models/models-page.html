@@ -1,0 +1,43 @@
+<article class="mx-auto max-w-5xl px-4 pt-10 pb-20 sm:px-6">
+  <p class="text-xs font-semibold tracking-[0.2em] text-brand uppercase" i18n>Leaderboard</p>
+  <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" i18n>Local LLMs compared on 3D coding</h1>
+  <p class="mt-4 max-w-3xl leading-relaxed text-neutral-300" i18n>
+    Each model runs locally on its own hardware and codes the same three.js worlds from the same prompt, harness and skill.
+    Across {scenes, plural, =1 {one scene} other {{{ scenes }} scenes}}, here is how long each took, how many tokens it used and how fast it wrote.
+    Open a model to see every world it built.
+  </p>
+
+  <div class="mt-8 overflow-x-auto rounded-2xl bg-[#181818]">
+    <table class="w-full text-left text-sm" data-testid="leaderboard">
+      <caption class="sr-only" i18n>Local LLM results for 3D coding in three.js, fastest median time first</caption>
+      <thead class="text-xs text-neutral-400">
+        <tr class="border-b border-white/10">
+          <th scope="col" class="px-4 py-3 font-medium" i18n>Model</th>
+          <th scope="col" class="px-4 py-3 font-medium" i18n>Worlds</th>
+          <th scope="col" class="px-4 py-3 font-medium" i18n>Median time</th>
+          <th scope="col" class="px-4 py-3 font-medium" i18n>Median tokens</th>
+          <th scope="col" class="px-4 py-3 font-medium" i18n>Output tok/s</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of summaries; track s.model.slug) {
+          <tr class="border-b border-white/5 last:border-0">
+            <th scope="row" class="px-4 py-3 font-normal">
+              <a [routerLink]="link(s.model)" class="flex items-center gap-2 font-semibold text-white hover:text-brand-lime">
+                <app-model-avatar [model]="s.model" [size]="26" />
+                <span>{{ s.model.name }}<span class="block text-xs font-normal text-neutral-500">{{ s.model.maker }}</span></span>
+              </a>
+            </th>
+            <td class="px-4 py-3">{{ s.worlds.length }}</td>
+            <td class="px-4 py-3">{{ f.duration(s.medianWallMs) }}</td>
+            <td class="px-4 py-3">{{ f.tokens(s.medianTokens) }}</td>
+            <td class="px-4 py-3">{{ f.tps(s.medianTps) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-xs text-neutral-500" i18n>
+    Sorted by median time. Fewer tokens is better too: no single number decides, so watch the worlds.
+  </p>
+</article>

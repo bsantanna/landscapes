@@ -19,6 +19,18 @@ describe('build output', () => {
     for (const scene of catalog.scenes) expect(html).toContain(scene.title);
   });
 
+  it('stacks the scenes in one carousel per month, titled with the month and year', () => {
+    const html = read('index.html');
+    const months = new Set(
+      catalog.scenes.map((s) => {
+        const first = s.worlds.map((w) => w.startedAt).sort()[0];
+        return new Date(first).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      }),
+    );
+    for (const month of months) expect(html).toMatch(new RegExp(`<h2[^>]*>\\s*${month}\\s*</h2>`));
+    expect(html.match(/data-testid="scene-carousel"/g)?.length).toBe(months.size);
+  });
+
   it('publishes the not-found page as 404.html at the root', () => {
     expect(existsSync(join(DIST, '404.html'))).toBe(true);
     expect(existsSync(join(DIST, '404', 'index.html'))).toBe(false);
@@ -88,6 +100,51 @@ describe('build output', () => {
     const calls = JSON.parse(read(world.media.timeline)) as { t: number; d: number; phase: number }[];
     expect(calls.length).toBeGreaterThanOrEqual(world.figures.turns);
     expect(new Set(calls.map((c) => c.phase)).size).toBe(world.adjustments.length + 1);
+  });
+
+  const models = [...new Map(catalog.scenes.flatMap((s) => s.worlds.map((w) => [w.model.slug, w.model] as const))).values()];
+  const pages = [
+    'index.html',
+    'about/index.html',
+    'models/index.html',
+    ...models.map((m) => `models/${m.slug}/index.html`),
+    ...catalog.scenes.map((s) => `scenes/${s.slug}/index.html`),
+    ...worlds.map(([path]) => `scenes/${path}/index.html`),
+  ];
+
+  it.each(pages)('gives %s a canonical URL, a description and structured data', (page) => {
+    const html = read(page);
+    expect(html).toMatch(/<link rel="canonical" href="https:\/\/[^"]+\/">/);
+    expect(html).toMatch(/<meta name="description" content="[^"]{50,}"/);
+    const ld = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+    expect(JSON.parse(ld![1])['@graph'].length).toBeGreaterThan(0);
+    expect(html).not.toContain('name="robots"');
+  });
+
+  it('marks every world page as a video for search engines', () => {
+    for (const [path] of worlds) expect(read(`scenes/${path}/index.html`)).toContain('"@type":"VideoObject"');
+  });
+
+  it('prerenders the leaderboard and a page per model, linked from the header', () => {
+    const board = textOf(read('models/index.html'));
+    for (const m of models) {
+      expect(board).toContain(m.name);
+      expect(textOf(read(`models/${m.slug}/index.html`))).toContain(`${m.name} for 3D coding`);
+    }
+    expect(read('index.html')).toContain('href="/models/"');
+  });
+
+  it('keeps the not-found page out of search results', () => {
+    expect(read('404.html')).toContain('<meta name="robots" content="noindex">');
+    expect(read('404.html')).not.toContain('rel="canonical"');
+  });
+
+  it('lists every page in sitemap.xml and points robots.txt at it', () => {
+    const sitemap = read('sitemap.xml');
+    for (const page of pages) expect(sitemap).toContain(`/${page.replace(/index\.html$/, '')}</loc>`);
+    expect(sitemap).not.toContain('/worlds/');
+    expect(sitemap).not.toContain('404');
+    expect(read('robots.txt')).toContain('Sitemap: https://landscapes.btech.software/sitemap.xml');
   });
 
   it('is an English page titled landscapes', () => {

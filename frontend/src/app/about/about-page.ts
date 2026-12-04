@@ -3,6 +3,7 @@ import { CATALOG, coverWorld } from '../content/catalog';
 import type { ModelInfo } from '../content/types';
 import { ModelAvatar } from '../shared/model-avatar';
 import { Seo } from '../seo/seo';
+import { profilePage } from '../seo/structured-data';
 import { AGENT_LAB_URL, AUTHOR, HARNESS, HARNESS_URL, RECIPES_URL, SITE_ORIGIN, TENSORFOLD_URL, WORLD_TASTE_URL } from '../site-config';
 
 @Component({
@@ -49,9 +50,11 @@ export class AboutPage {
     const first = CATALOG.scenes[0];
     inject(Seo).setPageMeta({
       title: 'About',
-      description: 'How the landscapes benchmark runs: the lab hardware behind each model, and acknowledgements for the harness, the inference recipes and the world-taste skill.',
+      description:
+        'Who makes landscapes, how the local LLM 3D coding benchmark runs, and credits for the harness, the inference recipes and the world-taste skill.',
       image: first ? coverWorld(first).media.poster : '/apple-touch-icon.png',
       path: '/about/',
+      jsonLd: [profilePage()],
     });
   }
 }

@@ -4,6 +4,8 @@ import { coverWorld, sceneBySlug } from '../content/catalog';
 import { HARNESS } from '../site-config';
 import { prefersReducedMotion } from '../shared/hover-video';
 import { Seo } from '../seo/seo';
+import { sceneText } from '../seo/seo-text';
+import { breadcrumbs, itemList } from '../seo/structured-data';
 import { camerasOf, filterWorlds, type WorldSort } from './scene-filters';
 import { WorldCard } from './world-card';
 
@@ -48,11 +50,15 @@ export class ScenePage {
         this.router.navigateByUrl('/404', { skipLocationChange: true });
         return;
       }
+      const path = `/scenes/${scene.slug}/`;
       this.seo.setPageMeta({
-        title: scene.title,
-        description: `${scene.description} Built by ${scene.worlds.length} local models from the same prompt.`,
+        ...sceneText(scene),
         image: coverWorld(scene).media.poster,
-        path: `/scenes/${scene.slug}/`,
+        path,
+        jsonLd: [
+          breadcrumbs([['Scenes', '/'], [scene.title, path]]),
+          itemList(scene.worlds.map((w) => [`${w.model.name}: ${w.title}`, `${path}${w.model.slug}/`])),
+        ],
       });
     });
   }

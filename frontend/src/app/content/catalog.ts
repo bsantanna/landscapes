@@ -1,5 +1,6 @@
 import catalogJson from '../../../generated/catalog.json';
-import type { Catalog, CatalogScene, CatalogWorld } from './types';
+import { totalTokens } from '../shared/format';
+import type { Catalog, CatalogScene, CatalogWorld, ModelInfo } from './types';
 
 /** Built by `npm run content:build` before every build. */
 export const CATALOG = catalogJson as unknown as Catalog;
@@ -33,3 +34,51 @@ export function coverWorld(scene: CatalogScene): CatalogWorld {
 }
 
 export const worldLink = (world: CatalogWorld) => ['/scenes', world.sceneSlug, world.model.slug];
+
+/** One model's results across every scene, for the leaderboard and its own page. */
+export interface ModelSummary {
+  model: ModelInfo;
+  /** Newest first. */
+  worlds: CatalogWorld[];
+  medianWallMs: number;
+  medianTokens: number;
+  medianTps: number;
+  /** Human adjustments over all its worlds. */
+  adjustments: number;
+  /** Worlds that needed no human adjustment. */
+  cleanWorlds: number;
+}
+
+const median = (values: number[]): number => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+};
+
+/** Every model in the catalog, fastest median wall time first. */
+export function modelSummaries(catalog: Catalog = CATALOG): ModelSummary[] {
+  const bySlug = new Map<string, CatalogWorld[]>();
+  for (const world of catalog.scenes.flatMap((scene) => scene.worlds)) {
+    bySlug.set(world.model.slug, [...(bySlug.get(world.model.slug) ?? []), world]);
+  }
+  return [...bySlug.values()]
+    .map((worlds) => {
+      const sorted = [...worlds].sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+      return {
+        model: sorted[0].model,
+        worlds: sorted,
+        medianWallMs: median(worlds.map((w) => w.figures.wallMs)),
+        medianTokens: median(worlds.map((w) => totalTokens(w.figures))),
+        medianTps: median(worlds.map((w) => w.figures.outputTps)),
+        adjustments: worlds.reduce((sum, w) => sum + w.adjustments.length, 0),
+        cleanWorlds: worlds.filter((w) => w.adjustments.length === 0).length,
+      };
+    })
+    .sort((a, b) => a.medianWallMs - b.medianWallMs);
+}
+
+export function modelSummaryBySlug(slug: string, catalog: Catalog = CATALOG): ModelSummary | undefined {
+  return modelSummaries(catalog).find((summary) => summary.model.slug === slug);
+}
+
+export const modelLink = (model: ModelInfo) => ['/models', model.slug];
