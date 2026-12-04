@@ -61,3 +61,13 @@ details[open] > summary::before { transform: rotate(90deg); }
 .wait {
   background: repeating-linear-gradient(135deg, rgb(252 211 77 / 0.28) 0 4px, rgb(252 211 77 / 0.08) 4px 8px);
 }
+
+/* Legal pages: readable prose. In the components layer, so utility classes on an element still win. */
+@layer components {
+  .legal > p, .legal li { @apply leading-relaxed text-neutral-300; }
+  .legal > p { @apply mt-4; }
+  .legal h2 { @apply mt-10 text-xl font-semibold text-neutral-50; }
+  .legal ul { @apply mt-4 list-disc space-y-2 pl-5; }
+  .legal strong { @apply font-semibold text-neutral-100; }
+  .legal a { @apply text-[#7cf0b0] underline underline-offset-4 hover:text-[#9df5c6]; }
+}

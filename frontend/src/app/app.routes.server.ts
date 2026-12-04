@@ -4,6 +4,8 @@ import { CATALOG } from './content/catalog';
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'about', renderMode: RenderMode.Prerender },
+  { path: 'privacy', renderMode: RenderMode.Prerender },
+  { path: 'terms', renderMode: RenderMode.Prerender },
   {
     path: 'scenes/:scene',
     renderMode: RenderMode.Prerender,

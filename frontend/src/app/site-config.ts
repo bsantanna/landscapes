@@ -22,3 +22,10 @@ export const AUTHOR = {
   /** The X profile banner (1500×500), shown large when the avatar is clicked. */
   banner: '/about/bruno-banner.webp',
 };
+
+/** Microsoft Clarity project (shared with agent-lab for now), loaded only after the visitor accepts analytics. */
+export const CLARITY_PROJECT_ID = 'yz1w4p0fix';
+export const REPO_URL = 'https://github.com/bsantanna/landscapes';
+/** Where visitors reach the publisher, for questions about the site, the terms or their privacy. */
+export const ISSUES_URL = `${REPO_URL}/issues`;
+export const COMPANY_URL = 'https://github.com/btech-software';

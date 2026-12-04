@@ -40,6 +40,34 @@ describe('build output', () => {
     expect(html).toContain('href="https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold"');
     expect(html).toContain('href="https://thinkingmachines.ai/?ref=https%3A%2F%2Flandscapes.btech.software%2Fabout%2F"');
     expect(html).toContain('href="https://x.com/brnsantanna"');
+    expect(html).toContain('respective owners');
+    expect(html).toContain('not affiliated');
+  });
+
+  it('prerenders the Privacy Policy with the facts a visitor is owed', () => {
+    const text = textOf(read('privacy/index.html'));
+    for (const fact of ['Privacy Policy', 'Microsoft Clarity', 'United States', 'one year', 'Autoriteit Persoonsgegevens', 'Data Privacy Framework']) {
+      expect(text).toContain(fact);
+    }
+    expect(read('privacy/index.html')).toContain('href="https://github.com/bsantanna/landscapes/issues"');
+    // A legal basis for each purpose (GDPR Art. 13(1)(c)), and an honest account of withdrawing consent.
+    expect(text).toContain('Article 6(1)(f)');
+    expect(text).toContain('Article 6(1)(a)');
+    expect(text).toContain('reloads without it');
+  });
+
+  it('prerenders the Terms of Use', () => {
+    const text = textOf(read('terms/index.html'));
+    for (const fact of ['Terms of Use', 'not affiliated', 'Apache', 'the Netherlands']) expect(text).toContain(fact);
+  });
+
+  it('links the legal pages from the footer, and never prerenders the cookie banner', () => {
+    const html = read('index.html');
+    expect(html).toContain('href="/privacy/"');
+    expect(html).toContain('href="/terms/"');
+    expect(html).not.toContain('aria-label="Cookie consent"');
+    // The publisher's own company sits beside this line, so it must name third parties only.
+    expect(textOf(html)).toContain('Not affiliated with any model maker or other third-party company shown.');
   });
 
   it.each(catalog.scenes.map((s) => [s.slug, s] as const))('prerenders scene %s with og:image', (slug, scene) => {

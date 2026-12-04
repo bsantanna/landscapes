@@ -18,7 +18,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <a routerLink="/" routerLinkActive="text-neutral-50" [routerLinkActiveOptions]="{ exact: true }" class="text-neutral-400 hover:text-neutral-100" i18n>Scenes</a>
           <a routerLink="/about" routerLinkActive="text-neutral-50" class="text-neutral-400 hover:text-neutral-100" i18n>About</a>
         </nav>
-        <p class="ml-auto hidden text-xs text-neutral-500 sm:block" i18n>Local models · one prompt · real worlds</p>
+        <p class="ml-auto hidden text-xs text-neutral-500 sm:block" i18n>local ai models · making worlds</p>
       </div>
     </header>
   `,
