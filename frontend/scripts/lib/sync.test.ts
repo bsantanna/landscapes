@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { ModelInfo, SceneInfo } from '../../src/app/content/types.ts';
 import { clean } from './clean.ts';
 import type { ReducedSession } from './reduce.ts';
-import { syncSession } from './sync.ts';
+import { resyncSession, syncSession } from './sync.ts';
 
 const root = join(import.meta.dirname, '..', '..');
 const scenes: SceneInfo[] = JSON.parse(readFileSync(join(root, 'content/scenes.json'), 'utf8'));
@@ -63,5 +63,41 @@ describe('syncSession', () => {
     const error = await syncSession(IDS[0], { ...deps, clean: leaky }).catch((e: Error) => e);
     expect(String(error)).toMatch(/private data survived/);
     expect(String(error)).toContain('/Users/bob');
+  });
+});
+
+describe('resyncSession (Langfuse may be cleaned between syncs)', () => {
+  const id = IDS[3];
+  const empty = async (sessionId: string): Promise<ReducedSession> => ({ sessionId, firstUserTexts: [], generations: [] });
+
+  it('keeps the stored record when Langfuse no longer has the session', async () => {
+    const stored = await syncSession(id, deps);
+    const outcome = await resyncSession(id, { ...deps, load: empty }, stored);
+    expect(outcome.action).toBe('keep');
+    expect(outcome.action === 'keep' && outcome.reason).toMatch(/no longer in Langfuse/);
+  });
+
+  it('fails for a session that is neither in Langfuse nor stored', async () => {
+    await expect(resyncSession(id, { ...deps, load: empty }, null)).rejects.toThrow(/not found in Langfuse/);
+  });
+
+  it('keeps the stored record when Langfuse returns fewer calls than were stored, unless forced', async () => {
+    const stored = await syncSession(id, deps);
+    const partial = async (sessionId: string) => {
+      const full = await load(sessionId);
+      return { ...full, generations: full.generations.slice(0, -5) };
+    };
+    const kept = await resyncSession(id, { ...deps, load: partial }, stored);
+    expect(kept.action).toBe('keep');
+    expect(kept.action === 'keep' && kept.reason).toMatch(/fewer calls/);
+    const forced = await resyncSession(id, { ...deps, load: partial }, stored, { force: true });
+    expect(forced.action).toBe('write');
+  });
+
+  it('writes when Langfuse has the whole session', async () => {
+    const stored = await syncSession(id, deps);
+    const outcome = await resyncSession(id, deps, stored);
+    expect(outcome).toEqual({ action: 'write', record: stored });
+    expect((await resyncSession(id, deps, null)).action).toBe('write');
   });
 });

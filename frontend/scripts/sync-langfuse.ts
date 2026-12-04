@@ -1,12 +1,14 @@
 // content:sync — reads sessions from Langfuse and writes content/worlds/<sessionId>.json.
-// Usage: npm run content:sync -- [sessionId…]   (no IDs: re-sync every existing world)
+// Usage: npm run content:sync -- [--force] [sessionId…]   (no IDs: re-sync every existing world)
+// Never deletes or shrinks a stored world: a session cleaned out of Langfuse keeps its stored record
+// (--force overwrites a record when Langfuse now has fewer calls than were stored).
 // Needs LANGFUSE_API_KEY (e.g. `set -a; . ~/.omp/agent/.env; set +a`).
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ModelInfo, SceneInfo } from '../src/app/content/types.ts';
+import type { ModelInfo, SceneInfo, WorldRecord } from '../src/app/content/types.ts';
 import { fetchSessionObservations } from './lib/langfuse.ts';
 import { reduceSessionStream } from './lib/reduce.ts';
-import { syncSession } from './lib/sync.ts';
+import { resyncSession } from './lib/sync.ts';
 
 const CONTENT = join(import.meta.dirname, '..', 'content');
 const WORLDS = join(CONTENT, 'worlds');
@@ -17,7 +19,8 @@ if (!process.env['LANGFUSE_API_KEY']) {
   process.exit(1);
 }
 
-const args = process.argv.slice(2);
+const force = process.argv.includes('--force');
+const args = process.argv.slice(2).filter((a) => a !== '--force');
 const ids = args.length > 0 ? args : readdirSync(WORLDS).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 if (ids.length === 0) {
   console.error('usage: npm run content:sync -- <sessionId…>');
@@ -33,8 +36,15 @@ const deps = {
 let failed = 0;
 for (const id of ids) {
   try {
-    const record = await syncSession(id, deps);
-    writeFileSync(join(WORLDS, `${id}.json`), JSON.stringify(record, null, 2) + '\n');
+    const file = join(WORLDS, `${id}.json`);
+    const stored = existsSync(file) ? readJson<WorldRecord>(file) : null;
+    const outcome = await resyncSession(id, deps, stored, { force });
+    if (outcome.action === 'keep') {
+      console.log(`${id}: ${outcome.reason}`);
+      continue;
+    }
+    const { record } = outcome;
+    writeFileSync(file, JSON.stringify(record, null, 2) + '\n');
     console.log(`${id}: ${record.modelId}, ${record.figures.turns} turns, ${record.adjustments.length} adjustment(s)`);
   } catch (error) {
     failed++;

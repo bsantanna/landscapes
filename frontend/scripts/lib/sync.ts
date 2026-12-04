@@ -52,3 +52,33 @@ export async function syncSession(sessionId: string, deps: SyncDeps): Promise<Wo
   if (leaks.length > 0) throw new Error(`${sessionId}: private data survived cleaning:\n  ${leaks.join('\n  ')}`);
   return record;
 }
+
+/** What content:sync does with one session: write a fresh record, or keep the stored one. */
+export type SyncOutcome = { action: 'write'; record: WorldRecord } | { action: 'keep'; reason: string };
+
+/**
+ * Re-syncs a session without ever losing a stored world. Langfuse is cleaned from time to time,
+ * so a session may be gone (keep the stored record) or partly gone (fewer calls than stored: keep
+ * it too, unless `force`). Only a session that is neither in Langfuse nor stored is an error.
+ */
+export async function resyncSession(
+  sessionId: string,
+  deps: SyncDeps,
+  stored: WorldRecord | null,
+  options: { force?: boolean } = {},
+): Promise<SyncOutcome> {
+  const session = await deps.load(sessionId);
+  if (session.generations.length === 0) {
+    if (stored) return { action: 'keep', reason: 'no longer in Langfuse; kept the stored record' };
+    throw new Error(`${sessionId}: not found in Langfuse, and no stored record`);
+  }
+  const record = await syncSession(sessionId, { ...deps, load: async () => session });
+  const before = stored?.timeline?.length ?? 0;
+  if (stored && !options.force && record.timeline.length < before) {
+    return {
+      action: 'keep',
+      reason: `Langfuse has fewer calls than stored (${record.timeline.length} < ${before}), probably partly cleaned; kept the stored record (use --force to overwrite)`,
+    };
+  }
+  return { action: 'write', record };
+}
