@@ -10,6 +10,10 @@ export interface ModelInfo {
   logo: string;
   /** Who makes the model, for the logo's label. */
   maker: string;
+  /** The machines it ran on in the lab, e.g. "2× NVIDIA DGX Spark". */
+  hardware: string;
+  /** The maker's model card on Hugging Face. */
+  huggingface: string;
 }
 
 export interface SceneInfo {

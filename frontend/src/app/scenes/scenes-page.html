@@ -12,28 +12,8 @@
   </p>
 </section>
 
-<nav class="sticky top-0 z-10 bg-[#0f0f10]/90 backdrop-blur" aria-label="Filter scenes" i18n-aria-label>
-  <div class="mx-auto flex max-w-[1600px] gap-2 overflow-x-auto px-4 py-3 sm:px-6">
-    @for (chip of chips; track chipKey(chip)) {
-      <button
-        type="button"
-        class="shrink-0 rounded-lg px-3 py-1.5 text-sm transition-colors"
-        [class]="
-          chipKey(chip) === chipKey(active())
-            ? 'bg-neutral-100 font-semibold text-[#0f0f10]'
-            : 'bg-[#272727] text-neutral-200 hover:bg-[#3a3a3a]'
-        "
-        [attr.aria-pressed]="chipKey(chip) === chipKey(active())"
-        (click)="active.set(chip)"
-      >
-        {{ chipLabel(chip) }}
-      </button>
-    }
-  </div>
-</nav>
-
-<section class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-4 gap-y-8 px-4 pt-2 pb-16 sm:grid-cols-2 sm:px-6 xl:grid-cols-3">
-  @for (scene of scenes(); track scene.slug) {
+<section class="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-4 gap-y-8 px-4 pt-6 pb-16 sm:grid-cols-2 sm:px-6 xl:grid-cols-3">
+  @for (scene of scenes; track scene.slug) {
     @let world = cover(scene);
     <a
       [routerLink]="['/scenes', scene.slug]"
@@ -58,7 +38,7 @@
           class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           aria-hidden="true"
         ></video>
-        @if ($first && active().kind === 'all') {
+        @if ($first && scenes.length > 1) {
           <span class="absolute top-2 left-2 rounded-md bg-[#7cf0b0] px-1.5 py-0.5 text-[11px] font-bold text-[#0f0f10]" i18n>NEW</span>
         }
         <span class="absolute right-2 bottom-2 rounded-md bg-black/75 px-2 py-0.5 text-xs font-medium" i18n>
@@ -68,7 +48,7 @@
       <div class="flex gap-3 pt-3">
         <div class="flex pt-0.5">
           @for (model of models(scene).slice(0, 4); track model.id; let i = $index) {
-            <app-model-avatar [model]="model" [size]="26" [class.-ml-2]="i > 0" />
+            <app-model-avatar [model]="model" [size]="26" [class.-ml-1]="i > 0" />
           }
         </div>
         <div class="min-w-0">
@@ -78,7 +58,5 @@
         </div>
       </div>
     </a>
-  } @empty {
-    <p class="col-span-full py-16 text-center text-neutral-500" i18n>No scenes match this filter.</p>
   }
 </section>

@@ -25,6 +25,18 @@ describe('build output', () => {
     expect(read('404.html')).toMatch(/<h1[^>]*>\s*Page not found/);
   });
 
+  it('prerenders the About page with its sections and credits', () => {
+    const html = read('about/index.html');
+    expect(html).toContain('Lab environment');
+    expect(html).toContain('1× NVIDIA DGX Spark');
+    expect(html).toContain('href="https://github.com/MiaAI-Lab"');
+    expect(html).toContain('href="https://github.com/StarKnightt/world-taste"');
+    expect(html).toContain('href="https://omp.sh"');
+    expect(html).toContain('href="https://github.com/bsantanna"');
+    expect(html).toContain('href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next"');
+    expect(html).toContain('href="https://x.com/brnsantanna"');
+  });
+
   it.each(catalog.scenes.map((s) => [s.slug, s] as const))('prerenders scene %s with og:image', (slug, scene) => {
     const html = read(`scenes/${slug}/index.html`);
     expect(html).toContain('property="og:image"');

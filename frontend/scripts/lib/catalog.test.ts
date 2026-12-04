@@ -7,8 +7,8 @@ const figures: Figures = {
 };
 const scenes: SceneInfo[] = [{ fingerprint: 'fp1', slug: 'lake', title: 'Lake', description: 'd', tags: [], cover: 's1' }];
 const models: ModelInfo[] = [
-  { id: 'm1', slug: 'm-one', name: 'M1', family: 'M', color: '#fff', logo: '/models/a.svg', maker: 'A' },
-  { id: 'm2', slug: 'm-two', name: 'M2', family: 'M', color: '#000', logo: '/models/b.svg', maker: 'B' },
+  { id: 'm1', slug: 'm-one', name: 'M1', family: 'M', color: '#fff', logo: '/models/a.svg', maker: 'A', hardware: 'h', huggingface: 'https://huggingface.co/x' },
+  { id: 'm2', slug: 'm-two', name: 'M2', family: 'M', color: '#000', logo: '/models/b.svg', maker: 'B', hardware: 'h', huggingface: 'https://huggingface.co/x' },
 ];
 const record = (sessionId: string, over: Partial<WorldRecord> = {}): WorldRecord => ({
   sessionId, fingerprint: 'fp1', skill: 'world-taste', prompt: 'WORLD: lake', dials: null, modelId: 'm1', thinking: null,

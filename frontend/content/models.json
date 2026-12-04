@@ -6,7 +6,9 @@
     "family": "DeepSeek",
     "color": "#4d8bf5",
     "logo": "/models/deepseek.svg",
-    "maker": "DeepSeek"
+    "maker": "DeepSeek",
+    "hardware": "2\u00d7 NVIDIA DGX Spark",
+    "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
   },
   {
     "id": "Inkling-2-Small-DERISKED",
@@ -15,7 +17,9 @@
     "family": "Inkling",
     "color": "#e8a33d",
     "logo": "/models/thinking-machines.svg",
-    "maker": "Thinking Machines"
+    "maker": "Thinking Machines",
+    "hardware": "2\u00d7 NVIDIA DGX Spark",
+    "huggingface": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
   },
   {
     "id": "Qwen3.8-Flash-Next",
@@ -24,7 +28,9 @@
     "family": "Qwen",
     "color": "#a678f0",
     "logo": "/models/qwen.svg",
-    "maker": "Alibaba Qwen"
+    "maker": "Alibaba Qwen",
+    "hardware": "1\u00d7 NVIDIA DGX Spark",
+    "huggingface": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
   },
   {
     "id": "GLM-5.3-Flash-EXL3",
@@ -33,6 +39,8 @@
     "family": "GLM",
     "color": "#f06a7a",
     "logo": "/models/zai.svg",
-    "maker": "Z.ai"
+    "maker": "Z.ai",
+    "hardware": "2\u00d7 NVIDIA DGX Spark",
+    "huggingface": "https://huggingface.co/zai-org/GLM-5.3-Flash"
   }
 ]

@@ -4,6 +4,7 @@ const notFoundPage = () => import('./not-found/not-found-page').then((m) => m.No
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./scenes/scenes-page').then((m) => m.ScenesPage) },
+  { path: 'about', loadComponent: () => import('./about/about-page').then((m) => m.AboutPage) },
   { path: 'scenes/:scene', loadComponent: () => import('./scene/scene-page').then((m) => m.ScenePage) },
   {
     path: 'scenes/:scene/:model',
