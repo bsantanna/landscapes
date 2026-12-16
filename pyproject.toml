@@ -10,7 +10,7 @@ readme = "README.md"
 authors = [{ name = "Bruno Sant'Anna", email = "mail@bsantanna.me" }]
 requires-python = ">=3.12"
 dependencies = [
-    "btech-agent-lab>=1.18.0,<2.0.0",
+    "btech-agent-lab>=1.18.2,<2.0.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -39,9 +39,3 @@ version_variables = [
 [tool.ruff.lint]
 select = ["E", "F", "W"]
 ignore = ["E203", "E501"]
-
-[tool.uv]
-# btech-agent-lab 1.18.0 allows fastapi-keycloak-middleware 2.0, whose get_user()
-# raises 401 when no user is authenticated; with auth disabled, agent_lab's
-# endpoints then answer 401 to every request. Lift once agent_lab supports 2.x.
-constraint-dependencies = ["fastapi-keycloak-middleware<2"]

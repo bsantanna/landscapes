@@ -96,15 +96,14 @@ def test_without_a_build_nothing_is_mounted(tmp_path):
     assert all(getattr(route, "name", None) != "site" for route in app.routes)
 
 
-def test_pages_are_public_while_the_api_still_needs_a_token(tmp_path, monkeypatch):
+def test_pages_are_public_while_the_api_still_needs_a_token(tmp_path):
     from fastapi_keycloak_middleware import (
         KeycloakConfiguration,
         setup_keycloak_middleware,
     )
-    from fastapi_keycloak_middleware.keycloak_backend import KeycloakBackend
 
-    # The real middleware, minus fetching the realm's signing key from Keycloak.
-    monkeypatch.setattr(KeycloakBackend, "_get_public_key", lambda self: None)
+    # The real middleware; it fetches the realm's keys only for requests that
+    # carry a token, so no Keycloak is needed here.
     for page in ["index.html", "guide/tutorial/index.html", "main-ABCD1234.js"]:
         (tmp_path / page).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / page).write_text("page")
