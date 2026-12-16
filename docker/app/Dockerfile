@@ -32,4 +32,4 @@ COPY config-docker.yml /app/
 COPY --from=site /frontend/dist/frontend/browser /app/site/
 ENV SITE_DIRECTORY=/app/site
 
-CMD ["/bin/bash", "-c", "/app/.venv/bin/python -m uvicorn landscapes.main:app --host ${HOST} --port ${PORT} --workers ${WORKERS}"]
+CMD ["/bin/bash", "-c", "/app/.venv/bin/python -m uvicorn landscapes.main:app --host ${HOST} --port ${PORT} --workers ${WORKERS} --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-127.0.0.1}\""]
