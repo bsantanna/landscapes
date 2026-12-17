@@ -2,6 +2,17 @@
 
 <!-- version list -->
 
+## v1.0.2 (2026-12-17)
+
+### Bug Fixes
+
+- Adjusts on page layout ([#2](https://github.com/bsantanna/landscapes/pull/2),
+  [`e4d59d9`](https://github.com/bsantanna/landscapes/commit/e4d59d9d293c9ac962c0cab1bff59a87ff50d4bf))
+
+- Dec release 10 (new scene) ([#2](https://github.com/bsantanna/landscapes/pull/2),
+  [`e4d59d9`](https://github.com/bsantanna/landscapes/commit/e4d59d9d293c9ac962c0cab1bff59a87ff50d4bf))
+
+
 ## v1.0.1 (2026-12-16)
 
 ### Bug Fixes
