@@ -25,6 +25,7 @@ The maintainer shares each finished run as a raw project directory (one with `di
    npm run content:sync -- <sessionId>
    ```
    An unknown scene fails with the prompt's first lines: add the scene to `content/scenes.json` (its `fingerprint` is in the error). An unknown model fails too: add it to `content/models.json`.
+   A session that started without a `WORLD:` block (e.g. `/skill:world-taste "<one-line brief>"`, the model declaring the block itself) fails with "no world skill prompt": give the scene `skill` and `prompt` (the declared block, which is also the prompt to hand the next models) and list the session in its `sessions`; `fingerprint` is `sceneFingerprint(skill, prompt)`.
    Read the new `content/worlds/<sessionId>.json`: `reportMarkdown` must be the model's final report.
 3. **Copy its files:**
    ```sh

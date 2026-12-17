@@ -41,6 +41,8 @@ describe('build output', () => {
     const html = read('about/index.html');
     expect(html).toContain('Lab environment');
     expect(html).toContain('Model runtime:');
+    expect(html).toMatch(/<details(?![^>]*\bopen\b)[^>]*data-testid="model-runtime"[^>]*>\s*<summary[^>]*>[\s\S]*?Model runtime:/);
+    expect(html).toContain('DeepSeek-V4.1-Flash-1017');
     expect(html).toContain('href="https://github.com/btech-software/agent-lab"');
     expect(html).toContain('Recipe');
     expect(html).toContain('href="https://github.com/ashhart/TensorFold"');

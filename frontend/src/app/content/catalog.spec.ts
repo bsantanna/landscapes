@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATALOG, neighbours, sceneBySlug, worldBySlugs } from './catalog';
+import { neighbours, sceneBySlug, worldBySlugs } from './catalog';
 import type { Catalog } from './types';
 
 const world = (slug: string) => ({ model: { slug }, sceneSlug: 's' }) as Catalog['scenes'][0]['worlds'][0];
@@ -12,7 +12,7 @@ describe('catalog', () => {
     expect(sceneBySlug('sunset-valley')?.title).toBe('Sunset valley');
     expect(worldBySlugs('sunset-valley', 'glm-5-3-flash')?.model.name).toBe('GLM-5.3-Flash');
     expect(worldBySlugs('sunset-valley', 'nope')).toBeUndefined();
-    expect(CATALOG.scenes[0].worlds.length).toBe(4);
+    expect(sceneBySlug('sunset-valley')?.worlds.length).toBe(4);
   });
 
   it('wraps neighbours around', () => {

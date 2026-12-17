@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ModelInfo, SceneInfo } from '../../src/app/content/types.ts';
 import { clean } from './clean.ts';
+import { sceneFingerprint } from './extract.ts';
 import type { ReducedSession } from './reduce.ts';
 import { resyncSession, syncSession } from './sync.ts';
 
@@ -63,6 +64,21 @@ describe('syncSession', () => {
     const error = await syncSession(IDS[0], { ...deps, clean: leaky }).catch((e: Error) => e);
     expect(String(error)).toMatch(/private data survived/);
     expect(String(error)).toContain('/Users/bob');
+  });
+
+  it("gives the extractor the scenes, so a session listed in a scene takes that scene's prompt", async () => {
+    const fixture = await load(IDS[0]);
+    const brief = { ...fixture, firstUserTexts: ['/skill:world-taste "a cozy cabin, realism 7"'] };
+    const [scene] = scenes;
+    const record = await syncSession(IDS[0], {
+      ...deps,
+      load: async () => brief,
+      scenes: [{ ...scene, skill: 'world-taste', prompt: 'WORLD: a cabin\nDIALS: REALISM 7', sessions: [IDS[0]] }].map(
+        (s) => ({ ...s, fingerprint: sceneFingerprint(s.skill, s.prompt) }),
+      ),
+    });
+    expect(record.prompt).toBe('WORLD: a cabin\nDIALS: REALISM 7');
+    expect(record.dials).toBe('REALISM 7');
   });
 });
 

@@ -34,36 +34,38 @@
 
   <section class="mt-12" aria-labelledby="lab">
     <h2 id="lab" class="text-xl font-semibold" i18n>Lab environment</h2>
-    <h3 class="mt-4 text-sm font-semibold text-neutral-200" i18n>Model runtime:</h3>
-    <div class="mt-4 overflow-x-auto rounded-2xl bg-[#181818]">
-      <table class="w-full text-left text-sm">
-        <thead class="text-xs text-neutral-400">
-          <tr class="border-b border-white/10">
-            <th scope="col" class="px-4 py-3 font-medium" i18n>Model</th>
-            <th scope="col" class="px-4 py-3 font-medium" i18n>Maker</th>
-            <th scope="col" class="px-4 py-3 font-medium" i18n>Recipe</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (model of models; track model.id) {
-            <tr class="border-b border-white/5 last:border-0">
-              <td class="px-4 py-3">
-                <span class="flex items-center gap-2.5">
-                  <app-model-avatar [model]="model" [size]="26" />
-                  <a [href]="model.huggingface" target="_blank" rel="noopener" class="whitespace-nowrap font-medium underline decoration-white/25 underline-offset-4 hover:text-brand hover:decoration-brand" [attr.title]="model.name + ' on Hugging Face'">{{ model.name }}</a>
-                </span>
-              </td>
-              <td class="whitespace-nowrap px-4 py-3 text-neutral-400">
-                <a [href]="makerHref(model)" target="_blank" rel="noopener" class="underline decoration-white/20 underline-offset-4 hover:text-brand hover:decoration-brand" [attr.title]="model.maker + ' website'">{{ model.maker }}</a>
-              </td>
-              <td class="px-4 py-3">
-                <a [href]="model.recipe" target="_blank" rel="noopener" class="font-mono text-xs text-neutral-300 underline decoration-white/20 underline-offset-4 hover:text-brand hover:decoration-brand" [attr.title]="model.name + ' recipe on GitHub'">{{ recipeName(model) }} <span aria-hidden="true">↗</span></a>
-              </td>
+    <details class="mt-4" data-testid="model-runtime">
+      <summary class="cursor-pointer text-sm font-semibold text-neutral-200"><h3 class="inline" i18n>Model runtime:</h3></summary>
+      <div class="mt-4 overflow-x-auto rounded-2xl bg-[#181818]">
+        <table class="w-full text-left text-sm">
+          <thead class="text-xs text-neutral-400">
+            <tr class="border-b border-white/10">
+              <th scope="col" class="px-4 py-3 font-medium" i18n>Model</th>
+              <th scope="col" class="px-4 py-3 font-medium" i18n>Maker</th>
+              <th scope="col" class="px-4 py-3 font-medium" i18n>Recipe</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            @for (model of models; track model.id) {
+              <tr class="border-b border-white/5 last:border-0">
+                <td class="px-4 py-3">
+                  <span class="flex items-center gap-2.5">
+                    <app-model-avatar [model]="model" [size]="26" />
+                    <a [href]="model.huggingface" target="_blank" rel="noopener" class="whitespace-nowrap font-medium underline decoration-white/25 underline-offset-4 hover:text-brand hover:decoration-brand" [attr.title]="model.name + ' on Hugging Face'">{{ model.name }}</a>
+                  </span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 text-neutral-400">
+                  <a [href]="makerHref(model)" target="_blank" rel="noopener" class="underline decoration-white/20 underline-offset-4 hover:text-brand hover:decoration-brand" [attr.title]="model.maker + ' website'">{{ model.maker }}</a>
+                </td>
+                <td class="px-4 py-3">
+                  <a [href]="model.recipe" target="_blank" rel="noopener" class="font-mono text-xs text-neutral-300 underline decoration-white/20 underline-offset-4 hover:text-brand hover:decoration-brand" [attr.title]="model.name + ' recipe on GitHub'">{{ recipeName(model) }} <span aria-hidden="true">↗</span></a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
     <h3 class="mt-8 text-sm font-semibold text-neutral-200" i18n>Self-hosted:</h3>
     <ul class="mt-3 grid gap-3 sm:grid-cols-3">
       @for (service of cloud; track service.name) {

@@ -6,5 +6,16 @@
     "description": "A small log cabin on a mirror-still lake in a pine valley, at sunset.",
     "tags": ["water", "mountains"],
     "cover": "01a23d20-0006-754d-9e83-4b5bbaaec046"
+  },
+  {
+    "fingerprint": "afd98dfeb4a4",
+    "slug": "paper-christmas-market",
+    "title": "Paper Christmas market",
+    "description": "A paper-craft Christmas market town on the morning after the first snow.",
+    "tags": ["snow", "village"],
+    "cover": "01a28130-ddad-717b-a8bf-04187225e00d",
+    "skill": "world-taste",
+    "prompt": "WORLD:      a paper-craft town square and market lane on the morning after the first snow\nTIME:       early winter morning, low sun, pale blue sky, long blue shadows, snow settled\nHERO SHOT:  ground level in the market lane, stalls and warm lanterns leading to a paper Christmas tree and clock tower\nDIRECTION:  snowy village morning (art-directions.md #11, adapted to hand-cut paper)\nCAMERA:     ground level\nDIALS:      REALISM 4 · DENSITY 7 · LIFE 6",
+    "sessions": ["01a28130-ddad-717b-a8bf-04187225e00d"]
   }
 ]
