@@ -27,6 +27,12 @@ export interface SceneInfo {
   description: string;
   tags: string[];
   cover: string /* sessionId */;
+  /** The world skill this scene's prompt is given to, e.g. "world-taste". Set together with `prompt`. */
+  skill?: string;
+  /** The scene's WORLD block, as given to every model; its fingerprint is `fingerprint`. */
+  prompt?: string;
+  /** Sessions whose start has no WORLD block (e.g. a one-line brief): their prompt is taken from this scene. */
+  sessions?: string[];
 }
 
 export interface Figures {

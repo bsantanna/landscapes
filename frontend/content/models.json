@@ -2,7 +2,20 @@
   {
     "id": "DeepSeek-V4.1-Flash-1017",
     "slug": "deepseek-v4-1-flash",
-    "name": "DeepSeek-V4.1-Flash",
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "family": "DeepSeek",
+    "color": "#4d8bf5",
+    "logo": "/models/deepseek.svg",
+    "maker": "DeepSeek",
+    "hardware": "2\u00d7 NVIDIA DGX Spark",
+    "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "makerUrl": "https://www.deepseek.com/",
+    "recipe": "https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks"
+  },
+  {
+    "id": "DeepSeek-V4.1-Flash-1214-DERISKED",
+    "slug": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek-V4.1-Flash-1214",
     "family": "DeepSeek",
     "color": "#4d8bf5",
     "logo": "/models/deepseek.svg",

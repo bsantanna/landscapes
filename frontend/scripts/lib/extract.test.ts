@@ -13,6 +13,7 @@ import {
   parseSkillPrompt,
   sceneFingerprint,
 } from './extract.ts';
+import type { SceneInfo } from '../../src/app/content/types.ts';
 import type { ReducedGeneration, ReducedSession } from './reduce.ts';
 
 const header = '[IMPORTANT: User invoked the "world-taste" skill; follow its instructions. Full skill below.]';
@@ -129,7 +130,14 @@ describe('humanText', () => {
 });
 
 describe('isSideCall', () => {
-  it.each(['<title-request>\nName this session\n</title-request>', '  <composer-prediction>\nPredict\n</composer-prediction>'])(
+  it.each([
+    '<title-request>\nName this session\n</title-request>',
+    '  <composer-prediction>\nPredict\n</composer-prediction>',
+    '<recap>\nUser stepped away; returning.\n</recap>',
+    '<critical>\nWrite a handoff document for another instance of yourself.\n</critical>',
+    '<conversation>\nthe transcript so far\n</conversation>',
+    '<\u200b｜begin▁of▁sentence｜><\u200b｜User｜>the transcript so far',
+  ])(
     'is true when a new user message starts with %j',
     (text) => expect(isSideCall(gen({ newUser: [REMINDER, text] }))).toBe(true),
   );
@@ -137,6 +145,7 @@ describe('isSideCall', () => {
   it('is false otherwise', () => {
     expect(isSideCall(gen({ newUser: [REMINDER, 'see <title-request>'] }))).toBe(false);
     expect(isSideCall(gen({ newUser: [] }))).toBe(false);
+    expect(isSideCall(gen({ newUser: ['<critical>\nDo not delete files\n</critical>'] }))).toBe(false);
   });
 });
 
@@ -256,13 +265,13 @@ describe('extractWorld', () => {
       gen({ newUser: ['fix the seam', REMINDER] }), // 3: arrival, a reminder appended after the human text
       gen({ newUser: [] }),
       gen({ newUser: [REMINDER], output: { text: `## Seam\n\nRoot cause`, tools: [] } }),
-      gen({ newUser: ['<recap>\nback\n</recap>'], output: { text: 'short', tools: [] } }),
+      gen({ newUser: ['<recap>\nback\n</recap>'], output: { text: 'short', tools: [] } }), // 6: side call, dropped
       gen({ newUser: [`${debugHeader}\n\nUser: now the hills`, 'and the sky'] }), // 7: arrival, two human texts
       gen({ newUser: ['Attached image(s) from tool result:'] }),
     ];
     const world = extractWorld(session(gens));
     expect(world.adjustments).toEqual([
-      { at: gens[3].startTime, message: 'fix the seam', reportMarkdown: '## Seam\n\nRoot cause', figures: figuresFor(gens.slice(3, 7)) },
+      { at: gens[3].startTime, message: 'fix the seam', reportMarkdown: '## Seam\n\nRoot cause', figures: figuresFor(gens.slice(3, 6)) },
       { at: gens[7].startTime, message: 'now the hills\n\nand the sky', reportMarkdown: '', figures: figuresFor(gens.slice(7)) },
     ]);
   });
@@ -290,6 +299,61 @@ describe('extractWorld', () => {
       gen({ newUser: ['again'] }),
     ];
     expect(extractWorld(session(gens)).adjustments.map((a) => a.message)).toEqual(['again', 'again']);
+  });
+
+  it('takes the first model Langfuse recorded when earlier calls were logged without one', () => {
+    const gens = [gen({ model: '' }), gen({ model: 'DeepSeek-V4.1-Flash-1214-DERISKED', output: { text: REPORT, tools: [] } })];
+    expect(extractWorld(session(gens)).modelId).toBe('DeepSeek-V4.1-Flash-1214-DERISKED');
+  });
+
+  it('takes the model from a side call when only side calls recorded it (they run on the same model)', () => {
+    const gens = [
+      gen({ model: '', output: { text: REPORT, tools: [] } }),
+      gen({ model: 'DeepSeek-V4.1-Flash-1214-DERISKED', newUser: ['<recap>\nback\n</recap>'] }),
+    ];
+    expect(extractWorld(session(gens)).modelId).toBe('DeepSeek-V4.1-Flash-1214-DERISKED');
+  });
+
+  it('drops failed calls (no input, no output): not turns, arrivals or adjustments', () => {
+    const failed = { usage: { input: 0, output: 0, cached: 0, reasoning: 0 }, output: { text: '', tools: [] } };
+    const gens = [
+      gen({ output: { text: REPORT, tools: [] } }),
+      gen({ ...failed, newUser: ['fix the stars'] }),
+      gen({ ...failed, newUser: ['fix the stars'] }),
+      gen({ newUser: ['fix the stars, golden'] }),
+    ];
+    const world = extractWorld(session(gens));
+    expect(world.figures.turns).toBe(1);
+    expect(world.adjustments.map((a) => a.message)).toEqual(['fix the stars, golden']);
+    expect(world.timeline.length).toBe(2);
+  });
+
+  it("takes a listed session's prompt from its scene when its start has no WORLD block (a one-line brief)", () => {
+    const brief: ReducedSession = {
+      sessionId: 's1',
+      firstUserTexts: [`${header}\n\nUser: a cozy cabin by a lake, realism 7`],
+      generations: [gen({ output: { text: REPORT, tools: [] } })],
+    };
+    const scene: SceneInfo = {
+      fingerprint: sceneFingerprint('world-taste', block),
+      slug: 'lake',
+      title: 'Lake',
+      description: 'd',
+      tags: [],
+      cover: 's1',
+      skill: 'world-taste',
+      prompt: block,
+      sessions: ['s1'],
+    };
+    expect(() => extractWorld(brief)).toThrow('no world skill prompt');
+    expect(() => extractWorld(brief, [{ ...scene, sessions: ['other'] }])).toThrow('no world skill prompt');
+    expect(extractWorld(brief, [scene])).toMatchObject({
+      fingerprint: scene.fingerprint,
+      skill: 'world-taste',
+      prompt: block,
+      dials: 'REALISM 7 · DENSITY 7 · LIFE 6',
+      reportMarkdown: REPORT,
+    });
   });
 });
 

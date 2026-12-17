@@ -25,7 +25,7 @@ export class ScenesPage {
 
   constructor() {
     const first = CATALOG.scenes[0];
-    const text = homeText(CATALOG.scenes);
+    const text = homeText();
     inject(Seo).setPageMeta({
       ...text,
       image: first ? coverWorld(first).media.poster : '/favicon.ico',

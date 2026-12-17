@@ -25,6 +25,7 @@ The maintainer shares each finished run as a raw project directory (one with `di
    npm run content:sync -- <sessionId>
    ```
    An unknown scene fails with the prompt's first lines: add the scene to `content/scenes.json` (its `fingerprint` is in the error). An unknown model fails too: add it to `content/models.json`.
+   A session that started without a `WORLD:` block (e.g. `/skill:world-taste "<one-line brief>"`, the model declaring the block itself) fails with "no world skill prompt": give the scene `skill` and `prompt` (the declared block, which is also the prompt to hand the next models) and list the session in its `sessions`; `fingerprint` is `sceneFingerprint(skill, prompt)`.
    Read the new `content/worlds/<sessionId>.json`: `reportMarkdown` must be the model's final report.
 3. **Copy its files:**
    ```sh
@@ -35,7 +36,7 @@ The maintainer shares each finished run as a raw project directory (one with `di
 4. **Build and check:** `npm run build:site && npm run test:scripts && npm test -- --watch=false`, then look at the pages (`uv run uvicorn landscapes.main:app` from the repo root, with `SITE_DIRECTORY=frontend/dist/frontend/browser DEVELOPING=1`).
 5. **Review and commit** `content/` and `public/worlds/<sessionId>/` (agents do not commit).
 
-Search pages need no extra step: the leaderboard (`/models/`), each model's page, every page's title, description and
+Search pages need no extra step: every page's title, description and
 structured data (`src/app/seo/seo-text.ts`, `src/app/seo/structured-data.ts`), and `sitemap.xml` / `robots.txt`
-(`scripts/postbuild.ts`) all follow from the catalog. To change the wording for every scene and model at once, edit
+(`scripts/postbuild.ts`) all follow from the catalog. To change the wording for every scene and world at once, edit
 `seo-text.ts`.

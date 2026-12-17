@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CATALOG, modelSummaries } from '../content/catalog';
-import { homeText, modelsText, modelText, sceneText, worldText } from './seo-text';
+import { CATALOG } from '../content/catalog';
+import { homeText, sceneText, worldText } from './seo-text';
 import { breadcrumbs, serialize, video } from './structured-data';
 
 const scene = CATALOG.scenes[0];
@@ -8,7 +8,7 @@ const world = scene.worlds[0];
 
 describe('seo text', () => {
   it('leads every page with what people comparing local LLMs search for', () => {
-    const pages = [homeText(CATALOG.scenes), sceneText(scene), worldText(world, scene), modelsText(modelSummaries()), modelText(modelSummaries()[0])];
+    const pages = [homeText(), sceneText(scene), worldText(world, scene)];
     for (const page of pages) {
       expect(page.title).toMatch(/three\.js/);
       expect(page.title + page.description).toMatch(/local LLM/);
@@ -16,13 +16,13 @@ describe('seo text', () => {
     }
   });
 
-  it('names the models, so model-name searches match', () => {
-    for (const w of scene.worlds) expect(homeText(CATALOG.scenes).description).toContain(w.model.name);
-    for (const w of scene.worlds) expect(sceneText(scene).description).toContain(w.model.name);
+  it('names the model on its world page only, never listing or counting models elsewhere', () => {
     expect(worldText(world, scene).title).toContain(world.model.name);
     expect(worldText(world, scene).title).toContain(scene.title);
-    const summary = modelSummaries()[0];
-    expect(modelText(summary).title).toContain(summary.model.name);
+    for (const page of [homeText(), sceneText(scene)]) {
+      for (const w of scene.worlds) expect(page.title + page.description).not.toContain(w.model.name);
+      expect(page.title + page.description).not.toMatch(/\d+ local LLMs?/);
+    }
   });
 
   it('counts human fixes in the singular and plural', () => {

@@ -1,7 +1,7 @@
 // Extraction rules: turn a reduced Langfuse session into the WorldRecord the pages show.
 // Texts come out uncleaned; content:sync cleans them before writing.
 import { createHash } from 'node:crypto';
-import type { Figures, TimelineCall, WorldRecord } from '../../src/app/content/types.ts';
+import type { Figures, SceneInfo, TimelineCall, WorldRecord } from '../../src/app/content/types.ts';
 import type { ReducedGeneration, ReducedSession } from './reduce.ts';
 
 /** A `WORLD:` line through the next line-leading `DIALS:` line. */
@@ -12,8 +12,18 @@ export const isTemplate = (block: string) => /^WORLD:\s*</.test(block);
 const SKILL_INVOCATION = /User invoked the "([^"]+)" skill/;
 /** An XML-like block `<tag …>…</tag>` with a lowercase tag name: agent-injected text. */
 const TAG_BLOCK = /<([a-z][a-z0-9_-]*)\b[^>]*>[\s\S]*?<\/\1>/g;
-/** Side requests from the harness UI: their generations are not part of the run. */
-const SIDE_CALL_TAGS = ['<title-request>', '<composer-prediction>'];
+/**
+ * Side requests from the harness: UI requests, the handoff writer, and transcript summaries (the
+ * transcript arrives raw, chat-template tokens included). Their generations are not part of the run.
+ */
+const SIDE_CALL_TAGS = [
+  '<title-request>',
+  '<composer-prediction>',
+  '<recap>',
+  '<critical>\nWrite a handoff document',
+  '<conversation>',
+  '<\u200b｜begin▁of▁sentence｜>',
+];
 
 /**
  * Untagged lines the harness writes into user messages; humanText drops each matching line.
@@ -42,11 +52,12 @@ export function parseSkillPrompt(firstUserTexts: string[]): { skill: string; pro
       afterLastUser(text) ??
       [...text.matchAll(PROMPT_BLOCK)].map(([block]) => block).filter((block) => !isTemplate(block)).at(-1);
     if (!prompt || !/^WORLD:/m.test(prompt)) break;
-    const dials = /^DIALS:(.*)$/m.exec(prompt)?.[1].trim() ?? null;
-    return { skill, prompt, dials };
+    return { skill, prompt, dials: dialsOf(prompt) };
   }
   throw new Error('no world skill prompt (a skill invocation with a WORLD: block) in the first user messages');
 }
+
+const dialsOf = (prompt: string): string | null => /^DIALS:(.*)$/m.exec(prompt)?.[1].trim() ?? null;
 
 export function sceneFingerprint(skill: string, prompt: string): string {
   const normalised = prompt.replace(/\s+/g, ' ').trim();
@@ -78,6 +89,10 @@ export const isInjected = (text: string): boolean => humanText(text) === null;
 /** A harness side request (session title, next-message prediction), not a turn of the run. */
 export const isSideCall = (gen: ReducedGeneration): boolean =>
   gen.newUser.some((text) => SIDE_CALL_TAGS.some((tag) => text.trimStart().startsWith(tag)));
+
+/** A request that never reached the model: no input read, nothing written. Not a turn of the run. */
+export const isFailedCall = (gen: ReducedGeneration): boolean =>
+  gen.usage.input === 0 && gen.output.text === '' && gen.output.tools.length === 0;
 
 /** 400 or more characters, or a Markdown heading, list or table. */
 export function isSubstantial(text: string): boolean {
@@ -149,10 +164,15 @@ export function timelineFor(gens: ReducedGeneration[], arrivals: number[]): Time
   });
 }
 
-export function extractWorld(session: ReducedSession): WorldRecord {
+/** A session listed in a scene (its start has no WORLD block) takes the scene's prompt; any other is parsed. */
+export function extractWorld(session: ReducedSession, scenes: SceneInfo[] = []): WorldRecord {
   const { sessionId } = session;
-  const gens = session.generations.filter((gen) => !isSideCall(gen));
-  const { skill, prompt, dials } = parseSkillPrompt(session.firstUserTexts);
+  const gens = session.generations.filter((gen) => !isSideCall(gen) && !isFailedCall(gen));
+  const listed = scenes.find((scene) => scene.sessions?.includes(sessionId));
+  const { skill, prompt, dials } =
+    listed?.skill && listed.prompt
+      ? { skill: listed.skill, prompt: listed.prompt, dials: dialsOf(listed.prompt) }
+      : parseSkillPrompt(session.firstUserTexts);
   const arrivals = humanArrivals(gens);
   const summaryIndex = lastReportIndex(gens, 0, arrivals[0] ?? gens.length);
   if (summaryIndex === -1) throw new Error(`${sessionId}: no final report before the first human message`);
@@ -175,7 +195,7 @@ export function extractWorld(session: ReducedSession): WorldRecord {
     skill,
     prompt,
     dials,
-    modelId: gens[0].model,
+    modelId: session.generations.find((gen) => gen.model)?.model ?? '',
     thinking: gens[0].reasoningEffort,
     startedAt: gens[0].startTime,
     summaryAt: summary.endTime,

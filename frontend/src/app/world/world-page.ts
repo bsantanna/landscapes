@@ -1,6 +1,6 @@
 import { Component, computed, effect, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { modelLink, neighbours, sceneBySlug, worldBySlugs, worldLink } from '../content/catalog';
+import { neighbours, sceneBySlug, worldBySlugs, worldLink } from '../content/catalog';
 import type { CatalogWorld, Figures } from '../content/types';
 import { cachedShare, formatDate, formatDuration, formatTokens, totalTokens } from '../shared/format';
 import { ModelAvatar } from '../shared/model-avatar';
@@ -36,7 +36,6 @@ export class WorldPage {
   protected readonly tab = signal('video');
   protected readonly webgpu = signal(inject(WEBGPU_CHECK)());
   protected readonly link = worldLink;
-  protected readonly modelLink = modelLink;
   protected readonly harness = HARNESS;
   protected readonly f = {
     duration: formatDuration,

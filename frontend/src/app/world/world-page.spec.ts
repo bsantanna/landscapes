@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CATALOG, neighbours } from '../content/catalog';
+import { neighbours, sceneBySlug } from '../content/catalog';
 import { WorldPage } from './world-page';
 
 import { WEBGPU_CHECK } from './webgpu';
 
 let gpu = true;
 
-const scene = CATALOG.scenes[0];
+const scene = sceneBySlug('sunset-valley')!;
 const plain = scene.worlds.find((w) => w.adjustments.length === 0)!;
 const adjusted = scene.worlds.find((w) => w.adjustments.length > 0)!;
 
@@ -35,6 +35,13 @@ describe('WorldPage', () => {
     const el: HTMLElement = (await render(plain.model.slug)).nativeElement;
     expect(el.querySelector('[data-testid="adjustments"]')).toBeNull();
     expect(el.querySelector('article')!.textContent).not.toContain('✎');
+  });
+
+  it('starts with the final report collapsed, its content still in the page', async () => {
+    const el: HTMLElement = (await render(plain.model.slug)).nativeElement;
+    const details = el.querySelector('[data-testid="report"]')!.closest('details')!;
+    expect(details.open).toBe(false);
+    expect(details.querySelector('[data-testid="report"]')!.textContent!.length).toBeGreaterThan(0);
   });
 
   it('shows each adjustment message and report', async () => {

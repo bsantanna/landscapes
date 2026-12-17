@@ -41,6 +41,8 @@ describe('build output', () => {
     const html = read('about/index.html');
     expect(html).toContain('Lab environment');
     expect(html).toContain('Model runtime:');
+    expect(html).toMatch(/<details(?![^>]*\bopen\b)[^>]*data-testid="model-runtime"[^>]*>\s*<summary[^>]*>[\s\S]*?Model runtime:/);
+    expect(html).toContain('DeepSeek-V4.1-Flash-1017');
     expect(html).toContain('href="https://github.com/btech-software/agent-lab"');
     expect(html).toContain('Recipe');
     expect(html).toContain('href="https://github.com/ashhart/TensorFold"');
@@ -102,12 +104,9 @@ describe('build output', () => {
     expect(new Set(calls.map((c) => c.phase)).size).toBe(world.adjustments.length + 1);
   });
 
-  const models = [...new Map(catalog.scenes.flatMap((s) => s.worlds.map((w) => [w.model.slug, w.model] as const))).values()];
   const pages = [
     'index.html',
     'about/index.html',
-    'models/index.html',
-    ...models.map((m) => `models/${m.slug}/index.html`),
     ...catalog.scenes.map((s) => `scenes/${s.slug}/index.html`),
     ...worlds.map(([path]) => `scenes/${path}/index.html`),
   ];
@@ -123,15 +122,6 @@ describe('build output', () => {
 
   it('marks every world page as a video for search engines', () => {
     for (const [path] of worlds) expect(read(`scenes/${path}/index.html`)).toContain('"@type":"VideoObject"');
-  });
-
-  it('prerenders the leaderboard and a page per model, linked from the header', () => {
-    const board = textOf(read('models/index.html'));
-    for (const m of models) {
-      expect(board).toContain(m.name);
-      expect(textOf(read(`models/${m.slug}/index.html`))).toContain(`${m.name} for 3D coding`);
-    }
-    expect(read('index.html')).toContain('href="/models/"');
   });
 
   it('keeps the not-found page out of search results', () => {
