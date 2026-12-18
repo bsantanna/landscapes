@@ -39,6 +39,20 @@
     "recipe": "https://github.com/MiaAI-Lab/Inkling-2-Small-DGX-Sparks"
   },
   {
+    "id": "Inkling-2-Mini",
+    "slug": "inkling-2-mini",
+    "name": "Inkling-2-Mini",
+    "family": "Inkling",
+    "color": "#e8a33d",
+    "logo": "/models/thinking-machines.svg",
+    "maker": "Thinking Machines",
+    "hardware": "1\u00d7 NVIDIA DGX Spark",
+    "huggingface": "https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked",
+    "makerUrl": "https://thinkingmachines.ai/",
+    "recipe": "https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
+    "sessions": ["01a2899f-8692-70d9-ba8e-6153f2b3d439"]
+  },
+  {
     "id": "Qwen3.8-Flash-Next",
     "slug": "qwen3-8-flash-next",
     "name": "Qwen3.8-Flash-Next",
