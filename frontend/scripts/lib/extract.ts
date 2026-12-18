@@ -12,6 +12,8 @@ export const isTemplate = (block: string) => /^WORLD:\s*</.test(block);
 const SKILL_INVOCATION = /User invoked the "([^"]+)" skill/;
 /** An XML-like block `<tag …>…</tag>` with a lowercase tag name: agent-injected text. */
 const TAG_BLOCK = /<([a-z][a-z0-9_-]*)\b[^>]*>[\s\S]*?<\/\1>/g;
+/** A line-leading tag block that never closes: the reducer cut its end off (NEW_USER_MAX). Runs to the end. */
+const CUT_TAG_BLOCK = /(?:^|\n)[ \t]*<([a-z][a-z0-9_-]*)\b[^>]*>(?![\s\S]*<\/\1>)[\s\S]*$/;
 /**
  * Side requests from the harness: UI requests, the handoff writer, and transcript summaries (the
  * transcript arrives raw, chat-template tokens included). Their generations are not part of the run.
@@ -66,8 +68,8 @@ export function sceneFingerprint(skill: string, prompt: string): string {
 
 /**
  * What the human typed in a user message, or null when it is wholly injected. A skill invocation
- * counts only for the text after its last `User:`. Otherwise every tag block and harness notice
- * line is removed and the trimmed rest is the human's text.
+ * counts only for the text after its last `User:`. Otherwise every tag block (a cut-off one too) and
+ * harness notice line is removed and the trimmed rest is the human's text.
  */
 export function humanText(text: string): string | null {
   if (SKILL_INVOCATION.test(text)) return afterLastUser(text) || null;
@@ -78,6 +80,7 @@ export function humanText(text: string): string | null {
     rest = rest.replace(TAG_BLOCK, '');
   } while (rest !== previous);
   rest = rest
+    .replace(CUT_TAG_BLOCK, '')
     .split('\n')
     .filter((line) => !HARNESS_NOTICES.some((notice) => notice.test(line.trim())))
     .join('\n');
@@ -173,9 +176,11 @@ export function extractWorld(session: ReducedSession, scenes: SceneInfo[] = []):
     listed?.skill && listed.prompt
       ? { skill: listed.skill, prompt: listed.prompt, dials: dialsOf(listed.prompt) }
       : parseSkillPrompt(session.firstUserTexts);
-  const arrivals = humanArrivals(gens);
+  // A human message before the first report (e.g. a start-up note) is part of the initial run, not an adjustment.
+  const firstReport = gens.findIndex(isReport);
+  if (firstReport === -1) throw new Error(`${sessionId}: no final report`);
+  const arrivals = humanArrivals(gens).filter((i) => i > firstReport);
   const summaryIndex = lastReportIndex(gens, 0, arrivals[0] ?? gens.length);
-  if (summaryIndex === -1) throw new Error(`${sessionId}: no final report before the first human message`);
   const summary = gens[summaryIndex];
 
   const adjustments = arrivals.map((start, k) => {

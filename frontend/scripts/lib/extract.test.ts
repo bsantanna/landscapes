@@ -113,6 +113,12 @@ describe('humanText', () => {
     expect(humanText(`${debugHeader}\n\nUser: fix the sky seam <b>now</b>`)).toBe('fix the sky seam <b>now</b>');
   });
 
+  it('drops a tag block whose closing tag the reducer cut off (01a285e1@92: a reviewer notice over 4000 chars)', () => {
+    const cut = '<system-notice>\nBackground job PlainEgret has completed.\n<task-result id="PlainEgret">\n<output>\n## Visual QA';
+    expect(humanText(cut)).toBeNull();
+    expect(humanText(`fix the sky\n${cut}`)).toBe('fix the sky');
+  });
+
   it('is null for a skill invocation with no "User:" text', () => {
     expect(humanText(debugHeader)).toBeNull();
     expect(humanText(`${debugHeader}\n\nUser:  `)).toBeNull();
@@ -230,18 +236,23 @@ describe('extractWorld', () => {
     expect(extractWorld(session(gens)).reportMarkdown).toBe(REPORT);
   });
 
-  it('throws, naming the session, when a human arrives before any substantial text (Review Focus #1)', () => {
+  it('folds a human message that arrives before the first report into the initial run (01a285e1@1: a start-up note)', () => {
     const gens = [
       gen(),
+      gen({ newUser: ['use another vite port'] }), // 1: before any report: part of the initial run
       gen({ output: { text: 'short note', tools: [] } }),
-      gen({ newUser: ['why is the sky black?'] }),
       gen({ newUser: [], output: { text: REPORT, tools: [] } }),
+      gen({ newUser: ['fix the seam'] }), // 4: the first adjustment
     ];
-    expect(() => extractWorld(session(gens))).toThrow('s1: no final report before the first human message');
+    const world = extractWorld(session(gens));
+    expect(world.reportMarkdown).toBe(REPORT);
+    expect(world.figures).toEqual(figuresFor(gens.slice(0, 4)));
+    expect(world.adjustments.map((a) => a.message)).toEqual(['fix the seam']);
+    expect(world.timeline.map((c) => c.phase)).toEqual([0, 0, 0, 0, 1]);
   });
 
-  it('throws when the session has no substantial text at all', () => {
-    expect(() => extractWorld(session([gen(), gen()]))).toThrow('s1: no final report before the first human message');
+  it('throws, naming the session, when the session has no substantial text at all', () => {
+    expect(() => extractWorld(session([gen(), gen({ newUser: ['hello?'] })]))).toThrow('s1: no final report');
   });
 
   it('drops side calls before any rule: not turns, tokens, arrivals or summaries', () => {

@@ -52,6 +52,20 @@
     "recipe": "https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold"
   },
   {
+    "id": "Qwen4-35B-FP8",
+    "slug": "qwen4-35b",
+    "name": "Qwen4-35B",
+    "family": "Qwen",
+    "color": "#a678f0",
+    "logo": "/models/qwen.svg",
+    "maker": "Alibaba Qwen",
+    "hardware": "1\u00d7 NVIDIA DGX Spark",
+    "huggingface": "TODO",
+    "makerUrl": "https://qwen.ai/",
+    "recipe": "TODO",
+    "sessions": ["01a285e1-d7bd-7714-9d7a-d05c22473c0e"]
+  },
+  {
     "id": "GLM-5.3-Flash-EXL3",
     "slug": "glm-5-3-flash",
     "name": "GLM-5.3-Flash",

@@ -53,6 +53,19 @@ describe('syncSession', () => {
     expect(String(error)).toContain('WORLD:');
   });
 
+  it('takes the model that lists the session when Langfuse recorded no model name (01a285e1)', async () => {
+    const unnamed = async (id: string) => {
+      const s = await load(id);
+      return { ...s, generations: s.generations.map((g) => ({ ...g, model: '' })) };
+    };
+    const listing = models.map((m) => (m.id === 'GLM-5.3-Flash-EXL3' ? { ...m, sessions: [IDS[0]] } : m));
+    expect((await syncSession(IDS[0], { ...deps, load: unnamed, models: listing })).modelId).toBe('GLM-5.3-Flash-EXL3');
+    // A recorded model name always wins over a listing.
+    expect((await syncSession(IDS[0], { ...deps, models: listing })).modelId).toBe('Inkling-2-Small-DERISKED');
+    const error = await syncSession(IDS[0], { ...deps, load: unnamed }).catch((e: Error) => e);
+    expect(String(error)).toContain('content/models.json');
+  });
+
   it('fails on an unknown model, naming it and models.json', async () => {
     const error = await syncSession(IDS[0], { ...deps, models: [] }).catch((e: Error) => e);
     expect(String(error)).toContain('Inkling-2-Small-DERISKED');

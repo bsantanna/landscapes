@@ -1,0 +1,10 @@
+{
+  "title": "The Paper Market",
+  "cameras": [
+    "hero",
+    "wide",
+    "close",
+    "away",
+    "motion"
+  ]
+}

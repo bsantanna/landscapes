@@ -18,6 +18,8 @@ export interface ModelInfo {
   recipe: string;
   /** The maker's model card on Hugging Face. */
   huggingface: string;
+  /** Sessions whose calls Langfuse recorded without a model name: they ran on this model. */
+  sessions?: string[];
 }
 
 export interface SceneInfo {
