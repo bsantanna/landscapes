@@ -1,0 +1,10 @@
+{
+  "title": "Paper Christmas Market",
+  "cameras": [
+    "hero",
+    "wide",
+    "ground",
+    "away",
+    "motion"
+  ]
+}

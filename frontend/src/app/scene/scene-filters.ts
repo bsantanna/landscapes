@@ -1,17 +1,24 @@
 import type { CatalogWorld } from '../content/types';
 import { totalTokens } from '../shared/format';
 
-export type WorldSort = 'newest' | 'fastest' | 'fewest-tokens';
+export type WorldSort = 'featured' | 'newest' | 'fastest' | 'fewest-tokens';
 
 export function filterWorlds(
   worlds: CatalogWorld[],
-  opts: { sort: WorldSort; noAdjustments: boolean; family: string | null },
+  opts: { sort: WorldSort; noAdjustments: boolean; family: string | null; order?: string[] },
 ): CatalogWorld[] {
   const kept = worlds.filter(
     (w) => (!opts.noAdjustments || w.adjustments.length === 0) && (opts.family === null || w.model.family === opts.family),
   );
+  const newest = (a: CatalogWorld, b: CatalogWorld) => b.startedAt.localeCompare(a.startedAt);
+  // A slug's place in the curated order; unlisted worlds go after the listed ones.
+  const rank = (w: CatalogWorld) => {
+    const i = opts.order?.indexOf(w.model.slug) ?? -1;
+    return i === -1 ? Infinity : i;
+  };
   const by: Record<WorldSort, (a: CatalogWorld, b: CatalogWorld) => number> = {
-    newest: (a, b) => b.startedAt.localeCompare(a.startedAt),
+    featured: (a, b) => rank(a) - rank(b) || newest(a, b),
+    newest,
     fastest: (a, b) => a.figures.wallMs - b.figures.wallMs,
     'fewest-tokens': (a, b) => totalTokens(a.figures) - totalTokens(b.figures),
   };

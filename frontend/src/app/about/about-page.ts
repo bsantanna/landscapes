@@ -4,7 +4,7 @@ import type { ModelInfo } from '../content/types';
 import { ModelAvatar } from '../shared/model-avatar';
 import { Seo } from '../seo/seo';
 import { profilePage } from '../seo/structured-data';
-import { AGENT_LAB_URL, AUTHOR, HARNESS, HARNESS_URL, RECIPES_URL, SITE_ORIGIN, TENSORFOLD_URL, WORLD_TASTE_URL } from '../site-config';
+import { AGENT_LAB_URL, AUTHOR, HARNESS, HARNESS_URL, SITE_ORIGIN, WORLD_TASTE_URL } from '../site-config';
 
 @Component({
   selector: 'app-about-page',
@@ -15,8 +15,6 @@ export class AboutPage {
   protected readonly harness = HARNESS;
   protected readonly author = AUTHOR;
   protected readonly harnessUrl = HARNESS_URL;
-  protected readonly recipesUrl = RECIPES_URL;
-  protected readonly tensorfoldUrl = TENSORFOLD_URL;
   protected readonly agentLabUrl = AGENT_LAB_URL;
   /** The self-hosted cloud services around the local models. */
   protected readonly cloud = [

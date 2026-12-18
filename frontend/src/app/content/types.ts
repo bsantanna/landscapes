@@ -18,6 +18,8 @@ export interface ModelInfo {
   recipe: string;
   /** The maker's model card on Hugging Face. */
   huggingface: string;
+  /** Sessions whose calls Langfuse recorded without a model name: they ran on this model. */
+  sessions?: string[];
 }
 
 export interface SceneInfo {
@@ -33,6 +35,8 @@ export interface SceneInfo {
   prompt?: string;
   /** Sessions whose start has no WORLD block (e.g. a one-line brief): their prompt is taken from this scene. */
   sessions?: string[];
+  /** Curated card order, as model slugs: the scene page's default "Featured" sort. */
+  order?: string[];
 }
 
 export interface Figures {

@@ -25,7 +25,9 @@ export class ScenePage {
     const scene = this.data();
     return scene ? coverWorld(scene) : null;
   });
-  protected readonly sort = signal<WorldSort>('newest');
+  /** The sort the visitor picked; until then, Featured on a scene with a curated order, else Newest. */
+  protected readonly picked = signal<WorldSort | null>(null);
+  protected readonly sort = computed<WorldSort>(() => this.picked() ?? (this.data()?.order ? 'featured' : 'newest'));
   protected readonly noAdjustments = signal(false);
   protected readonly family = signal<string | null>(null);
   protected readonly camera = signal('hero');
@@ -33,15 +35,21 @@ export class ScenePage {
   protected readonly autoplay = typeof window !== 'undefined' && !prefersReducedMotion();
 
   protected readonly worlds = computed(() =>
-    filterWorlds(this.data()?.worlds ?? [], { sort: this.sort(), noAdjustments: this.noAdjustments(), family: this.family() }),
+    filterWorlds(this.data()?.worlds ?? [], {
+      sort: this.sort(),
+      noAdjustments: this.noAdjustments(),
+      family: this.family(),
+      order: this.data()?.order,
+    }),
   );
   protected readonly families = computed(() => [...new Set((this.data()?.worlds ?? []).map((w) => w.model.family))].sort());
   protected readonly cameras = computed(() => camerasOf(this.data()?.worlds ?? []));
-  protected readonly sorts: { id: WorldSort; label: string }[] = [
-    { id: 'newest', label: $localize`Newest` },
-    { id: 'fastest', label: $localize`Fastest` },
-    { id: 'fewest-tokens', label: $localize`Fewest tokens` },
-  ];
+  protected readonly sorts = computed(() => [
+    ...(this.data()?.order ? [{ id: 'featured' as const, label: $localize`Featured` }] : []),
+    { id: 'newest' as const, label: $localize`Newest` },
+    { id: 'fastest' as const, label: $localize`Fastest` },
+    { id: 'fewest-tokens' as const, label: $localize`Fewest tokens` },
+  ]);
 
   constructor() {
     effect(() => {

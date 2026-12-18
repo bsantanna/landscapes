@@ -57,6 +57,17 @@ describe('buildCatalog', () => {
     expect(warnings.join()).toContain('old');
   });
 
+  it("fails on a scene order entry that names no world of the scene, naming it and scenes.json", () => {
+    const build = (order: string[]) =>
+      buildCatalog({
+        scenes: [{ ...scenes[0], order }], models,
+        records: [record('s1'), record('s2', { modelId: 'm2' })],
+        media: new Map([['s1', okMedia()], ['s2', okMedia()]]),
+      });
+    expect(build(['m-two', 'm-one']).catalog.scenes[0].order).toEqual(['m-two', 'm-one']);
+    expect(() => build(['m-two', 'm-tree'])).toThrow(/lake.*m-tree.*content\/scenes\.json/);
+  });
+
   it('fails on an unknown model or scene', () => {
     const media = new Map([['s1', okMedia()]]);
     expect(() => buildCatalog({ scenes, models, records: [record('s1', { modelId: 'x' })], media })).toThrow(/models\.json/);

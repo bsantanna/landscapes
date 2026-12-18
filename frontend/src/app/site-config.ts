@@ -6,9 +6,6 @@ export const SITE_ORIGIN = 'https://landscapes.btech.software';
 /** The agent harness every run uses. */
 export const HARNESS = 'omp';
 
-/** Acknowledgements on the About page. */
-export const RECIPES_URL = 'https://github.com/MiaAI-Lab';
-export const TENSORFOLD_URL = 'https://github.com/ashhart/TensorFold';
 export const AGENT_LAB_URL = 'https://github.com/btech-software/agent-lab';
 export const HARNESS_URL = 'https://omp.sh';
 export const WORLD_TASTE_URL = 'https://github.com/StarKnightt/world-taste';

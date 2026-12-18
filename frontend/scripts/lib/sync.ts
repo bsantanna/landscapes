@@ -14,7 +14,9 @@ export interface SyncDeps {
 
 export async function syncSession(sessionId: string, deps: SyncDeps): Promise<WorldRecord> {
   const session = await deps.load(sessionId);
-  const raw = extractWorld(session, deps.scenes);
+  const extracted = extractWorld(session, deps.scenes);
+  const listedModel = deps.models.find((model) => model.sessions?.includes(sessionId));
+  const raw = { ...extracted, modelId: extracted.modelId || (listedModel?.id ?? '') };
 
   if (!deps.scenes.some((scene) => scene.fingerprint === raw.fingerprint)) {
     throw new Error(

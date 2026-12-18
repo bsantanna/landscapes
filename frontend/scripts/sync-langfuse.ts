@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ModelInfo, SceneInfo, WorldRecord } from '../src/app/content/types.ts';
 import { fetchSessionObservations } from './lib/langfuse.ts';
+import { withOmpTurns } from './lib/omp.ts';
 import { reduceSessionStream } from './lib/reduce.ts';
 import { resyncSession } from './lib/sync.ts';
 
@@ -20,7 +21,17 @@ if (!process.env['LANGFUSE_API_KEY']) {
 }
 
 const force = process.argv.includes('--force');
-const args = process.argv.slice(2).filter((a) => a !== '--force');
+// --omp <file>: the run's omp session log, for the turns Langfuse never recorded (one session only).
+const ompAt = process.argv.indexOf('--omp');
+const ompFile = ompAt === -1 ? null : process.argv[ompAt + 1];
+const args = process.argv
+  .map((a, i) => (ompAt !== -1 && (i === ompAt || i === ompAt + 1) ? '--force' : a)) // drop --omp and its file
+  .slice(2)
+  .filter((a) => a !== '--force');
+if (ompFile !== null && (!ompFile || args.length !== 1)) {
+  console.error('usage: npm run content:sync -- <sessionId> --omp <omp session .jsonl>');
+  process.exit(1);
+}
 const ids = args.length > 0 ? args : readdirSync(WORLDS).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 if (ids.length === 0) {
   console.error('usage: npm run content:sync -- <sessionId…>');
@@ -28,7 +39,10 @@ if (ids.length === 0) {
 }
 
 const deps = {
-  load: (id: string) => reduceSessionStream(id, fetchSessionObservations(id)),
+  load: async (id: string) => {
+    const session = await reduceSessionStream(id, fetchSessionObservations(id));
+    return ompFile ? withOmpTurns(session, readFileSync(ompFile, 'utf8')) : session;
+  },
   scenes: readJson<SceneInfo[]>(join(CONTENT, 'scenes.json')),
   models: readJson<ModelInfo[]>(join(CONTENT, 'models.json')),
 };

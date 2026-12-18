@@ -58,7 +58,7 @@ function userTexts(messages: Message[]): string[] {
 }
 
 /** A skill invocation keeps its header line and the text after its last `User:`; others are cut. */
-function reduceUserText(text: string): string {
+export function reduceUserText(text: string): string {
   const marker = text.indexOf(SKILL_MARKER);
   if (marker === -1) return text.slice(0, NEW_USER_MAX);
   const lineStart = text.lastIndexOf('\n', marker) + 1;

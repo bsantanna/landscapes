@@ -16,6 +16,7 @@
     "cover": "01a28130-ddad-717b-a8bf-04187225e00d",
     "skill": "world-taste",
     "prompt": "WORLD:      a paper-craft town square and market lane on the morning after the first snow\nTIME:       early winter morning, low sun, pale blue sky, long blue shadows, snow settled\nHERO SHOT:  ground level in the market lane, stalls and warm lanterns leading to a paper Christmas tree and clock tower\nDIRECTION:  snowy village morning (art-directions.md #11, adapted to hand-cut paper)\nCAMERA:     ground level\nDIALS:      REALISM 4 · DENSITY 7 · LIFE 6",
-    "sessions": ["01a28130-ddad-717b-a8bf-04187225e00d"]
+    "sessions": ["01a28130-ddad-717b-a8bf-04187225e00d", "01a285e1-d7bd-7714-9d7a-d05c22473c0e", "01a28852-5ad4-766e-8716-778ebcad84b3", "01a2894d-2f74-7708-933c-daaf38c52e6e", "01a2899f-8692-70d9-ba8e-6153f2b3d439"],
+    "order": ["deepseek-v4-1-flash-1214", "nemochonk-nano-95b-a7b", "qwen4-35b", "inkling-2-mini", "ornith-1-5-122b"]
   }
 ]
