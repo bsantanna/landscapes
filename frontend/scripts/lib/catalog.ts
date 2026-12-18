@@ -100,6 +100,10 @@ export function buildCatalog(input: {
         isNew: index === 0,
       };
     });
+    const unknown = (scene.order ?? []).filter((slug) => !worlds.some((w) => w.model.slug === slug));
+    if (unknown.length) {
+      throw new Error(`${scene.slug}: order names no world of this scene: ${unknown.join(', ')}. Fix it in content/scenes.json.`);
+    }
     const first = records[0];
     scenes.push({
       ...scene,
