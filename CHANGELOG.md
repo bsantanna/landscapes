@@ -2,6 +2,32 @@
 
 <!-- version list -->
 
+## v1.1.0 (2026-12-18)
+
+### Bug Fixes
+
+- Add new world "The Paper Market" with associated video and JSON metadata
+  ([#3](https://github.com/bsantanna/landscapes/pull/3),
+  [`cd5e5a4`](https://github.com/bsantanna/landscapes/commit/cd5e5a4310b27f50078e50394d942b4a20b9495c))
+
+- Update recipe URL for Qwen3.8-Flash-Next model
+  ([#3](https://github.com/bsantanna/landscapes/pull/3),
+  [`cd5e5a4`](https://github.com/bsantanna/landscapes/commit/cd5e5a4310b27f50078e50394d942b4a20b9495c))
+
+### Features
+
+- Add new world "Paper Christmas Market" with video and configuration
+  ([#3](https://github.com/bsantanna/landscapes/pull/3),
+  [`cd5e5a4`](https://github.com/bsantanna/landscapes/commit/cd5e5a4310b27f50078e50394d942b4a20b9495c))
+
+- Add scene order functionality and update sorting logic
+  ([#3](https://github.com/bsantanna/landscapes/pull/3),
+  [`cd5e5a4`](https://github.com/bsantanna/landscapes/commit/cd5e5a4310b27f50078e50394d942b4a20b9495c))
+
+- Dec release 11 ([#3](https://github.com/bsantanna/landscapes/pull/3),
+  [`cd5e5a4`](https://github.com/bsantanna/landscapes/commit/cd5e5a4310b27f50078e50394d942b4a20b9495c))
+
+
 ## v1.0.2 (2026-12-17)
 
 ### Bug Fixes
