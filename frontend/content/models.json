@@ -62,7 +62,7 @@
     "hardware": "1\u00d7 NVIDIA DGX Spark",
     "huggingface": "TODO",
     "makerUrl": "https://qwen.ai/",
-    "recipe": "TODO",
+    "recipe": "https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark",
     "sessions": ["01a285e1-d7bd-7714-9d7a-d05c22473c0e"]
   },
   {
