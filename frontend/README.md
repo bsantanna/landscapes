@@ -10,7 +10,7 @@ The gallery: local LLMs build three.js worlds from one shared prompt (same harne
 | `npm run build:site` | `content:build`, then the prerendered build in `dist/frontend/browser` (served by `landscapes/site.py`). |
 | `npm test -- --watch=false` | Angular unit tests. |
 | `npm run test:scripts` | Content-script tests (and build-output checks, after a build). |
-| `npm run content:sync -- [--force] <sessionId…>` | Reads sessions from Langfuse into `content/worlds/`. No IDs: re-syncs every world. Never deletes or shrinks a stored world, so Langfuse can be cleaned: a session that is gone keeps its record, and one with fewer calls than stored is kept unless `--force`. |
+| `npm run content:sync -- [--force] <sessionId…>` | Reads sessions from Langfuse into `content/worlds/`. No IDs: re-syncs every world. Never deletes or shrinks a stored world, so Langfuse can be cleaned: a session that is gone keeps its record, and one with fewer calls than stored is kept unless `--force`. `--omp <file>` (one session): adds the turns Langfuse missed (at the start, middle or end) from the run's omp session log. |
 | `npm run add-world -- --dir <run> --session <id>` | Copies a run's world, stills, poster and video into `public/worlds/<id>/`. |
 | `npm run content:build` | Builds `generated/catalog.json` and one `generated/timelines/<sessionId>.json` per world (served at `/timelines/`, loaded when the Timeline panel opens); fails on missing media or unknown models/scenes. |
 
@@ -26,6 +26,8 @@ The maintainer shares each finished run as a raw project directory (one with `di
    ```
    An unknown scene fails with the prompt's first lines: add the scene to `content/scenes.json` (its `fingerprint` is in the error). An unknown model fails too: add it to `content/models.json`.
    A session that started without a `WORLD:` block (e.g. `/skill:world-taste "<one-line brief>"`, the model declaring the block itself) fails with "no world skill prompt": give the scene `skill` and `prompt` (the declared block, which is also the prompt to hand the next models) and list the session in its `sessions`; `fingerprint` is `sceneFingerprint(skill, prompt)`.
+   Langfuse recorded no model name for a session: list the session in its model's `sessions` in `content/models.json`.
+   Langfuse missed part of a run (the record starts after, or stops before, the run did; compare with the omp log's turns): add `--omp <omp session .jsonl>` (one session only; the log is under `~/.omp/agent/sessions/<run dir>/`), which adds every turn of the log that matches no Langfuse call.
    Read the new `content/worlds/<sessionId>.json`: `reportMarkdown` must be the model's final report.
 3. **Copy its files:**
    ```sh

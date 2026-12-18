@@ -34,7 +34,13 @@ const SIDE_CALL_TAGS = [
 export const HARNESS_NOTICES: RegExp[] = [
   /^Attached image\(s\) from tool result:/, // a tool returned images; the images follow as parts
   /^Supervised process\b/, // "Supervised process world-dev failed with exit code 143."
+  // The note the harness puts before a message with an attached image:
+  /^The user attached an image as `\$\$IMG\d+\$\$` in their visible message\.$/,
+  /^Source path: `[^`]*`$/,
+  /^The image is attached to this message — do not `read` the file\b/,
 ];
+/** The marker the harness leaves where an image was attached: `<IMG id="2" size="…" path="…"/>`. */
+const IMAGE_MARKER = /<IMG\b[^>]*\/>/g;
 
 /** The text after the last `User:`, trimmed, or null when there is none. */
 function afterLastUser(text: string): string | null {
@@ -81,6 +87,7 @@ export function humanText(text: string): string | null {
   } while (rest !== previous);
   rest = rest
     .replace(CUT_TAG_BLOCK, '')
+    .replace(IMAGE_MARKER, '')
     .split('\n')
     .filter((line) => !HARNESS_NOTICES.some((notice) => notice.test(line.trim())))
     .join('\n');

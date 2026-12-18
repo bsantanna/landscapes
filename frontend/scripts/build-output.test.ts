@@ -15,7 +15,7 @@ describe('build output', () => {
     const html = read('index.html');
     expect(html).toMatch(/<app-root[^>]*>\s*<\S/);
     expect(html).not.toMatch(/<app-root[^>]*>\s*<\/app-root>/);
-    expect(html).toMatch(/<h1[^>]*>[^<]*Local AI models, making worlds/);
+    expect(html).toMatch(/<h1[^>]*>[^<]*Browse our collection of scenes/);
     for (const scene of catalog.scenes) expect(html).toContain(scene.title);
   });
 
@@ -45,8 +45,9 @@ describe('build output', () => {
     expect(html).toContain('DeepSeek-V4.1-Flash-1017');
     expect(html).toContain('href="https://github.com/btech-software/agent-lab"');
     expect(html).toContain('Recipe');
-    expect(html).toContain('href="https://github.com/ashhart/TensorFold"');
-    expect(html).toContain('href="https://github.com/MiaAI-Lab"');
+    // Recipe makers and engines are credited through each model's recipe link, not as acknowledgements.
+    expect(html).not.toContain('href="https://github.com/ashhart/TensorFold"');
+    expect(html).not.toContain('href="https://github.com/MiaAI-Lab"');
     expect(html).toContain('href="https://github.com/StarKnightt/world-taste"');
     expect(html).toContain('href="https://omp.sh"');
     expect(html).toContain('href="https://github.com/bsantanna"');

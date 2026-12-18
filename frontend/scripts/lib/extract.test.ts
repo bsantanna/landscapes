@@ -119,6 +119,15 @@ describe('humanText', () => {
     expect(humanText(`fix the sky\n${cut}`)).toBe('fix the sky');
   });
 
+  it("drops the harness's attached-image note and its <IMG/> marker (01a2894d@15:40)", () => {
+    const text =
+      'The user attached an image as `$$IMG2$$` in their visible message.\n\n' +
+      'Source path: `~/Desktop/Screenshot 2026-12-18 at 16.38.21.png`\n\n' +
+      'The image is attached to this message — do not `read` the file just to view it again. Use the source path with file tools only when you need the file\'s bytes.\n\n' +
+      'better but still some clipping  <IMG id="2" size="230x301" path="~/Desktop/Screenshot 2026-12-18 at 16.38.21.png"/>';
+    expect(humanText(text)).toBe('better but still some clipping');
+  });
+
   it('is null for a skill invocation with no "User:" text', () => {
     expect(humanText(debugHeader)).toBeNull();
     expect(humanText(`${debugHeader}\n\nUser:  `)).toBeNull();
