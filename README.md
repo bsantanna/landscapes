@@ -4,8 +4,8 @@
 
 **local ai models · making worlds**
 
-A benchmark you can walk through: open models run locally, each given the same prompt, harness and skill,
-build a three.js world. What they deliver is the result.
+A benchmark you can walk through: open models run locally, each given the same prompt, harness and skill within a scene,
+and build a three.js world. What they deliver is the result.
 
 [**Visit the site →**](https://landscapes.btech.software) ·
 [About](https://landscapes.btech.software/about/) ·
@@ -27,10 +27,11 @@ what it made.
 
 - **An outcome, not a number.** Every run ends in something you can open and explore, with the session behind it:
   time, tokens, a call-by-call timeline and every adjustment it needed.
-- **A model with a skill.** Agents rarely work from a bare prompt. Each model follows the
-  [world-taste](https://github.com/StarKnightt/world-taste) skill, so the test is how well it turns guidance into craft.
-- **Same input, every model.** One prompt per scene, the same harness ([omp](https://omp.sh)) and the same skill.
-  The model is the only thing that changes.
+- **A model with a skill.** Agents rarely work from a bare prompt. Each run records the skill and prompt it used; scenes
+  can declare them in [`frontend/content/scenes.json`](frontend/content/scenes.json). The test is how well a model turns
+  guidance into craft.
+- **Same input, every model.** One prompt per scene, the same harness ([omp](https://omp.sh)) and the same skill for that
+  scene. The model is the only thing that changes.
 - **Where local models stand.** Everything runs on hardware you can own, with open weights and no cloud API: a
   snapshot of what open source can build today.
 
@@ -43,21 +44,20 @@ what it made.
 | **World** | The video and stills, the model's own final report, tokens and speed, a session timeline, the human adjustments, and **Enter world** to open the live three.js scene in a new tab (needs WebGPU). |
 | **About** | The lab, the recipes, acknowledgements and who runs it. |
 
-## Models
+## Models and scenes
 
-| Model | Maker | Hardware | Serving recipe |
-| --- | --- | --- | --- |
-| [DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | DeepSeek | 2× NVIDIA DGX Spark | [DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks](https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks) |
-| [GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) | Z.ai | 2× NVIDIA DGX Spark | [GLM-5.3-Flash-DGX-Sparks-1104](https://github.com/MiaAI-Lab/GLM-5.3-Flash-DGX-Sparks-1104) |
-| [Inkling-2-Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) | Thinking Machines | 2× NVIDIA DGX Spark | [Inkling-2-Small-DGX-Sparks](https://github.com/MiaAI-Lab/Inkling-2-Small-DGX-Sparks) |
-| [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | Alibaba Qwen | 1× NVIDIA DGX Spark | [Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold) |
+The gallery is driven by two content registries:
 
+- [`frontend/content/models.json`](frontend/content/models.json) — models, makers, hardware and serving recipes.
+- [`frontend/content/scenes.json`](frontend/content/scenes.json) — scene definitions and optional shared skill/prompt configuration.
+
+The site builds from these files, so the model roster and scene guidance can grow without hardcoding them here.
 Only the latest run per model per scene is published.
 
 ## How it works
 
 ```
-omp + world-taste ──► LiteLLM gateway ──► local model (TensorFold on DGX Sparks)
+omp + scene skill ──► LiteLLM gateway ──► local model (configured serving recipe)
                             │
                             └──► Langfuse: every call, with time, tokens and tools
                                       │
@@ -66,7 +66,7 @@ omp + world-taste ──► LiteLLM gateway ──► local model (TensorFold on
           npm run build:site   ──► prerendered static pages, served by this app
 ```
 
-- **Lab:** inference is local on NVIDIA DGX Sparks. Self-hosted around it:
+- **Lab:** inference runs locally in the lab. Self-hosted around it:
   [Langfuse](https://langfuse.com) for statistics, [LiteLLM](https://www.litellm.ai) as the API gateway and
   [Terraform](https://www.terraform.io) for the cloud resources, from the research repository
   [btech-software/agent-lab](https://github.com/btech-software/agent-lab).
@@ -87,10 +87,11 @@ Issues and pull requests are welcome.
 
 ## Acknowledgements
 
-- [**Mia AI LAB**](https://github.com/MiaAI-Lab) — the serving recipes that run these models on DGX Spark machines.
-- [**TensorFold**](https://github.com/ashhart/TensorFold) — the inference engine behind every recipe.
-- [**omp**](https://omp.sh) — the coding-agent harness every run uses.
-- [**world-taste**](https://github.com/StarKnightt/world-taste) — the skill every model follows to build its world.
+- [**Mia AI LAB**](https://github.com/MiaAI-Lab) — serving recipes used by the lab.
+- [**TensorFold**](https://github.com/ashhart/TensorFold) — an inference engine used by the lab's serving recipes.
+- [**omp**](https://omp.sh) — the coding-agent harness used for the runs.
+- [**landscapes-threejs**](skills/landscapes-threejs/) — the included Three.js landscape skill, with reference collection, browser checks, capture and shipping guidance.
+- [**world-taste**](https://github.com/StarKnightt/world-taste) — the upstream skill that informed `landscapes-threejs` and the earlier runs.
 - [**Agent-Lab**](https://github.com/btech-software/agent-lab) — the framework this app is built on.
 - [**three.js**](https://threejs.org) — what every world is made with.
 
