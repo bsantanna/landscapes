@@ -64,4 +64,5 @@ The package validates camera IDs, contains filesystem paths, rejects symlink esc
 
 ## Attribution
 
-The workflow was informed by `StarKnightt/world-taste` at commit `d135c01a4473f4c97d7e41be03204b9cba41eed0` (MIT). This package uses a new visual identity and hardened implementation. See `UPSTREAM.md` and `LICENSE`.
+The workflow was informed by `StarKnightt/world-taste` at commit `d135c01a4473f4c97d7e41be03204b9cba41eed0` (MIT). This package uses a new visual identity and hardened implementation. See `UPSTREAM.md`.
+The package is licensed under the main repository's [Apache License 2.0](../../LICENSE).

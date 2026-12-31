@@ -2,7 +2,7 @@
 name: landscapes-threejs
 description: >-
   Use when building, improving, or reviewing high-fidelity photorealistic natural 3D landscapes in Three.js. Provides art direction, hybrid camera presets, reference collection, project scaffolding, local browser visual checks, capture, and shipping guidance. Not for Blender, 2D UI, remote browser checks, or mechanical CAD.
-license: MIT
+license: Apache-2.0
 compatibility: Agent Skills. Scripts require Node.js 22. The starter uses Three.js and Vite; browser checks require an explicitly trusted Playwright module and browser.
 metadata:
   version: "1.0.0"
